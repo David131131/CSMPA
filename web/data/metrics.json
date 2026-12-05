@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T14:20:43Z",
+ "generated_at": "2026-12-05T17:24:48Z",
  "model_version": "bo35-committee-v1-2026-12-05",
  "benchmark_revision": "ensemble-kd-v1",
  "current_model": {
@@ -225,29 +225,29 @@
   }
  ],
  "live": {
-  "n": 29,
-  "accuracy": 0.5862068965517241,
-  "log_loss": 0.6553251071945174
+  "n": 30,
+  "accuracy": 0.5666666666666667,
+  "log_loss": 0.6597222070866847
  },
  "prospective": {
   "revision": "bo35-committee-v1",
   "from": "2026-12-04",
-  "n": 13,
+  "n": 14,
   "model": {
-   "n": 13,
-   "accuracy": 0.6153846153846154,
-   "log_loss": 0.6833959806175626,
-   "brier": 0.24445922513415616
+   "n": 14,
+   "accuracy": 0.5714285714285714,
+   "log_loss": 0.690816497929782,
+   "brier": 0.24820773673246727
   },
   "elo": {
-   "n": 13,
-   "accuracy": 0.6153846153846154,
-   "log_loss": 0.6999528598758862,
-   "brier": 0.2497123161458239
+   "n": 14,
+   "accuracy": 0.5714285714285714,
+   "log_loss": 0.7126689199098967,
+   "brier": 0.2562683631328264
   },
   "rank": {
-   "n": 13,
-   "accuracy": 0.5384615384615384,
+   "n": 14,
+   "accuracy": 0.5,
    "log_loss": null,
    "brier": null
   }
