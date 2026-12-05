@@ -1,32 +1,8 @@
 {
- "generated_at": "2026-12-05T11:48:44Z",
+ "generated_at": "2026-12-05T14:36:03Z",
  "model_version": "bo35-committee-v1-2026-12-05",
  "matches": [],
  "schedule": [
-  {
-   "match_id": 2400771,
-   "start_time": "2026-12-03T13:35:00Z",
-   "event": {
-    "id": 8302,
-    "name": "PGL Major Singapore 2026",
-    "is_major": true
-   },
-   "team1": {
-    "id": 11861,
-    "name": "Aurora"
-   },
-   "team2": {
-    "id": 4411,
-    "name": "Ninjas in Pyjamas"
-   },
-   "status": "finished",
-   "stage": "Best of 3 (LAN) * Swiss round 2 (teams with a 0-1 record)",
-   "best_of": 3,
-   "lan": true,
-   "p_team1": 0.6035584217456655,
-   "winner": "team2",
-   "score": "1-2"
-  },
   {
    "match_id": 2400772,
    "start_time": "2026-12-04T04:00:00Z",
@@ -355,13 +331,13 @@
     "id": 7020,
     "name": "Spirit"
    },
-   "status": "live",
+   "status": "finished",
    "stage": "Best of 3 (LAN) * Swiss round 4 (teams with a 2-1 record). Winner advances to playoffs.",
    "best_of": 3,
    "lan": true,
    "p_team1": 0.31167499591996367,
-   "winner": null,
-   "score": null
+   "winner": "team1",
+   "score": "2-0"
   }
  ],
  "events": [
