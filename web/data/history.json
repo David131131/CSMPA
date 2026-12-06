@@ -1,6 +1,52 @@
 {
- "generated_at": "2026-12-06T11:44:52Z",
+ "generated_at": "2026-12-06T17:16:33Z",
  "matches": [
+  {
+   "match_id": 2400788,
+   "start_time": "2026-12-06T12:20:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 4494,
+    "name": "MOUZ"
+   },
+   "team2": {
+    "id": 7020,
+    "name": "Spirit"
+   },
+   "p_team1": 0.5504,
+   "winner": "team2",
+   "score": "1-2",
+   "correct": false,
+   "source": "live"
+  },
+  {
+   "match_id": 2400787,
+   "start_time": "2026-12-06T10:00:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 4608,
+    "name": "Natus Vincere"
+   },
+   "team2": {
+    "id": 11861,
+    "name": "Aurora"
+   },
+   "p_team1": 0.6032,
+   "winner": "team1",
+   "score": "2-0",
+   "correct": true,
+   "source": "live"
+  },
   {
    "match_id": 2400786,
    "start_time": "2026-12-06T06:00:00Z",

@@ -1,56 +1,2906 @@
 {
- "generated_at": "2026-12-06T12:00:42Z",
+ "generated_at": "2026-12-06T17:17:30Z",
  "model_version": "bo35-committee-v1-2026-12-06",
- "matches": [],
- "schedule": [
+ "matches": [
   {
-   "match_id": 2400779,
-   "start_time": "2026-12-04T13:00:00Z",
+   "match_id": 2400789,
+   "start_time": "2026-12-10T09:00:00Z",
    "event": {
     "id": 8302,
     "name": "PGL Major Singapore 2026",
     "is_major": true
    },
-   "team1": {
-    "id": 11861,
-    "name": "Aurora"
-   },
-   "team2": {
-    "id": 8474,
-    "name": "100 Thieves"
-   },
-   "status": "finished",
-   "stage": "Best of 3 (LAN) * Swiss round 3 (teams with a 0-2 record). Losing team is eliminated.",
+   "stage": "Best of 3 (LAN) * Quarter-final",
    "best_of": 3,
    "lan": true,
-   "p_team1": 0.5396022909636435,
-   "winner": "team1",
-   "score": "2-0"
+   "team1": {
+    "id": 5995,
+    "name": "G2",
+    "hltv_rank": 12,
+    "vrs_rank": 9,
+    "elo": 1626,
+    "lineup_source": "last_match",
+    "players": [
+     {
+      "id": 20447,
+      "nick": "HeavyGod",
+      "skill": 1.102,
+      "maps": 80
+     },
+     {
+      "id": 20425,
+      "nick": "r1nkle",
+      "skill": 1.1,
+      "maps": 80
+     },
+     {
+      "id": 9436,
+      "nick": "NertZ",
+      "skill": 1.069,
+      "maps": 80
+     },
+     {
+      "id": 21062,
+      "nick": "MATYS",
+      "skill": 1.066,
+      "maps": 80
+     },
+     {
+      "id": 3972,
+      "nick": "huNter-",
+      "skill": 1.02,
+      "maps": 80
+     }
+    ]
+   },
+   "team2": {
+    "id": 4411,
+    "name": "Ninjas in Pyjamas",
+    "hltv_rank": 18,
+    "vrs_rank": 13,
+    "elo": 1538,
+    "lineup_source": "last_match",
+    "players": [
+     {
+      "id": 10994,
+      "nick": "stavn",
+      "skill": 1.087,
+      "maps": 80
+     },
+     {
+      "id": 19899,
+      "nick": "Krimbo",
+      "skill": 1.063,
+      "maps": 80
+     },
+     {
+      "id": 14148,
+      "nick": "sjuush",
+      "skill": 1.052,
+      "maps": 80
+     },
+     {
+      "id": 20878,
+      "nick": "adamb",
+      "skill": 1.04,
+      "maps": 40
+     },
+     {
+      "id": 23372,
+      "nick": "xKacpersky",
+      "skill": 1.029,
+      "maps": 80
+     }
+    ]
+   },
+   "p_team1": 0.5631,
+   "model_revision": "bo35-committee-v1",
+   "factors": [
+    {
+     "label": "Map pool and expected veto",
+     "value": "64% series win on likely maps",
+     "favors": "team1",
+     "weight": 0.134
+    },
+    {
+     "label": "Elo difference",
+     "value": "+88",
+     "favors": "team1",
+     "weight": 0.086
+    },
+    {
+     "label": "Supporting cast (other four players)",
+     "value": "+0.03",
+     "favors": "team1",
+     "weight": 0.052
+    }
+   ],
+   "maps": [
+    {
+     "map": "Ancient",
+     "p_played": 0.843,
+     "p_team1": 0.544
+    },
+    {
+     "map": "Mirage",
+     "p_played": 0.617,
+     "p_team1": 0.546
+    },
+    {
+     "map": "Inferno",
+     "p_played": 0.507,
+     "p_team1": 0.541
+    },
+    {
+     "map": "Anubis",
+     "p_played": 0.307,
+     "p_team1": 0.546
+    },
+    {
+     "map": "Dust2",
+     "p_played": 0.297,
+     "p_team1": 0.542
+    },
+    {
+     "map": "Cache",
+     "p_played": 0.26,
+     "p_team1": 0.544
+    },
+    {
+     "map": "Nuke",
+     "p_played": 0.17,
+     "p_team1": 0.549
+    }
+   ],
+   "hltv_url": "https://www.hltv.org/matches/2400789/x",
+   "forecast_snapshot": {
+    "match_id": 2400789,
+    "revision": "bo35-committee-v1",
+    "made_at": 1796577450,
+    "start_ts": 1796893200,
+    "team1_id": 5995,
+    "team2_id": 4411,
+    "p_team1": 0.5630650794075942,
+    "inputs": {
+     "lineups": [
+      {
+       "team_id": 5995,
+       "players": [
+        20425,
+        21062,
+        3972,
+        9436,
+        20447
+       ],
+       "source": "last_match"
+      },
+      {
+       "team_id": 4411,
+       "players": [
+        14148,
+        10994,
+        23372,
+        20878,
+        19899
+       ],
+       "source": "last_match"
+      }
+     ],
+     "features": {
+      "veto_logit": 0.7232589688401124,
+      "map_adv": -3.0075929104776797,
+      "player_form_diff": -0.016203042799374345,
+      "depth_diff": 0.017531755926732506,
+      "experience_diff": 18.0,
+      "event_form_diff": 1.0,
+      "load_7d_diff": -5.0
+     },
+     "player_form": "2*(kills+1)/(kills+deaths+2)",
+     "best_of": 3,
+     "veto_stage": "playoffs",
+     "veto_order": [
+      [
+       "A",
+       "removed"
+      ],
+      [
+       "B",
+       "removed"
+      ],
+      [
+       "A",
+       "picked"
+      ],
+      [
+       "B",
+       "picked"
+      ],
+      [
+       "B",
+       "removed"
+      ],
+      [
+       "A",
+       "removed"
+      ]
+     ],
+     "p_match": 0.5671529699421544,
+     "p_map": 0.5699327393686664,
+     "challenger": {
+      "revision": "ensemble-kd-vrs90-v1",
+      "p_team1": 0.558308979406147,
+      "p_match": 0.5466852194436276,
+      "vrs": {
+       "gap": 0.16705408466316624,
+       "observations": [
+        {
+         "rank": 11,
+         "day": 20792,
+         "match_id": 2400784
+        },
+        {
+         "rank": 13,
+         "day": 20793,
+         "match_id": 2400786
+        }
+       ],
+       "used": true
+      }
+     },
+     "veto_habits": {
+      "5995": [
+       {
+        "Nuke": 54,
+        "Dust2": 6,
+        "Mirage": 6,
+        "Ancient": 1,
+        "Anubis": 15,
+        "Cache": 35,
+        "Inferno": 2
+       },
+       {
+        "Overpass": 3,
+        "Dust2": 4,
+        "Ancient": 10,
+        "Inferno": 10,
+        "Cache": 1,
+        "Mirage": 7,
+        "Anubis": 2
+       }
+      ],
+      "4411": [
+       {
+        "Inferno": 12,
+        "Dust2": 20,
+        "Cache": 7,
+        "Anubis": 25,
+        "Ancient": 2,
+        "Mirage": 5
+       },
+       {
+        "Nuke": 4,
+        "Anubis": 1,
+        "Ancient": 5,
+        "Cache": 1,
+        "Mirage": 2
+       }
+      ]
+     },
+     "map_inputs": {
+      "Ancient": [
+       87.83347591232723,
+       2.099404172854751,
+       0.19444444444444448,
+       0.0,
+       -0.016203042799374345,
+       0.017531755926732506,
+       18.0,
+       1.0,
+       -5.0
+      ],
+      "Anubis": [
+       87.83347591232723,
+       -44.92631683190235,
+       -0.028571428571428525,
+       0.0,
+       -0.016203042799374345,
+       0.017531755926732506,
+       18.0,
+       1.0,
+       -5.0
+      ],
+      "Cache": [
+       87.83347591232723,
+       -13.093749765227408,
+       0.047619047619047616,
+       0.0,
+       -0.016203042799374345,
+       0.017531755926732506,
+       18.0,
+       1.0,
+       -5.0
+      ],
+      "Dust2": [
+       87.83347591232723,
+       44.79822804482361,
+       0.13203463203463206,
+       0.0,
+       -0.016203042799374345,
+       0.017531755926732506,
+       18.0,
+       1.0,
+       -5.0
+      ],
+      "Inferno": [
+       87.83347591232723,
+       83.56632031837736,
+       0.07219251336898402,
+       0.0,
+       -0.016203042799374345,
+       0.017531755926732506,
+       18.0,
+       1.0,
+       -5.0
+      ],
+      "Mirage": [
+       87.83347591232723,
+       -44.94393414370835,
+       -0.20714285714285718,
+       0.0,
+       -0.016203042799374345,
+       0.017531755926732506,
+       18.0,
+       1.0,
+       -5.0
+      ],
+      "Nuke": [
+       87.83347591232723,
+       -126.62636103403975,
+       -0.2833333333333334,
+       0.0,
+       -0.016203042799374345,
+       0.017531755926732506,
+       18.0,
+       1.0,
+       -5.0
+      ]
+     },
+     "map_forecast": [
+      {
+       "map": "Ancient",
+       "p_played": 0.843,
+       "p_team1": 0.544
+      },
+      {
+       "map": "Mirage",
+       "p_played": 0.617,
+       "p_team1": 0.546
+      },
+      {
+       "map": "Inferno",
+       "p_played": 0.507,
+       "p_team1": 0.541
+      },
+      {
+       "map": "Anubis",
+       "p_played": 0.307,
+       "p_team1": 0.546
+      },
+      {
+       "map": "Dust2",
+       "p_played": 0.297,
+       "p_team1": 0.542
+      },
+      {
+       "map": "Cache",
+       "p_played": 0.26,
+       "p_team1": 0.544
+      },
+      {
+       "map": "Nuke",
+       "p_played": 0.17,
+       "p_team1": 0.549
+      }
+     ],
+     "p_elo": 0.6818725405225993,
+     "p_rank": 1.0,
+     "committee_members": [
+      {
+       "family": "core",
+       "history": "core",
+       "p_team1": 0.5655773893573777,
+       "p_map": 0.5659078482156038,
+       "features": {
+        "veto_logit": 0.7232589688401124,
+        "map_adv": -3.0075929104776797,
+        "player_form_diff": -0.016203042799374345,
+        "depth_diff": 0.017531755926732506,
+        "experience_diff": 18.0,
+        "event_form_diff": 1.0,
+        "load_7d_diff": -5.0
+       },
+       "lineups": [
+        {
+         "team_id": 5995,
+         "players": [
+          20425,
+          21062,
+          3972,
+          9436,
+          20447
+         ],
+         "source": "last_match"
+        },
+        {
+         "team_id": 4411,
+         "players": [
+          14148,
+          10994,
+          23372,
+          20878,
+          19899
+         ],
+         "source": "last_match"
+        }
+       ],
+       "vrs": {
+        "gap": 0.16705408466316624,
+        "observations": [
+         {
+          "rank": 11,
+          "day": 20792,
+          "match_id": 2400784
+         },
+         {
+          "rank": 13,
+          "day": 20793,
+          "match_id": 2400786
+         }
+        ],
+        "used": true
+       },
+       "valve": {
+        "gap": 0.52,
+        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
+        "team1_points": 1616,
+        "team2_points": 1564
+       }
+      },
+      {
+       "family": "rank",
+       "history": "extended",
+       "p_team1": 0.5573803078415893,
+       "p_map": 0.5784381210700764,
+       "features": {
+        "prior_hltv_ratio": 0.4054651081081644,
+        "prior_vrs_log_ratio": 0.16705408466316624,
+        "valve_points_diff": 0.52
+       },
+       "lineups": [
+        {
+         "team_id": 5995,
+         "players": [
+          20425,
+          21062,
+          3972,
+          9436,
+          20447
+         ],
+         "source": "last_match"
+        },
+        {
+         "team_id": 4411,
+         "players": [
+          14148,
+          10994,
+          23372,
+          20878,
+          19899
+         ],
+         "source": "last_match"
+        }
+       ],
+       "vrs": {
+        "gap": 0.16705408466316624,
+        "observations": [
+         {
+          "rank": 11,
+          "day": 20792,
+          "match_id": 2400784
+         },
+         {
+          "rank": 13,
+          "day": 20793,
+          "match_id": 2400786
+         }
+        ],
+        "used": true
+       },
+       "valve": {
+        "gap": 0.52,
+        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
+        "team1_points": 1616,
+        "team2_points": 1564
+       }
+      },
+      {
+       "family": "rating",
+       "history": "core",
+       "p_team1": 0.6070654415238487,
+       "p_map": null,
+       "features": {
+        "prior_hltv_ratio": 0.4054651081081644,
+        "prior_vrs_log_ratio": 0.16705408466316624,
+        "valve_points_diff": 0.52,
+        "series_elo_slow": 77.07835169071063,
+        "series_elo_fast": 81.53714636336827,
+        "series_elo_lan": 76.35917139139929,
+        "elo_diff": 87.83347591232723,
+        "veto_logit": 0.7232589688401124
+       },
+       "lineups": [
+        {
+         "team_id": 5995,
+         "players": [
+          20425,
+          21062,
+          3972,
+          9436,
+          20447
+         ],
+         "source": "last_match"
+        },
+        {
+         "team_id": 4411,
+         "players": [
+          14148,
+          10994,
+          23372,
+          20878,
+          19899
+         ],
+         "source": "last_match"
+        }
+       ],
+       "vrs": {
+        "gap": 0.16705408466316624,
+        "observations": [
+         {
+          "rank": 11,
+          "day": 20792,
+          "match_id": 2400784
+         },
+         {
+          "rank": 13,
+          "day": 20793,
+          "match_id": 2400786
+         }
+        ],
+        "used": true
+       },
+       "valve": {
+        "gap": 0.52,
+        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
+        "team1_points": 1616,
+        "team2_points": 1564
+       }
+      },
+      {
+       "family": "core_rank",
+       "history": "extended",
+       "p_team1": 0.5571545006604964,
+       "p_map": null,
+       "features": {
+        "veto_logit": 0.5677090898679513,
+        "map_adv": 1.0295967107599446,
+        "player_form_diff": -0.016203042799374345,
+        "depth_diff": 0.030110304571242086,
+        "experience_diff": 2.0,
+        "event_form_diff": 1.0,
+        "load_7d_diff": -5.0,
+        "prior_hltv_ratio": 0.4054651081081644,
+        "prior_vrs_log_ratio": 0.16705408466316624,
+        "valve_points_diff": 0.52
+       },
+       "lineups": [
+        {
+         "team_id": 5995,
+         "players": [
+          20425,
+          21062,
+          3972,
+          9436,
+          20447
+         ],
+         "source": "last_match"
+        },
+        {
+         "team_id": 4411,
+         "players": [
+          14148,
+          10994,
+          23372,
+          20878,
+          19899
+         ],
+         "source": "last_match"
+        }
+       ],
+       "vrs": {
+        "gap": 0.16705408466316624,
+        "observations": [
+         {
+          "rank": 11,
+          "day": 20792,
+          "match_id": 2400784
+         },
+         {
+          "rank": 13,
+          "day": 20793,
+          "match_id": 2400786
+         }
+        ],
+        "used": true
+       },
+       "valve": {
+        "gap": 0.52,
+        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
+        "team1_points": 1616,
+        "team2_points": 1564
+       }
+      },
+      {
+       "family": "full",
+       "history": "core",
+       "p_team1": 0.5345558703194787,
+       "p_map": null,
+       "features": {
+        "veto_logit": 0.7232589688401124,
+        "map_adv": -3.0075929104776797,
+        "player_form_diff": -0.016203042799374345,
+        "depth_diff": 0.017531755926732506,
+        "experience_diff": 18.0,
+        "event_form_diff": 1.0,
+        "load_7d_diff": -5.0,
+        "prior_hltv_ratio": 0.4054651081081644,
+        "prior_vrs_log_ratio": 0.16705408466316624,
+        "valve_points_diff": 0.52,
+        "series_elo_slow": 77.07835169071063,
+        "series_elo_fast": 81.53714636336827,
+        "series_elo_lan": 76.35917139139929,
+        "elo_diff": 87.83347591232723,
+        "map_winrate_diff": 0.17647058823529416,
+        "h2h_diff": 1.0,
+        "round_share_diff": -0.0034405818701599977,
+        "roster_stability_diff": 0.0,
+        "star_diff": 0.015391309684226417,
+        "weakest_diff": -0.009345800833854057
+       },
+       "lineups": [
+        {
+         "team_id": 5995,
+         "players": [
+          20425,
+          21062,
+          3972,
+          9436,
+          20447
+         ],
+         "source": "last_match"
+        },
+        {
+         "team_id": 4411,
+         "players": [
+          14148,
+          10994,
+          23372,
+          20878,
+          19899
+         ],
+         "source": "last_match"
+        }
+       ],
+       "vrs": {
+        "gap": 0.16705408466316624,
+        "observations": [
+         {
+          "rank": 11,
+          "day": 20792,
+          "match_id": 2400784
+         },
+         {
+          "rank": 13,
+          "day": 20793,
+          "match_id": 2400786
+         }
+        ],
+        "used": true
+       },
+       "valve": {
+        "gap": 0.52,
+        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
+        "team1_points": 1616,
+        "team2_points": 1564
+       }
+      }
+     ]
+    }
+   }
   },
   {
-   "match_id": 2400778,
-   "start_time": "2026-12-04T14:20:00Z",
+   "match_id": 2400790,
+   "start_time": "2026-12-10T12:00:00Z",
    "event": {
     "id": 8302,
     "name": "PGL Major Singapore 2026",
     "is_major": true
    },
+   "stage": "Best of 3 (LAN) * Quarter-final",
+   "best_of": 3,
+   "lan": true,
    "team1": {
-    "id": 8297,
-    "name": "FURIA"
+    "id": 13286,
+    "name": "FUT",
+    "hltv_rank": 11,
+    "vrs_rank": 5,
+    "elo": 1689,
+    "lineup_source": "last_match",
+    "players": [
+     {
+      "id": 19164,
+      "nick": "SunPayus",
+      "skill": 1.192,
+      "maps": 80
+     },
+     {
+      "id": 20584,
+      "nick": "dem0n",
+      "skill": 1.16,
+      "maps": 80
+     },
+     {
+      "id": 23553,
+      "nick": "dziugss",
+      "skill": 1.106,
+      "maps": 80
+     },
+     {
+      "id": 19187,
+      "nick": "xfl0ud",
+      "skill": 1.095,
+      "maps": 80
+     },
+     {
+      "id": 22203,
+      "nick": "Krabeni",
+      "skill": 1.084,
+      "maps": 80
+     }
+    ]
+   },
+   "team2": {
+    "id": 4608,
+    "name": "Natus Vincere",
+    "hltv_rank": 8,
+    "vrs_rank": 6,
+    "elo": 1706,
+    "lineup_source": "last_match",
+    "players": [
+     {
+      "id": 20127,
+      "nick": "w0nderful",
+      "skill": 1.219,
+      "maps": 80
+     },
+     {
+      "id": 18987,
+      "nick": "b1t",
+      "skill": 1.178,
+      "maps": 80
+     },
+     {
+      "id": 22673,
+      "nick": "makazze",
+      "skill": 1.129,
+      "maps": 80
+     },
+     {
+      "id": 14759,
+      "nick": "iM",
+      "skill": 1.095,
+      "maps": 80
+     },
+     {
+      "id": 9816,
+      "nick": "Aleksib",
+      "skill": 1.044,
+      "maps": 80
+     }
+    ]
+   },
+   "p_team1": 0.4484,
+   "model_revision": "bo35-committee-v1",
+   "factors": [
+    {
+     "label": "Form at this event",
+     "value": "+2",
+     "favors": "team2",
+     "weight": -0.098
+    },
+    {
+     "label": "Strength on the expected maps",
+     "value": "+31 Elo",
+     "favors": "team2",
+     "weight": -0.074
+    },
+    {
+     "label": "Prior VRS ranking",
+     "value": "1.20×",
+     "favors": "team1",
+     "weight": 0.032
+    }
+   ],
+   "maps": [
+    {
+     "map": "Ancient",
+     "p_played": 0.747,
+     "p_team1": 0.436
+    },
+    {
+     "map": "Mirage",
+     "p_played": 0.663,
+     "p_team1": 0.432
+    },
+    {
+     "map": "Cache",
+     "p_played": 0.583,
+     "p_team1": 0.436
+    },
+    {
+     "map": "Anubis",
+     "p_played": 0.52,
+     "p_team1": 0.436
+    },
+    {
+     "map": "Nuke",
+     "p_played": 0.187,
+     "p_team1": 0.437
+    },
+    {
+     "map": "Inferno",
+     "p_played": 0.18,
+     "p_team1": 0.437
+    },
+    {
+     "map": "Dust2",
+     "p_played": 0.12,
+     "p_team1": 0.437
+    }
+   ],
+   "hltv_url": "https://www.hltv.org/matches/2400790/x",
+   "forecast_snapshot": {
+    "match_id": 2400790,
+    "revision": "bo35-committee-v1",
+    "made_at": 1796577450,
+    "start_ts": 1796904000,
+    "team1_id": 13286,
+    "team2_id": 4608,
+    "p_team1": 0.44837647848401657,
+    "inputs": {
+     "lineups": [
+      {
+       "team_id": 13286,
+       "players": [
+        19164,
+        19187,
+        23553,
+        20584,
+        22203
+       ],
+       "source": "last_match"
+      },
+      {
+       "team_id": 4608,
+       "players": [
+        9816,
+        14759,
+        18987,
+        20127,
+        22673
+       ],
+       "source": "last_match"
+      }
+     ],
+     "features": {
+      "veto_logit": 0.1732016020642741,
+      "map_adv": 37.342019146263915,
+      "player_form_diff": 0.054884611422880925,
+      "depth_diff": -8.576761766199148e-05,
+      "experience_diff": -14.0,
+      "event_form_diff": 2.0,
+      "load_7d_diff": -4.0
+     },
+     "player_form": "2*(kills+1)/(kills+deaths+2)",
+     "best_of": 3,
+     "veto_stage": "playoffs",
+     "veto_order": [
+      [
+       "A",
+       "removed"
+      ],
+      [
+       "B",
+       "removed"
+      ],
+      [
+       "A",
+       "picked"
+      ],
+      [
+       "B",
+       "picked"
+      ],
+      [
+       "B",
+       "removed"
+      ],
+      [
+       "A",
+       "removed"
+      ]
+     ],
+     "p_match": 0.49219526153365717,
+     "p_map": 0.40749394114341375,
+     "challenger": {
+      "revision": "ensemble-kd-vrs90-v1",
+      "p_team1": 0.45130517929164315,
+      "p_match": 0.4951164174398726,
+      "vrs": {
+       "gap": 0.1823215567939546,
+       "observations": [
+        {
+         "rank": 5,
+         "day": 20791,
+         "match_id": 2400776
+        },
+        {
+         "rank": 6,
+         "day": 20793,
+         "match_id": 2400787
+        }
+       ],
+       "used": true
+      }
+     },
+     "veto_habits": {
+      "13286": [
+       {
+        "Inferno": 35,
+        "Overpass": 1,
+        "Nuke": 9,
+        "Dust2": 14,
+        "Ancient": 3,
+        "Anubis": 6,
+        "Cache": 6
+       },
+       {
+        "Ancient": 8,
+        "Mirage": 5,
+        "Anubis": 3,
+        "Cache": 4,
+        "Dust2": 2
+       }
+      ],
+      "4608": [
+       {
+        "Nuke": 28,
+        "Overpass": 3,
+        "Anubis": 9,
+        "Dust2": 41,
+        "Cache": 13,
+        "Ancient": 11,
+        "Inferno": 6,
+        "Mirage": 7
+       },
+       {
+        "Mirage": 6,
+        "Inferno": 4,
+        "Ancient": 12,
+        "Cache": 8,
+        "Anubis": 2,
+        "Nuke": 1,
+        "Dust2": 1
+       }
+      ]
+     },
+     "map_inputs": {
+      "Ancient": [
+       -16.836379597882114,
+       17.81020098230104,
+       -0.047530288909599316,
+       0.0,
+       0.054884611422880925,
+       -8.576761766199148e-05,
+       -14.0,
+       2.0,
+       -4.0
+      ],
+      "Anubis": [
+       -16.836379597882114,
+       16.78133713535125,
+       0.0,
+       0.0,
+       0.054884611422880925,
+       -8.576761766199148e-05,
+       -14.0,
+       2.0,
+       -4.0
+      ],
+      "Cache": [
+       -16.836379597882114,
+       29.484516566485105,
+       0.13636363636363635,
+       0.0,
+       0.054884611422880925,
+       -8.576761766199148e-05,
+       -14.0,
+       2.0,
+       -4.0
+      ],
+      "Dust2": [
+       -16.836379597882114,
+       -5.012593343902161,
+       0.006302521008403339,
+       0.0,
+       0.054884611422880925,
+       -8.576761766199148e-05,
+       -14.0,
+       2.0,
+       -4.0
+      ],
+      "Inferno": [
+       -16.836379597882114,
+       6.394988917513421,
+       0.026315789473684237,
+       0.0,
+       0.054884611422880925,
+       -8.576761766199148e-05,
+       -14.0,
+       2.0,
+       -4.0
+      ],
+      "Mirage": [
+       -16.836379597882114,
+       111.4952094472431,
+       0.16505480335267575,
+       0.0,
+       0.054884611422880925,
+       -8.576761766199148e-05,
+       -14.0,
+       2.0,
+       -4.0
+      ],
+      "Nuke": [
+       -16.836379597882114,
+       -9.138741103825385,
+       -0.2121212121212121,
+       0.0,
+       0.054884611422880925,
+       -8.576761766199148e-05,
+       -14.0,
+       2.0,
+       -4.0
+      ]
+     },
+     "map_forecast": [
+      {
+       "map": "Ancient",
+       "p_played": 0.747,
+       "p_team1": 0.436
+      },
+      {
+       "map": "Mirage",
+       "p_played": 0.663,
+       "p_team1": 0.432
+      },
+      {
+       "map": "Cache",
+       "p_played": 0.583,
+       "p_team1": 0.436
+      },
+      {
+       "map": "Anubis",
+       "p_played": 0.52,
+       "p_team1": 0.436
+      },
+      {
+       "map": "Nuke",
+       "p_played": 0.187,
+       "p_team1": 0.437
+      },
+      {
+       "map": "Inferno",
+       "p_played": 0.18,
+       "p_team1": 0.437
+      },
+      {
+       "map": "Dust2",
+       "p_played": 0.12,
+       "p_team1": 0.437
+      }
+     ],
+     "p_elo": 0.4637125572299126,
+     "p_rank": 0.0,
+     "committee_members": [
+      {
+       "family": "core",
+       "history": "core",
+       "p_team1": 0.4382033674749932,
+       "p_map": 0.4038314729242266,
+       "features": {
+        "veto_logit": 0.1732016020642741,
+        "map_adv": 37.342019146263915,
+        "player_form_diff": 0.054884611422880925,
+        "depth_diff": -8.576761766199148e-05,
+        "experience_diff": -14.0,
+        "event_form_diff": 2.0,
+        "load_7d_diff": -4.0
+       },
+       "lineups": [
+        {
+         "team_id": 13286,
+         "players": [
+          19164,
+          19187,
+          23553,
+          20584,
+          22203
+         ],
+         "source": "last_match"
+        },
+        {
+         "team_id": 4608,
+         "players": [
+          9816,
+          14759,
+          18987,
+          20127,
+          22673
+         ],
+         "source": "last_match"
+        }
+       ],
+       "vrs": {
+        "gap": 0.1823215567939546,
+        "observations": [
+         {
+          "rank": 5,
+          "day": 20791,
+          "match_id": 2400776
+         },
+         {
+          "rank": 6,
+          "day": 20793,
+          "match_id": 2400787
+         }
+        ],
+        "used": true
+       },
+       "valve": {
+        "gap": 1.32,
+        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
+        "team1_points": 1721,
+        "team2_points": 1589
+       }
+      },
+      {
+       "family": "rank",
+       "history": "extended",
+       "p_team1": 0.46862034414956283,
+       "p_map": 0.4086168685359651,
+       "features": {
+        "prior_hltv_ratio": -0.3184537311185346,
+        "prior_vrs_log_ratio": 0.1823215567939546,
+        "valve_points_diff": 1.32
+       },
+       "lineups": [
+        {
+         "team_id": 13286,
+         "players": [
+          19164,
+          19187,
+          23553,
+          20584,
+          22203
+         ],
+         "source": "last_match"
+        },
+        {
+         "team_id": 4608,
+         "players": [
+          9816,
+          14759,
+          18987,
+          20127,
+          22673
+         ],
+         "source": "last_match"
+        }
+       ],
+       "vrs": {
+        "gap": 0.1823215567939546,
+        "observations": [
+         {
+          "rank": 5,
+          "day": 20791,
+          "match_id": 2400776
+         },
+         {
+          "rank": 6,
+          "day": 20793,
+          "match_id": 2400787
+         }
+        ],
+        "used": true
+       },
+       "valve": {
+        "gap": 1.32,
+        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
+        "team1_points": 1721,
+        "team2_points": 1589
+       }
+      },
+      {
+       "family": "rating",
+       "history": "core",
+       "p_team1": 0.4968661276869684,
+       "p_map": null,
+       "features": {
+        "prior_hltv_ratio": -0.3184537311185346,
+        "prior_vrs_log_ratio": 0.1823215567939546,
+        "valve_points_diff": 1.32,
+        "series_elo_slow": -37.297841178169165,
+        "series_elo_fast": 8.37756859395995,
+        "series_elo_lan": -18.688571091817494,
+        "elo_diff": -16.836379597882114,
+        "veto_logit": 0.1732016020642741
+       },
+       "lineups": [
+        {
+         "team_id": 13286,
+         "players": [
+          19164,
+          19187,
+          23553,
+          20584,
+          22203
+         ],
+         "source": "last_match"
+        },
+        {
+         "team_id": 4608,
+         "players": [
+          9816,
+          14759,
+          18987,
+          20127,
+          22673
+         ],
+         "source": "last_match"
+        }
+       ],
+       "vrs": {
+        "gap": 0.1823215567939546,
+        "observations": [
+         {
+          "rank": 5,
+          "day": 20791,
+          "match_id": 2400776
+         },
+         {
+          "rank": 6,
+          "day": 20793,
+          "match_id": 2400787
+         }
+        ],
+        "used": true
+       },
+       "valve": {
+        "gap": 1.32,
+        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
+        "team1_points": 1721,
+        "team2_points": 1589
+       }
+      },
+      {
+       "family": "core_rank",
+       "history": "extended",
+       "p_team1": 0.4301064736844148,
+       "p_map": null,
+       "features": {
+        "veto_logit": 0.11931606995531041,
+        "map_adv": 30.767246603673524,
+        "player_form_diff": 0.054884611422880925,
+        "depth_diff": -0.001623755960582951,
+        "experience_diff": -12.0,
+        "event_form_diff": 2.0,
+        "load_7d_diff": -4.0,
+        "prior_hltv_ratio": -0.3184537311185346,
+        "prior_vrs_log_ratio": 0.1823215567939546,
+        "valve_points_diff": 1.32
+       },
+       "lineups": [
+        {
+         "team_id": 13286,
+         "players": [
+          19164,
+          19187,
+          23553,
+          20584,
+          22203
+         ],
+         "source": "last_match"
+        },
+        {
+         "team_id": 4608,
+         "players": [
+          9816,
+          14759,
+          18987,
+          20127,
+          22673
+         ],
+         "source": "last_match"
+        }
+       ],
+       "vrs": {
+        "gap": 0.1823215567939546,
+        "observations": [
+         {
+          "rank": 5,
+          "day": 20791,
+          "match_id": 2400776
+         },
+         {
+          "rank": 6,
+          "day": 20793,
+          "match_id": 2400787
+         }
+        ],
+        "used": true
+       },
+       "valve": {
+        "gap": 1.32,
+        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
+        "team1_points": 1721,
+        "team2_points": 1589
+       }
+      },
+      {
+       "family": "full",
+       "history": "core",
+       "p_team1": 0.4086442277875475,
+       "p_map": null,
+       "features": {
+        "veto_logit": 0.1732016020642741,
+        "map_adv": 37.342019146263915,
+        "player_form_diff": 0.054884611422880925,
+        "depth_diff": -8.576761766199148e-05,
+        "experience_diff": -14.0,
+        "event_form_diff": 2.0,
+        "load_7d_diff": -4.0,
+        "prior_hltv_ratio": -0.3184537311185346,
+        "prior_vrs_log_ratio": 0.1823215567939546,
+        "valve_points_diff": 1.32,
+        "series_elo_slow": -37.297841178169165,
+        "series_elo_fast": 8.37756859395995,
+        "series_elo_lan": -18.688571091817494,
+        "elo_diff": -16.836379597882114,
+        "map_winrate_diff": 0.11764705882352933,
+        "h2h_diff": -1.0,
+        "round_share_diff": -0.0024101282824466885,
+        "roster_stability_diff": 0.0,
+        "star_diff": -0.02790488859957474,
+        "weakest_diff": 0.04023237682687375
+       },
+       "lineups": [
+        {
+         "team_id": 13286,
+         "players": [
+          19164,
+          19187,
+          23553,
+          20584,
+          22203
+         ],
+         "source": "last_match"
+        },
+        {
+         "team_id": 4608,
+         "players": [
+          9816,
+          14759,
+          18987,
+          20127,
+          22673
+         ],
+         "source": "last_match"
+        }
+       ],
+       "vrs": {
+        "gap": 0.1823215567939546,
+        "observations": [
+         {
+          "rank": 5,
+          "day": 20791,
+          "match_id": 2400776
+         },
+         {
+          "rank": 6,
+          "day": 20793,
+          "match_id": 2400787
+         }
+        ],
+        "used": true
+       },
+       "valve": {
+        "gap": 1.32,
+        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
+        "team1_points": 1721,
+        "team2_points": 1589
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "match_id": 2400791,
+   "start_time": "2026-12-11T09:00:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "stage": "Best of 3 (LAN) * Quarter-final",
+   "best_of": 3,
+   "lan": true,
+   "team1": {
+    "id": 9565,
+    "name": "Vitality",
+    "hltv_rank": 4,
+    "vrs_rank": 3,
+    "elo": 1777,
+    "lineup_source": "last_match",
+    "players": [
+     {
+      "id": 11893,
+      "nick": "ZywOo",
+      "skill": 1.221,
+      "maps": 80
+     },
+     {
+      "id": 11816,
+      "nick": "ropz",
+      "skill": 1.204,
+      "maps": 80
+     },
+     {
+      "id": 16693,
+      "nick": "flameZ",
+      "skill": 1.119,
+      "maps": 80
+     },
+     {
+      "id": 18462,
+      "nick": "mezii",
+      "skill": 1.102,
+      "maps": 80
+     },
+     {
+      "id": 7322,
+      "nick": "apEX",
+      "skill": 1.029,
+      "maps": 80
+     }
+    ]
    },
    "team2": {
     "id": 10621,
-    "name": "1win"
+    "name": "1win",
+    "hltv_rank": 15,
+    "vrs_rank": 10,
+    "elo": 1593,
+    "lineup_source": "last_match",
+    "players": [
+     {
+      "id": 21348,
+      "nick": "ArtFr0st",
+      "skill": 1.164,
+      "maps": 77
+     },
+     {
+      "id": 20101,
+      "nick": "fame",
+      "skill": 1.094,
+      "maps": 80
+     },
+     {
+      "id": 16555,
+      "nick": "Ax1Le",
+      "skill": 1.087,
+      "maps": 80
+     },
+     {
+      "id": 19235,
+      "nick": "BELCHONOKK",
+      "skill": 1.027,
+      "maps": 80
+     },
+     {
+      "id": 16921,
+      "nick": "nafany",
+      "skill": 0.985,
+      "maps": 71
+     }
+    ]
    },
-   "status": "finished",
-   "stage": "Best of 3 (LAN) * Swiss round 3 (teams with a 2-0 record). Winner advances to playoffs.",
+   "p_team1": 0.7524,
+   "model_revision": "bo35-committee-v1",
+   "factors": [
+    {
+     "label": "Map pool and expected veto",
+     "value": "76% series win on likely maps",
+     "favors": "team1",
+     "weight": 0.273
+    },
+    {
+     "label": "Prior VRS ranking",
+     "value": "4.00×",
+     "favors": "team1",
+     "weight": 0.248
+    },
+    {
+     "label": "Elo difference",
+     "value": "+184",
+     "favors": "team1",
+     "weight": 0.18
+    }
+   ],
+   "maps": [
+    {
+     "map": "Dust2",
+     "p_played": 0.913,
+     "p_team1": 0.683
+    },
+    {
+     "map": "Cache",
+     "p_played": 0.773,
+     "p_team1": 0.685
+    },
+    {
+     "map": "Mirage",
+     "p_played": 0.587,
+     "p_team1": 0.684
+    },
+    {
+     "map": "Inferno",
+     "p_played": 0.33,
+     "p_team1": 0.682
+    },
+    {
+     "map": "Anubis",
+     "p_played": 0.237,
+     "p_team1": 0.689
+    },
+    {
+     "map": "Nuke",
+     "p_played": 0.097,
+     "p_team1": 0.684
+    },
+    {
+     "map": "Ancient",
+     "p_played": 0.063,
+     "p_team1": 0.684
+    }
+   ],
+   "hltv_url": "https://www.hltv.org/matches/2400791/x",
+   "forecast_snapshot": {
+    "match_id": 2400791,
+    "revision": "bo35-committee-v1",
+    "made_at": 1796577450,
+    "start_ts": 1796979600,
+    "team1_id": 9565,
+    "team2_id": 10621,
+    "p_team1": 0.7524437476349076,
+    "inputs": {
+     "lineups": [
+      {
+       "team_id": 9565,
+       "players": [
+        7322,
+        11816,
+        11893,
+        16693,
+        18462
+       ],
+       "source": "last_match"
+      },
+      {
+       "team_id": 10621,
+       "players": [
+        16555,
+        21348,
+        20101,
+        16921,
+        19235
+       ],
+       "source": "last_match"
+      }
+     ],
+     "features": {
+      "veto_logit": 1.4320750097239086,
+      "map_adv": -19.00427793607881,
+      "player_form_diff": 0.06228200180044818,
+      "depth_diff": 0.06523882547479021,
+      "experience_diff": 25.0,
+      "event_form_diff": 0.0,
+      "load_7d_diff": -3.0
+     },
+     "player_form": "2*(kills+1)/(kills+deaths+2)",
+     "best_of": 3,
+     "veto_stage": "playoffs",
+     "veto_order": [
+      [
+       "A",
+       "removed"
+      ],
+      [
+       "B",
+       "removed"
+      ],
+      [
+       "A",
+       "picked"
+      ],
+      [
+       "B",
+       "picked"
+      ],
+      [
+       "B",
+       "removed"
+      ],
+      [
+       "A",
+       "removed"
+      ]
+     ],
+     "p_match": 0.6976580757177454,
+     "p_map": 0.777176154403189,
+     "challenger": {
+      "revision": "ensemble-kd-vrs90-v1",
+      "p_team1": 0.7435131001475321,
+      "p_match": 0.7098500458918754,
+      "vrs": {
+       "gap": 1.3862943611198906,
+       "observations": [
+        {
+         "rank": 3,
+         "day": 20792,
+         "match_id": 2400780
+        },
+        {
+         "rank": 12,
+         "day": 20792,
+         "match_id": 2400782
+        }
+       ],
+       "used": true
+      }
+     },
+     "veto_habits": {
+      "9565": [
+       {
+        "Ancient": 76,
+        "Anubis": 8,
+        "Mirage": 11,
+        "Cache": 5,
+        "Dust2": 1,
+        "Nuke": 11,
+        "Inferno": 1
+       },
+       {
+        "Overpass": 1,
+        "Inferno": 7,
+        "Dust2": 16,
+        "Nuke": 5,
+        "Cache": 8,
+        "Anubis": 1,
+        "Mirage": 1
+       }
+      ],
+      "10621": [
+       {
+        "Nuke": 24,
+        "Anubis": 3,
+        "Inferno": 8,
+        "Ancient": 6
+       },
+       {
+        "Dust2": 5,
+        "Cache": 5,
+        "Mirage": 1
+       }
+      ]
+     },
+     "map_inputs": {
+      "Ancient": [
+       184.07484200869817,
+       -3.6966123281348455,
+       0.23809523809523808,
+       0.0,
+       0.06228200180044818,
+       0.06523882547479021,
+       25.0,
+       0.0,
+       -3.0
+      ],
+      "Anubis": [
+       184.07484200869817,
+       -137.05920700901916,
+       -0.16666666666666669,
+       0.0,
+       0.06228200180044818,
+       0.06523882547479021,
+       25.0,
+       0.0,
+       -3.0
+      ],
+      "Cache": [
+       184.07484200869817,
+       -51.776020439929795,
+       0.04784688995215314,
+       0.0,
+       0.06228200180044818,
+       0.06523882547479021,
+       25.0,
+       0.0,
+       -3.0
+      ],
+      "Dust2": [
+       184.07484200869817,
+       16.690595537795296,
+       0.2735849056603774,
+       0.0,
+       0.06228200180044818,
+       0.06523882547479021,
+       25.0,
+       0.0,
+       -3.0
+      ],
+      "Inferno": [
+       184.07484200869817,
+       48.44565404511092,
+       0.393939393939394,
+       0.0,
+       0.06228200180044818,
+       0.06523882547479021,
+       25.0,
+       0.0,
+       -3.0
+      ],
+      "Mirage": [
+       184.07484200869817,
+       -22.922049662971773,
+       -0.03928571428571426,
+       0.0,
+       0.06228200180044818,
+       0.06523882547479021,
+       25.0,
+       0.0,
+       -3.0
+      ],
+      "Nuke": [
+       184.07484200869817,
+       -21.566767436936463,
+       0.1785714285714286,
+       0.0,
+       0.06228200180044818,
+       0.06523882547479021,
+       25.0,
+       0.0,
+       -3.0
+      ]
+     },
+     "map_forecast": [
+      {
+       "map": "Dust2",
+       "p_played": 0.913,
+       "p_team1": 0.683
+      },
+      {
+       "map": "Cache",
+       "p_played": 0.773,
+       "p_team1": 0.685
+      },
+      {
+       "map": "Mirage",
+       "p_played": 0.587,
+       "p_team1": 0.684
+      },
+      {
+       "map": "Inferno",
+       "p_played": 0.33,
+       "p_team1": 0.682
+      },
+      {
+       "map": "Anubis",
+       "p_played": 0.237,
+       "p_team1": 0.689
+      },
+      {
+       "map": "Nuke",
+       "p_played": 0.097,
+       "p_team1": 0.684
+      },
+      {
+       "map": "Ancient",
+       "p_played": 0.063,
+       "p_team1": 0.684
+      }
+     ],
+     "p_elo": 0.8353642150334939,
+     "p_rank": 1.0,
+     "committee_members": [
+      {
+       "family": "core",
+       "history": "core",
+       "p_team1": 0.7366843963230776,
+       "p_map": 0.7638035241194288,
+       "features": {
+        "veto_logit": 1.4320750097239086,
+        "map_adv": -19.00427793607881,
+        "player_form_diff": 0.06228200180044818,
+        "depth_diff": 0.06523882547479021,
+        "experience_diff": 25.0,
+        "event_form_diff": 0.0,
+        "load_7d_diff": -3.0
+       },
+       "lineups": [
+        {
+         "team_id": 9565,
+         "players": [
+          7322,
+          11816,
+          11893,
+          16693,
+          18462
+         ],
+         "source": "last_match"
+        },
+        {
+         "team_id": 10621,
+         "players": [
+          16555,
+          21348,
+          20101,
+          16921,
+          19235
+         ],
+         "source": "last_match"
+        }
+       ],
+       "vrs": {
+        "gap": 1.3862943611198906,
+        "observations": [
+         {
+          "rank": 3,
+          "day": 20792,
+          "match_id": 2400780
+         },
+         {
+          "rank": 12,
+          "day": 20792,
+          "match_id": 2400782
+         }
+        ],
+        "used": true
+       },
+       "valve": {
+        "gap": 3.24,
+        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
+        "team1_points": 1922,
+        "team2_points": 1598
+       }
+      },
+      {
+       "family": "rank",
+       "history": "extended",
+       "p_team1": 0.7394644153184131,
+       "p_map": 0.7723518735955187,
+       "features": {
+        "prior_hltv_ratio": 1.3217558399823195,
+        "prior_vrs_log_ratio": 1.3862943611198906,
+        "valve_points_diff": 3.24
+       },
+       "lineups": [
+        {
+         "team_id": 9565,
+         "players": [
+          7322,
+          11816,
+          11893,
+          16693,
+          18462
+         ],
+         "source": "last_match"
+        },
+        {
+         "team_id": 10621,
+         "players": [
+          16555,
+          21348,
+          20101,
+          16921,
+          19235
+         ],
+         "source": "last_match"
+        }
+       ],
+       "vrs": {
+        "gap": 1.3862943611198906,
+        "observations": [
+         {
+          "rank": 3,
+          "day": 20792,
+          "match_id": 2400780
+         },
+         {
+          "rank": 12,
+          "day": 20792,
+          "match_id": 2400782
+         }
+        ],
+        "used": true
+       },
+       "valve": {
+        "gap": 3.24,
+        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
+        "team1_points": 1922,
+        "team2_points": 1598
+       }
+      },
+      {
+       "family": "rating",
+       "history": "core",
+       "p_team1": 0.7701685534506852,
+       "p_map": null,
+       "features": {
+        "prior_hltv_ratio": 1.3217558399823195,
+        "prior_vrs_log_ratio": 1.3862943611198906,
+        "valve_points_diff": 3.24,
+        "series_elo_slow": 212.01937287211808,
+        "series_elo_fast": 177.6946713880982,
+        "series_elo_lan": 204.81681841041404,
+        "elo_diff": 184.07484200869817,
+        "veto_logit": 1.4320750097239086
+       },
+       "lineups": [
+        {
+         "team_id": 9565,
+         "players": [
+          7322,
+          11816,
+          11893,
+          16693,
+          18462
+         ],
+         "source": "last_match"
+        },
+        {
+         "team_id": 10621,
+         "players": [
+          16555,
+          21348,
+          20101,
+          16921,
+          19235
+         ],
+         "source": "last_match"
+        }
+       ],
+       "vrs": {
+        "gap": 1.3862943611198906,
+        "observations": [
+         {
+          "rank": 3,
+          "day": 20792,
+          "match_id": 2400780
+         },
+         {
+          "rank": 12,
+          "day": 20792,
+          "match_id": 2400782
+         }
+        ],
+        "used": true
+       },
+       "valve": {
+        "gap": 3.24,
+        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
+        "team1_points": 1922,
+        "team2_points": 1598
+       }
+      },
+      {
+       "family": "core_rank",
+       "history": "extended",
+       "p_team1": 0.7633575861986973,
+       "p_map": null,
+       "features": {
+        "veto_logit": 1.1581758704402108,
+        "map_adv": -14.847937983654342,
+        "player_form_diff": 0.06228200180044818,
+        "depth_diff": 0.07352990694762118,
+        "experience_diff": 18.0,
+        "event_form_diff": 0.0,
+        "load_7d_diff": -3.0,
+        "prior_hltv_ratio": 1.3217558399823195,
+        "prior_vrs_log_ratio": 1.3862943611198906,
+        "valve_points_diff": 3.24
+       },
+       "lineups": [
+        {
+         "team_id": 9565,
+         "players": [
+          7322,
+          11816,
+          11893,
+          16693,
+          18462
+         ],
+         "source": "last_match"
+        },
+        {
+         "team_id": 10621,
+         "players": [
+          16555,
+          21348,
+          20101,
+          16921,
+          19235
+         ],
+         "source": "last_match"
+        }
+       ],
+       "vrs": {
+        "gap": 1.3862943611198906,
+        "observations": [
+         {
+          "rank": 3,
+          "day": 20792,
+          "match_id": 2400780
+         },
+         {
+          "rank": 12,
+          "day": 20792,
+          "match_id": 2400782
+         }
+        ],
+        "used": true
+       },
+       "valve": {
+        "gap": 3.24,
+        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
+        "team1_points": 1922,
+        "team2_points": 1598
+       }
+      },
+      {
+       "family": "full",
+       "history": "core",
+       "p_team1": 0.7648497188631426,
+       "p_map": null,
+       "features": {
+        "veto_logit": 1.4320750097239086,
+        "map_adv": -19.00427793607881,
+        "player_form_diff": 0.06228200180044818,
+        "depth_diff": 0.06523882547479021,
+        "experience_diff": 25.0,
+        "event_form_diff": 0.0,
+        "load_7d_diff": -3.0,
+        "prior_hltv_ratio": 1.3217558399823195,
+        "prior_vrs_log_ratio": 1.3862943611198906,
+        "valve_points_diff": 3.24,
+        "series_elo_slow": 212.01937287211808,
+        "series_elo_fast": 177.6946713880982,
+        "series_elo_lan": 204.81681841041404,
+        "elo_diff": 184.07484200869817,
+        "map_winrate_diff": -0.05882352941176472,
+        "h2h_diff": 1.0,
+        "round_share_diff": 0.03187452567670129,
+        "roster_stability_diff": 0.0,
+        "star_diff": 0.05710006613363117,
+        "weakest_diff": 0.044046363173695924
+       },
+       "lineups": [
+        {
+         "team_id": 9565,
+         "players": [
+          7322,
+          11816,
+          11893,
+          16693,
+          18462
+         ],
+         "source": "last_match"
+        },
+        {
+         "team_id": 10621,
+         "players": [
+          16555,
+          21348,
+          20101,
+          16921,
+          19235
+         ],
+         "source": "last_match"
+        }
+       ],
+       "vrs": {
+        "gap": 1.3862943611198906,
+        "observations": [
+         {
+          "rank": 3,
+          "day": 20792,
+          "match_id": 2400780
+         },
+         {
+          "rank": 12,
+          "day": 20792,
+          "match_id": 2400782
+         }
+        ],
+        "used": true
+       },
+       "valve": {
+        "gap": 3.24,
+        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
+        "team1_points": 1922,
+        "team2_points": 1598
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "match_id": 2400792,
+   "start_time": "2026-12-11T12:00:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "stage": "Best of 3 (LAN) * Quarter-final",
    "best_of": 3,
    "lan": true,
-   "p_team1": 0.7256296290014053,
-   "winner": "team1",
-   "score": "2-0"
-  },
+   "team1": {
+    "id": 8297,
+    "name": "FURIA",
+    "hltv_rank": 1,
+    "vrs_rank": 1,
+    "elo": 1763,
+    "lineup_source": "last_match",
+    "players": [
+     {
+      "id": 24144,
+      "nick": "molodoy",
+      "skill": 1.231,
+      "maps": 80
+     },
+     {
+      "id": 15631,
+      "nick": "KSCERATO",
+      "skill": 1.224,
+      "maps": 80
+     },
+     {
+      "id": 12553,
+      "nick": "yuurih",
+      "skill": 1.121,
+      "maps": 80
+     },
+     {
+      "id": 13915,
+      "nick": "YEKINDAR",
+      "skill": 1.112,
+      "maps": 80
+     },
+     {
+      "id": 2023,
+      "nick": "FalleN",
+      "skill": 1.06,
+      "maps": 80
+     }
+    ]
+   },
+   "team2": {
+    "id": 7020,
+    "name": "Spirit",
+    "hltv_rank": 3,
+    "vrs_rank": 4,
+    "elo": 1731,
+    "lineup_source": "last_match",
+    "players": [
+     {
+      "id": 21167,
+      "nick": "donk",
+      "skill": 1.196,
+      "maps": 80
+     },
+     {
+      "id": 16920,
+      "nick": "sh1ro",
+      "skill": 1.19,
+      "maps": 80
+     },
+     {
+      "id": 19808,
+      "nick": "tN1R",
+      "skill": 1.107,
+      "maps": 80
+     },
+     {
+      "id": 20423,
+      "nick": "zont1x",
+      "skill": 1.09,
+      "maps": 80
+     },
+     {
+      "id": 18317,
+      "nick": "magixx",
+      "skill": 1.086,
+      "maps": 80
+     }
+    ]
+   },
+   "p_team1": 0.5445,
+   "model_revision": "bo35-committee-v1",
+   "factors": [
+    {
+     "label": "Prior VRS ranking",
+     "value": "4.00×",
+     "favors": "team1",
+     "weight": 0.239
+    },
+    {
+     "label": "Form at this event",
+     "value": "+2",
+     "favors": "team2",
+     "weight": -0.098
+    },
+    {
+     "label": "Map pool and expected veto",
+     "value": "62% series win on likely maps",
+     "favors": "team1",
+     "weight": 0.094
+    }
+   ],
+   "maps": [
+    {
+     "map": "Dust2",
+     "p_played": 0.827,
+     "p_team1": 0.469
+    },
+    {
+     "map": "Mirage",
+     "p_played": 0.613,
+     "p_team1": 0.47
+    },
+    {
+     "map": "Nuke",
+     "p_played": 0.553,
+     "p_team1": 0.468
+    },
+    {
+     "map": "Ancient",
+     "p_played": 0.41,
+     "p_team1": 0.474
+    },
+    {
+     "map": "Cache",
+     "p_played": 0.39,
+     "p_team1": 0.469
+    },
+    {
+     "map": "Anubis",
+     "p_played": 0.157,
+     "p_team1": 0.472
+    },
+    {
+     "map": "Inferno",
+     "p_played": 0.05,
+     "p_team1": 0.469
+    }
+   ],
+   "hltv_url": "https://www.hltv.org/matches/2400792/x",
+   "forecast_snapshot": {
+    "match_id": 2400792,
+    "revision": "bo35-committee-v1",
+    "made_at": 1796577450,
+    "start_ts": 1796990400,
+    "team1_id": 8297,
+    "team2_id": 7020,
+    "p_team1": 0.5445130050489109,
+    "inputs": {
+     "lineups": [
+      {
+       "team_id": 8297,
+       "players": [
+        2023,
+        12553,
+        15631,
+        13915,
+        24144
+       ],
+       "source": "last_match"
+      },
+      {
+       "team_id": 7020,
+       "players": [
+        16920,
+        18317,
+        21167,
+        19808,
+        20423
+       ],
+       "source": "last_match"
+      }
+     ],
+     "features": {
+      "veto_logit": 0.4337810243739789,
+      "map_adv": 18.021324950497988,
+      "player_form_diff": 0.05016117322918423,
+      "depth_diff": 0.01115511034915384,
+      "experience_diff": 12.0,
+      "event_form_diff": 2.0,
+      "load_7d_diff": -3.0
+     },
+     "player_form": "2*(kills+1)/(kills+deaths+2)",
+     "best_of": 3,
+     "veto_stage": "playoffs",
+     "veto_order": [
+      [
+       "A",
+       "removed"
+      ],
+      [
+       "B",
+       "removed"
+      ],
+      [
+       "A",
+       "picked"
+      ],
+      [
+       "B",
+       "picked"
+      ],
+      [
+       "B",
+       "removed"
+      ],
+      [
+       "A",
+       "removed"
+      ]
+     ],
+     "p_match": 0.5272989520719576,
+     "p_map": 0.44894870948949556,
+     "challenger": {
+      "revision": "ensemble-kd-vrs90-v1",
+      "p_team1": 0.5112874843332662,
+      "p_match": 0.5736262591770368,
+      "vrs": {
+       "gap": 1.3862943611198906,
+       "observations": [
+        {
+         "rank": 1,
+         "day": 20791,
+         "match_id": 2400778
+        },
+        {
+         "rank": 4,
+         "day": 20793,
+         "match_id": 2400788
+        }
+       ],
+       "used": true
+      }
+     },
+     "veto_habits": {
+      "8297": [
+       {
+        "Ancient": 25,
+        "Inferno": 17,
+        "Anubis": 70,
+        "Cache": 14,
+        "Dust2": 11,
+        "Mirage": 8,
+        "Nuke": 5
+       },
+       {
+        "Mirage": 11,
+        "Nuke": 11,
+        "Inferno": 9,
+        "Anubis": 1,
+        "Cache": 10,
+        "Dust2": 12
+       }
+      ],
+      "7020": [
+       {
+        "Inferno": 78,
+        "Ancient": 4,
+        "Nuke": 7,
+        "Cache": 14,
+        "Mirage": 6,
+        "Anubis": 5
+       },
+       {
+        "Dust2": 18,
+        "Mirage": 5,
+        "Ancient": 10,
+        "Anubis": 4,
+        "Nuke": 5
+       }
+      ]
+     },
+     "map_inputs": {
+      "Ancient": [
+       32.33554936953692,
+       -88.36405650323874,
+       -0.21180555555555558,
+       0.0,
+       0.05016117322918423,
+       0.01115511034915384,
+       12.0,
+       2.0,
+       -3.0
+      ],
+      "Anubis": [
+       32.33554936953692,
+       -41.735569986345055,
+       -0.2575757575757576,
+       0.0,
+       0.05016117322918423,
+       0.01115511034915384,
+       12.0,
+       2.0,
+       -3.0
+      ],
+      "Cache": [
+       32.33554936953692,
+       40.309201030183004,
+       0.04619565217391308,
+       0.0,
+       0.05016117322918423,
+       0.01115511034915384,
+       12.0,
+       2.0,
+       -3.0
+      ],
+      "Dust2": [
+       32.33554936953692,
+       41.67782794042584,
+       -0.0778985507246377,
+       0.0,
+       0.05016117322918423,
+       0.01115511034915384,
+       12.0,
+       2.0,
+       -3.0
+      ],
+      "Inferno": [
+       32.33554936953692,
+       49.523345380620235,
+       0.13888888888888884,
+       0.0,
+       0.05016117322918423,
+       0.01115511034915384,
+       12.0,
+       2.0,
+       -3.0
+      ],
+      "Mirage": [
+       32.33554936953692,
+       24.42791630062515,
+       -0.05223285486443385,
+       0.0,
+       0.05016117322918423,
+       0.01115511034915384,
+       12.0,
+       2.0,
+       -3.0
+      ],
+      "Nuke": [
+       32.33554936953692,
+       52.76914798146639,
+       0.011261261261261257,
+       0.0,
+       0.05016117322918423,
+       0.01115511034915384,
+       12.0,
+       2.0,
+       -3.0
+      ]
+     },
+     "map_forecast": [
+      {
+       "map": "Dust2",
+       "p_played": 0.827,
+       "p_team1": 0.469
+      },
+      {
+       "map": "Mirage",
+       "p_played": 0.613,
+       "p_team1": 0.47
+      },
+      {
+       "map": "Nuke",
+       "p_played": 0.553,
+       "p_team1": 0.468
+      },
+      {
+       "map": "Ancient",
+       "p_played": 0.41,
+       "p_team1": 0.474
+      },
+      {
+       "map": "Cache",
+       "p_played": 0.39,
+       "p_team1": 0.469
+      },
+      {
+       "map": "Anubis",
+       "p_played": 0.157,
+       "p_team1": 0.472
+      },
+      {
+       "map": "Inferno",
+       "p_played": 0.05,
+       "p_team1": 0.469
+      }
+     ],
+     "p_elo": 0.5694012480069195,
+     "p_rank": 1.0,
+     "committee_members": [
+      {
+       "family": "core",
+       "history": "core",
+       "p_team1": 0.48873836750783084,
+       "p_map": 0.4549606432645487,
+       "features": {
+        "veto_logit": 0.4337810243739789,
+        "map_adv": 18.021324950497988,
+        "player_form_diff": 0.05016117322918423,
+        "depth_diff": 0.01115511034915384,
+        "experience_diff": 12.0,
+        "event_form_diff": 2.0,
+        "load_7d_diff": -3.0
+       },
+       "lineups": [
+        {
+         "team_id": 8297,
+         "players": [
+          2023,
+          12553,
+          15631,
+          13915,
+          24144
+         ],
+         "source": "last_match"
+        },
+        {
+         "team_id": 7020,
+         "players": [
+          16920,
+          18317,
+          21167,
+          19808,
+          20423
+         ],
+         "source": "last_match"
+        }
+       ],
+       "vrs": {
+        "gap": 1.3862943611198906,
+        "observations": [
+         {
+          "rank": 1,
+          "day": 20791,
+          "match_id": 2400778
+         },
+         {
+          "rank": 4,
+          "day": 20793,
+          "match_id": 2400788
+         }
+        ],
+        "used": true
+       },
+       "valve": {
+        "gap": 0.7,
+        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
+        "team1_points": 1912,
+        "team2_points": 1842
+       }
+      },
+      {
+       "family": "rank",
+       "history": "extended",
+       "p_team1": 0.5632590104981909,
+       "p_map": 0.4631531066769541,
+       "features": {
+        "prior_hltv_ratio": 1.0986122886681098,
+        "prior_vrs_log_ratio": 1.3862943611198906,
+        "valve_points_diff": 0.7
+       },
+       "lineups": [
+        {
+         "team_id": 8297,
+         "players": [
+          2023,
+          12553,
+          15631,
+          13915,
+          24144
+         ],
+         "source": "last_match"
+        },
+        {
+         "team_id": 7020,
+         "players": [
+          16920,
+          18317,
+          21167,
+          19808,
+          20423
+         ],
+         "source": "last_match"
+        }
+       ],
+       "vrs": {
+        "gap": 1.3862943611198906,
+        "observations": [
+         {
+          "rank": 1,
+          "day": 20791,
+          "match_id": 2400778
+         },
+         {
+          "rank": 4,
+          "day": 20793,
+          "match_id": 2400788
+         }
+        ],
+        "used": true
+       },
+       "valve": {
+        "gap": 0.7,
+        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
+        "team1_points": 1912,
+        "team2_points": 1842
+       }
+      },
+      {
+       "family": "rating",
+       "history": "core",
+       "p_team1": 0.6200164284086499,
+       "p_map": null,
+       "features": {
+        "prior_hltv_ratio": 1.0986122886681098,
+        "prior_vrs_log_ratio": 1.3862943611198906,
+        "valve_points_diff": 0.7,
+        "series_elo_slow": -17.61206766361647,
+        "series_elo_fast": 51.71389554457255,
+        "series_elo_lan": 15.401428583269762,
+        "elo_diff": 32.33554936953692,
+        "veto_logit": 0.4337810243739789
+       },
+       "lineups": [
+        {
+         "team_id": 8297,
+         "players": [
+          2023,
+          12553,
+          15631,
+          13915,
+          24144
+         ],
+         "source": "last_match"
+        },
+        {
+         "team_id": 7020,
+         "players": [
+          16920,
+          18317,
+          21167,
+          19808,
+          20423
+         ],
+         "source": "last_match"
+        }
+       ],
+       "vrs": {
+        "gap": 1.3862943611198906,
+        "observations": [
+         {
+          "rank": 1,
+          "day": 20791,
+          "match_id": 2400778
+         },
+         {
+          "rank": 4,
+          "day": 20793,
+          "match_id": 2400788
+         }
+        ],
+        "used": true
+       },
+       "valve": {
+        "gap": 0.7,
+        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
+        "team1_points": 1912,
+        "team2_points": 1842
+       }
+      },
+      {
+       "family": "core_rank",
+       "history": "extended",
+       "p_team1": 0.5199506059838772,
+       "p_map": null,
+       "features": {
+        "veto_logit": 0.5014334415472222,
+        "map_adv": 26.91586604780294,
+        "player_form_diff": 0.05016117322918423,
+        "depth_diff": 0.014445718400588614,
+        "experience_diff": 11.0,
+        "event_form_diff": 2.0,
+        "load_7d_diff": -3.0,
+        "prior_hltv_ratio": 1.0986122886681098,
+        "prior_vrs_log_ratio": 1.3862943611198906,
+        "valve_points_diff": 0.7
+       },
+       "lineups": [
+        {
+         "team_id": 8297,
+         "players": [
+          2023,
+          12553,
+          15631,
+          13915,
+          24144
+         ],
+         "source": "last_match"
+        },
+        {
+         "team_id": 7020,
+         "players": [
+          16920,
+          18317,
+          21167,
+          19808,
+          20423
+         ],
+         "source": "last_match"
+        }
+       ],
+       "vrs": {
+        "gap": 1.3862943611198906,
+        "observations": [
+         {
+          "rank": 1,
+          "day": 20791,
+          "match_id": 2400778
+         },
+         {
+          "rank": 4,
+          "day": 20793,
+          "match_id": 2400788
+         }
+        ],
+        "used": true
+       },
+       "valve": {
+        "gap": 0.7,
+        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
+        "team1_points": 1912,
+        "team2_points": 1842
+       }
+      },
+      {
+       "family": "full",
+       "history": "core",
+       "p_team1": 0.5530015533884333,
+       "p_map": null,
+       "features": {
+        "veto_logit": 0.4337810243739789,
+        "map_adv": 18.021324950497988,
+        "player_form_diff": 0.05016117322918423,
+        "depth_diff": 0.01115511034915384,
+        "experience_diff": 12.0,
+        "event_form_diff": 2.0,
+        "load_7d_diff": -3.0,
+        "prior_hltv_ratio": 1.0986122886681098,
+        "prior_vrs_log_ratio": 1.3862943611198906,
+        "valve_points_diff": 0.7,
+        "series_elo_slow": -17.61206766361647,
+        "series_elo_fast": 51.71389554457255,
+        "series_elo_lan": 15.401428583269762,
+        "elo_diff": 32.33554936953692,
+        "map_winrate_diff": 0.3529411764705882,
+        "h2h_diff": -1.0,
+        "round_share_diff": 0.05428400350908136,
+        "roster_stability_diff": 0.0,
+        "star_diff": 0.034629662588214094,
+        "weakest_diff": -0.02576659590255881
+       },
+       "lineups": [
+        {
+         "team_id": 8297,
+         "players": [
+          2023,
+          12553,
+          15631,
+          13915,
+          24144
+         ],
+         "source": "last_match"
+        },
+        {
+         "team_id": 7020,
+         "players": [
+          16920,
+          18317,
+          21167,
+          19808,
+          20423
+         ],
+         "source": "last_match"
+        }
+       ],
+       "vrs": {
+        "gap": 1.3862943611198906,
+        "observations": [
+         {
+          "rank": 1,
+          "day": 20791,
+          "match_id": 2400778
+         },
+         {
+          "rank": 4,
+          "day": 20793,
+          "match_id": 2400788
+         }
+        ],
+        "used": true
+       },
+       "valve": {
+        "gap": 0.7,
+        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
+        "team1_points": 1912,
+        "team2_points": 1842
+       }
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "schedule": [
   {
    "match_id": 2400780,
    "start_time": "2026-12-05T06:00:00Z",
@@ -235,17 +3085,17 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "status": "live",
+   "status": "finished",
    "stage": "Best of 3 (LAN) * Swiss round 5 (teams with a 2-2 record). Winner advances to playoffs, losing team is eliminated.",
    "best_of": 3,
    "lan": true,
    "p_team1": 0.6031559089666224,
-   "winner": null,
-   "score": null
+   "winner": "team1",
+   "score": "2-0"
   },
   {
    "match_id": 2400788,
-   "start_time": "2026-12-06T12:00:00Z",
+   "start_time": "2026-12-06T12:20:00Z",
    "event": {
     "id": 8302,
     "name": "PGL Major Singapore 2026",
@@ -259,13 +3109,13 @@
     "id": 7020,
     "name": "Spirit"
    },
-   "status": "pending_result",
+   "status": "finished",
    "stage": "Best of 3 (LAN) * Swiss round 5 (teams with a 2-2 record). Winner advances to playoffs, losing team is eliminated.",
    "best_of": 3,
    "lan": true,
    "p_team1": 0.5504224818642367,
-   "winner": null,
-   "score": null
+   "winner": "team2",
+   "score": "1-2"
   }
  ],
  "events": [
