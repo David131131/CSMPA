@@ -193,7 +193,7 @@ test("a shared board restores identical odds and preserves the recipient’s dra
   await page.getByRole("button", { name: "Clear slot" }).click();
   await expect(page.locator(".pick-count")).toHaveText("9 / 10 picks");
   const sharedChance = await pass.innerText();
-  await page.getByRole("button", { name: "Share picks" }).click();
+  await page.getByRole("button", { name: "Copy share link" }).click();
   const linkField = page.getByRole("textbox", { name: "Pick’Em share link" });
   await expect(linkField).toBeVisible();
   const share = await linkField.inputValue();
@@ -216,6 +216,50 @@ test("a shared board restores identical odds and preserves the recipient’s dra
   await expect(page.locator(".share-preview")).toBeHidden();
   await expect(page.locator(".pick-count")).toHaveText("9 / 10 picks");
   await expect(pass).toHaveText(sharedChance);
+});
+
+test("mobile Pick’Em downloads its current picks as a PNG and copies the same draft", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.clock.setFixedTime(new Date(Date.parse(stage.firstMatch) - 60000));
+  await page.addInitScript(() => {
+    window.imageText = [];
+    const fillText = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText = function (text, ...arguments_) {
+      window.imageText.push(text);
+      return fillText.call(this, text, ...arguments_);
+    };
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: async (text) => { window.copiedPickEm = text; } },
+    });
+  });
+  await page.goto("./zh/pickem/");
+  const slots = page.locator(".team-slot");
+  await slots.nth(0).click();
+  await page.getByRole("dialog").locator('[data-pick="5995"]').click();
+  const selectedName = await slots.nth(0).locator(".slot-name").innerText();
+  await slots.nth(1).click();
+  await page.locator(".clear-slot").click();
+  const percent = await page.locator(".pick-pass").innerText();
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "导出竞猜图" }).click(),
+  ]);
+  expect(download.suggestedFilename()).toMatch(/^csmpa-pickem-.*\.png$/);
+  const png = await readFile(await download.path());
+  expect(png.subarray(0, 8)).toEqual(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1080, 1080]);
+  expect(await page.evaluate(() => window.imageText)).toEqual(
+    expect.arrayContaining([selectedName, percent, "空位", "9/10", "CSMPA.CN"]),
+  );
+
+  await page.getByRole("button", { name: "复制分享链接" }).click();
+  const shared = await page.evaluate(() => window.copiedPickEm);
+  expect(shared).toMatch(/\/zh\/pickem\/[^/]+\/#picks=1\.5995\.0\./);
+  await expect(page.locator(".share-status")).toHaveText("已复制竞猜链接。");
+  await page.goto(shared);
+  await expect(page.locator(".share-preview")).toBeVisible();
+  await expect(slots.nth(0).locator(".slot-name")).toHaveText(selectedName);
+  await expect(page.locator(".pick-pass")).toHaveText(percent);
 });
 
 test("home entry opens the board and lets a keyboard user compare teams by slot", async ({

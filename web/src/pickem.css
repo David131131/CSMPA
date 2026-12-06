@@ -737,7 +737,7 @@
 .hub-actions button:hover {
   background: #ffe1ab;
 }
-.hub-actions .share-picks,
+.hub-actions :is(.share-picks, .export-image),
 .hub-actions a {
   color: #ffebd3;
   background: #221b20d9;
@@ -747,10 +747,14 @@
   background: transparent;
   border-color: transparent;
 }
-.hub-actions .share-picks:hover,
+.hub-actions :is(.share-picks, .export-image):hover,
 .hub-actions a:hover {
   background: #34282ce8;
   border-color: #dbb683;
+}
+.hub-actions .export-image:disabled {
+  opacity: 0.65;
+  cursor: wait;
 }
 .hub-actions :is(button, a):active {
   filter: brightness(0.86);
@@ -1120,5 +1124,12 @@
   border: 1px solid var(--line);
 }
 .share-url {
-  width: min(100%, 60ch);
+  flex-basis: 100%;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  font: 500 0.825rem/1.4 var(--mono);
+  color: #ffebd3;
+  background: #211a21;
+  border-color: #c1a58980;
 }

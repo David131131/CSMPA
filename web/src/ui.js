@@ -15,6 +15,8 @@ import down from "lucide/icons/chevron-down.svg?raw";
 import right from "lucide/icons/arrow-right.svg?raw";
 import left from "lucide/icons/arrow-left.svg?raw";
 import layers from "lucide/icons/layers.svg?raw";
+import download from "lucide/icons/download.svg?raw";
+import link from "lucide/icons/link.svg?raw";
 
 import signal from "lucide/icons/radio.svg?raw";
 import github from "lucide/icons/github.svg?raw";
@@ -46,6 +48,8 @@ const icons = {
   right,
   left,
   layers,
+  download,
+  link,
 };
 export const icon = (key) =>
   '<span class="icon" aria-hidden="true">' + icons[key] + "</span>";
