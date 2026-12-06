@@ -66,6 +66,7 @@ export async function publishPages(dir) {
   const shell = await readFile(resolve(dir, "index.html"), "utf8");
   const schedule = await optionalJson(resolve("data", "upcoming.json"), { matches: [] });
   const history = await optionalJson(resolve("data", "history.json"), { matches: [] });
+  const scorecards = await optionalJson(resolve("data", "scorecards", "index.json"), { matches: [] });
   const stage = await optionalJson(resolve("pickem", "stage.json"));
   const translations = await optionalJson(resolve("src", "zh-CN.json"));
   const stages = new Map([[boardKey(stage), stage]]);
@@ -75,7 +76,7 @@ export async function publishPages(dir) {
   }
   const rows = new Map();
   const eventRows = new Map((schedule.events ?? []).map(event => [event.id, { ...event, matches: [] }]));
-  for (const row of [...history.matches, ...(schedule.schedule ?? []), ...schedule.matches]) {
+  for (const row of [...scorecards.matches, ...history.matches, ...(schedule.schedule ?? []), ...schedule.matches]) {
     if (!Number.isSafeInteger(row.match_id) || !row.team1?.name || !row.team2?.name || !Number.isFinite(Date.parse(row.start_time))) continue;
     rows.set(row.match_id, { ...rows.get(row.match_id), ...row });
   }

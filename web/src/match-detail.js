@@ -3,6 +3,8 @@ import { mapChart, playerChart, resultCharts } from "./match-charts.js";
 import { lineup } from "./lineup.js";
 import { displayEvent, matchName, probability, stage, tags } from "./match-ui.js";
 import { day, empty, escape as e, feed, icon, notice, pct, time } from "./ui.js";
+import { getScorecard, validId } from "./scorecard.js";
+import { bindScorecard, scorecardPanels } from "./postmatch.js";
 import "./match-detail.css";
 
 function detailHeader(title, description = "") {
@@ -132,20 +134,32 @@ function matchSummary(match) {
 }
 
 export async function matchDetail(root, id) {
-  let source, match, related = [];
-  if (/^\d+$/.test(id ?? "")) {
-    source = await feed("upcoming");
-    match = source.data.matches.find((row) => String(row.match_id) === id);
+  let source, match, card, related = [];
+  if (validId(id)) {
+    const matchId = Number(id);
+    source = await feed("upcoming").catch(() => null);
+    match = source?.data.matches.find(row => row.match_id === matchId);
     if (!match) {
-      const scheduled = source.data.schedule?.find((row) => String(row.match_id) === id);
-      const archive = await feed("history").catch((error) => {
-        if (!scheduled) throw error;
-        return null;
-      });
-      if (archive && (!archive.mock || source.mock)) related = archive.data.matches;
-      const archived = related.find((row) => String(row.match_id) === id);
+      const scheduled = source?.data.schedule?.find(row => row.match_id === matchId);
+      const [archive, scorecard] = await Promise.all([
+        feed("history").catch(() => null),
+        getScorecard(matchId).catch(() => null),
+      ]);
+      if (archive && (!archive.mock || (source?.mock && !scorecard))) related = archive.data.matches;
+      const archived = related.find(row => row.match_id === matchId);
       match = archived ? { ...scheduled, ...archived } : scheduled;
       if (archived) source = archive;
+      card = scorecard;
+      if (card) {
+        if (source?.mock) source = null;
+        const { team1, team2 } = card.match;
+        const same = match?.team1.id === team1.id && match?.team2.id === team2.id;
+        const reversed = match?.team1.id === team2.id && match?.team2.id === team1.id;
+        const p = match?.p_team1;
+        match = { ...match, ...card.match, p_team1: Number.isFinite(p) && (same || reversed)
+          ? (same ? p : 1 - p) : null };
+      }
+      if (!source && !match) throw new Error("Match feeds are unavailable.");
     }
   }
   if (!match) {
@@ -171,9 +185,10 @@ export async function matchDetail(root, id) {
             ${ratings(match)}
           </div>
         </div>`
-      : isFinished ? resultCharts(match, related) : "") + notice(source, match.model_revision ?? source.data.model_version);
+      : isFinished ? scorecardPanels(card, match) + resultCharts(match, related, { showScore: !card }) : "") +
+    (source ? notice(source, isUpcoming ? match.model_revision ?? source.data.model_version : "") : "");
+  if (isFinished) bindScorecard(root, card, match);
   const fragment = location.hash.slice(1);
-  if (isUpcoming && Object.hasOwn(sections, fragment))
-    document.getElementById(fragment).scrollIntoView();
-  return source.mock;
+  if (fragment) document.getElementById(fragment)?.scrollIntoView();
+  return source?.mock ?? false;
 }

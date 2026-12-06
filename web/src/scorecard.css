@@ -1,0 +1,141 @@
+.scorecard-nav {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#map-results, #player-stats, #player-duel {
+  margin-top: 16px;
+  scroll-margin-top: 0.25rem;
+}
+
+.played-maps th:first-child { width: 30%; }
+.played-maps th:nth-child(2),
+.played-maps th:nth-child(3) { width: 19%; }
+.played-maps .map-win {
+  color: var(--accent);
+  font-weight: 700;
+}
+.played-maps tr small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+  margin-top: 0.25rem;
+}
+.played-maps a, .scorecard-player, .stats-note a, .player-history a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+.scorecard-player {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 32px;
+  font-weight: 600;
+}
+.scorecard-player .icon { width: 0.82rem; height: 0.82rem; }
+
+.stats-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.55rem 1rem;
+  margin-bottom: 0.6rem;
+}
+.stats-tools h2 { margin-bottom: 0; }
+.stats-tools select { min-width: 9.25rem; }
+.stats-tools label { margin-left: auto; }
+.stats-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.stat-team + .stat-team { margin-top: 1.2rem; }
+.stat-team h3 { margin-bottom: 0.55rem; font-size: 1.05rem; }
+.stat-team table {
+  table-layout: auto;
+  min-width: 34rem;
+}
+.stat-team th:not(:first-child), .stat-team td:not(:first-child),
+.duel-stat-values th:not(:first-child), .duel-stat-values td:not(:first-child) {
+  text-align: right;
+}
+.stat-team td:first-child, .stat-team th:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--paper);
+  box-shadow: 1px 0 var(--line);
+}
+.stat-team th:first-child { background: var(--soft); }
+
+.stats-controls, .duel-rating, .player-stat-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.stats-controls { margin-bottom: 0.85rem; }
+.stats-controls select { width: 100%; }
+.duel-rating {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1fr);
+  align-items: center;
+  text-align: center;
+  padding: clamp(0.65rem, 2vw, 1.3rem);
+  background: var(--soft);
+  border-radius: 0.85rem;
+  margin-bottom: 0.7rem;
+}
+.duel-rating > div { display: grid; gap: 0.2rem; }
+.duel-rating .team1 { color: var(--accent); }
+.duel-rating .team2 { color: var(--side2); }
+.duel-rating strong {
+  font: 650 clamp(1.6rem, 4vw, 3rem)/1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.duel-rating span, .duel-rating p {
+  overflow-wrap: anywhere;
+  font-size: 0.87rem;
+}
+.duel-rating p { line-height: 1.35; color: var(--muted); }
+.duel-stat-values :is(th, td) { white-space: normal; overflow-wrap: anywhere; }
+
+.player-stat-cards { margin: 0.9rem 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.player-stat-cards div {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  background: var(--soft);
+  border-radius: 0.75rem;
+  padding: clamp(0.65rem, 2vw, 1.4rem);
+}
+.player-stat-cards dt { color: var(--muted); font-size: 0.86rem; line-height: 1.4; }
+.player-stat-cards dd { margin: 0; font: 650 clamp(1.6rem, 3.8vw, 3rem)/1.08 var(--display); }
+.player-history tr[aria-current] {
+  background: var(--tint);
+  font-weight: 650;
+}
+.player-history tr[aria-current]:hover { background: var(--tint); }
+.player-trend { margin-bottom: 1rem; }
+[data-view="player"] .match-detail-head {
+  display: grid;
+  justify-content: start;
+  gap: 0.55rem;
+}
+[data-view="player"] .match-detail-head h1 { text-transform: none; }
+.stats-swipe-note { display: none; }
+@media (max-width: 600px) {
+  .stats-swipe-note { display: block; }
+}
+.player-profile-links {
+  display: flex;
+  gap: 0.65rem 1.2rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.35rem;
+}
+@media (max-width: 600px) {
+  .stats-tools select { min-width: 0; }
+  .stats-tools label { margin-left: 0; }
+  .played-maps :is(td, th) { padding: 0.5rem 0.28rem; font-size: 0.8rem; }
+  .played-maps td:last-child { line-height: 1.25; }
+  .scorecard-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scorecard-nav a { font-size: 0.83rem; }
+  .player-stat-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

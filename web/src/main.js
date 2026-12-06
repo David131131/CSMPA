@@ -25,9 +25,10 @@ const repositoryUrl = "https://github.com/" + __GITHUB_REPOSITORY__;
 const names = new Map(pages);
 const params = new URLSearchParams(location.search);
 const requested = params.get("view") ?? document.body.dataset.view;
-const key = requested === "match" || names.has(requested) ? requested : "upcoming";
-const pageName = key === "match" ? t("Match details") : names.get(key);
-const activeView = key === "match" ? "upcoming" : key;
+const detailPages = { match: t("Match details"), player: t("Player profile") };
+const key = names.has(requested) || Object.hasOwn(detailPages, requested) ? requested : "upcoming";
+const pageName = names.get(key) ?? detailPages[key];
+const activeView = Object.hasOwn(detailPages, key) ? "upcoming" : key;
 const main = document.querySelector("#main");
 const rail = document.querySelector("#rail");
 rail.innerHTML = `<div class="nav-inner"><a class="brand" href="${viewLink("upcoming")}" aria-label="${t("CSMPA home")}"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="brand-cut"><rect width="64" height="64" fill="#fff"/><path d="M6 48 24 30l10 10 18-18" fill="none" stroke="#000" stroke-width="10"/></mask></defs><g fill="none" stroke="var(--logo-line)" stroke-width="4"><g mask="url(#brand-cut)"><circle cx="29" cy="35" r="19"/><path d="M29 3v14M29 53v11M1 35h13M44 35h13"/></g><path d="M6 48 24 30l10 10 17-17"/></g><path d="M62 12 46 17l11 11z" fill="var(--logo-accent)"/><circle cx="29" cy="35" r="5" fill="var(--logo-accent)"/></svg>CSMPA</a>
@@ -90,6 +91,7 @@ async function render() {
     let mock = false;
     if (key === "upcoming") mock = await upcoming(root);
     else if (key === "match") mock = await (await import("./match-detail.js")).matchDetail(root, params.get("id") ?? document.body.dataset.matchId);
+    else if (key === "player") await (await import("./player-detail.js")).playerDetail(root, params.get("id"), params.get("match"));
     else if (key === "pickem") await (await import("./pickem.js")).render(root);
     else if (key === "about") {
       root.innerHTML =
