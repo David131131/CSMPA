@@ -1,0 +1,120 @@
+{
+  "items": [
+    {
+      "id": "694278269818635488",
+      "published_at": "2026-11-23T23:02:07+00:00",
+      "titles": {
+        "en": "Counter-Strike 2 Update",
+        "zh-CN": "《反恐精英》更新"
+      },
+      "topics": [
+        "maps",
+        "other"
+      ]
+    },
+    {
+      "id": "694278269818634559",
+      "published_at": "2026-11-19T00:57:59+00:00",
+      "titles": {
+        "en": "Counter-Strike 2 Update",
+        "zh-CN": "《反恐精英》更新"
+      },
+      "topics": [
+        "maps",
+        "other",
+        "x-ray"
+      ]
+    },
+    {
+      "id": "687522235410286587",
+      "published_at": "2026-11-17T23:40:07+00:00",
+      "titles": {
+        "en": "Counter-Strike 2 Update"
+      },
+      "topics": [
+        "major",
+        "maps",
+        "music"
+      ]
+    },
+    {
+      "id": "687522235410285288",
+      "published_at": "2026-11-17T23:38:40+00:00",
+      "titles": {
+        "en": "The Cobbled Road to Singapore",
+        "zh-CN": "通往新加坡的古堡之路"
+      },
+      "topics": []
+    },
+    {
+      "id": "687522235410284761",
+      "published_at": "2026-11-11T23:03:20+00:00",
+      "titles": {
+        "en": "Counter-Strike 2 Update",
+        "zh-CN": "《反恐精英》更新"
+      },
+      "topics": [
+        "animation",
+        "other"
+      ]
+    },
+    {
+      "id": "694277000588690211",
+      "published_at": "2026-11-05T00:54:07+00:00",
+      "titles": {
+        "en": "Counter-Strike 2 Update",
+        "zh-CN": "《反恐精英》更新"
+      },
+      "topics": [
+        "gameplay",
+        "map-scripting"
+      ]
+    },
+    {
+      "id": "694276363007296020",
+      "published_at": "2026-10-28T21:48:09+00:00",
+      "titles": {
+        "en": "Counter-Strike 2 Update",
+        "zh-CN": "《反恐精英》更新"
+      },
+      "topics": [
+        "gameplay",
+        "other"
+      ]
+    },
+    {
+      "id": "694275728822244199",
+      "published_at": "2026-10-22T22:56:10+00:00",
+      "titles": {
+        "en": "Counter-Strike 2 Update",
+        "zh-CN": "《反恐精英》更新"
+      },
+      "topics": [
+        "map-scripting"
+      ]
+    },
+    {
+      "id": "687519694976975304",
+      "published_at": "2026-10-14T23:02:48+00:00",
+      "titles": {
+        "en": "Counter-Strike 2 Update",
+        "zh-CN": "《反恐精英》更新"
+      },
+      "topics": [
+        "interface",
+        "other"
+      ]
+    },
+    {
+      "id": "675134162359814146",
+      "published_at": "2026-10-08T22:36:49+00:00",
+      "titles": {
+        "en": "Counter-Strike 2 Update",
+        "zh-CN": "《反恐精英》更新"
+      },
+      "topics": [
+        "other"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,7 @@
 import { locale, siteUrl, t } from "./i18n.js";
+import { escape } from "./html.js";
+
+export { escape };
 import calendar from "lucide/icons/calendar-days.svg?raw";
 import history from "lucide/icons/history.svg?raw";
 import model from "lucide/icons/cpu.svg?raw";
@@ -49,14 +52,6 @@ const icons = {
 };
 export const icon = (key) =>
   '<span class="icon" aria-hidden="true">' + icons[key] + "</span>";
-export const escape = (value) =>
-  String(value ?? "").replace(
-    /[&<>"']/g,
-    (ch) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        ch
-      ],
-  );
 export const pct = (value) =>
   Number.isFinite(value)
     ? new Intl.NumberFormat(locale, {
