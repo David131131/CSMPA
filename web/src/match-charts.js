@@ -45,8 +45,8 @@ export function playerChart(match) {
     }).join("")}</ol></figure>`;
 }
 
-export function resultCharts(match, history) {
-  const score = /^(\d+)\s*[-–:]\s*(\d+)$/.exec(match.score);
+export function resultCharts(match, history, { showScore = true } = {}) {
+  const score = showScore && /^(\d+)\s*[-–:]\s*(\d+)$/.exec(match.score);
   const ids = [match.team1.id, match.team2.id];
   const meetings = ids.every(id => id != null) ? history.filter(row =>
     Date.parse(row.start_time) < Date.parse(match.start_time) &&

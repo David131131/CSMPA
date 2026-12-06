@@ -6,13 +6,9 @@
 from __future__ import annotations
 
 import argparse
-import datetime as dt
 import json
 import logging
-import os
-import tempfile
 import sqlite3
-import stat
 import time
 from pathlib import Path
 
@@ -25,25 +21,14 @@ from csmpa.features.build import FEATURE_LABELS, build_features, load_tables
 from csmpa.model.map_model import MapContext, fit_final_map_model, series_prob
 from csmpa.model.protocol import REVISION
 from csmpa.model.train import MODEL_FEATURES, elo_prob, evaluate, explain, fit_final, metrics, rank_pick
+from csmpa.scorecards import export_scorecards
+from csmpa.site_data import iso, write_text
 
 log = logging.getLogger(__name__)
 
 
-def iso(ts: float | int) -> str:
-    return dt.datetime.fromtimestamp(int(ts), dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-
-
 def _write(path: Path, data: dict) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    mode = stat.S_IMODE(path.stat().st_mode) if path.exists() else 0o644
-    with tempfile.NamedTemporaryFile(dir=path.parent, mode="w", encoding="utf-8", delete=False) as temp:
-        try:
-            json.dump(data, temp, ensure_ascii=False, indent=1, default=_json_default, allow_nan=False)
-            os.chmod(temp.name, mode)
-            temp.close()
-            os.replace(temp.name, path)
-        finally:
-            Path(temp.name).unlink(missing_ok=True)
+    write_text(path, json.dumps(data, ensure_ascii=False, indent=1, default=_json_default, allow_nan=False))
 
 
 def _json_default(o):
@@ -337,7 +322,8 @@ def run(con: sqlite3.Connection, out_dir: Path, valve_rankings=None) -> dict:
                       for eid, event in events[(events.is_s_tier == 1) & (events.end_ts >= ready - 2 * 86400)].iterrows()]
     _write(out_dir / "upcoming.json", {"generated_at": iso(ready), "model_version": version,
                                       "matches": upcoming, "schedule": schedule, "events": event_schedule})
-    summary = {"upcoming": len(upcoming), "charts": len(charts), "history": len(history), "teams": len(team_rows[:50]), "models": evaluation.table}
+    scorecards = export_scorecards(con, out_dir)
+    summary = {"scorecards": scorecards["matches"], "upcoming": len(upcoming), "charts": len(charts), "history": len(history), "teams": len(team_rows[:50]), "models": evaluation.table}
     log.info("export: %s", {k: v for k, v in summary.items() if k != "models"})
     return summary
 
