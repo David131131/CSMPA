@@ -81,12 +81,12 @@ export async function record(root) {
     heading(
       t("Track record"),
       t(
-        "Compare published predictions with match results and historical backtests.",
+        "Look up past match predictions and filter by published forecasts or historical backtests.",
       ),
     ) +
     `<div class="stats">${stat(t("Overall accuracy"), overall, t("{count} graded predictions, including backtest", { count: scored.length }) + (history.mock ? t(" · sample") : ""))}
-    ${stat(t("Live accuracy"), live?.n ? live.accuracy : null, (live?.n ? t("{count} pre-match predictions", { count: live.n }) : t("Tracking starts with the next graded S-tier match")) + (metrics.mock ? t(" · sample") : ""))}</div>` +
-    `<div class="charts-pair">${panel(t("Accuracy by month"), `<p>${t("Share of graded predictions called correctly each month. Open the data table for monthly sample sizes.")}</p><div id="monthly"></div>`)}${panel(t("Calibration"), `<p>${t("Observed win rate against predicted probability. The diagonal marks perfect calibration.")}</p><div id="calibration"></div>`)}</div>` +
+    ${stat(t("Live accuracy"), live?.n ? live.accuracy : null, (live?.n ? t("{count} pre-match predictions across model versions", { count: live.n }) : t("Tracking starts with the next graded S-tier match")) + (metrics.mock ? t(" · sample") : ""))}</div>` +
+    `<div class="charts-pair">${panel(t("Accuracy by month"), `<p>${t("Monthly accuracy for the benchmark model’s historical evaluation. Open the data table for sample sizes.")}</p><div id="monthly"></div>`)}${panel(t("Calibration"), `<p>${t("Benchmark model calibration on historical matches. The diagonal marks where predicted and observed win rates agree.")}</p><div id="calibration"></div>`)}</div>` +
     notice(metrics, t("Performance metrics")) +
     panel(
       t("Prediction history"),
@@ -279,7 +279,7 @@ export async function model(root) {
     heading(
       t("Model"),
       t(
-        "Evaluate the prediction model against simple baselines on the same test period.",
+        "See results for the current BO3 and BO5 model, including forecasts published before kickoff and historical comparisons with Elo and rankings.",
       ),
     ) +
     currentModel + prospective +
@@ -287,6 +287,7 @@ export async function model(root) {
     panel(
       t(data.evaluation_kind === "development_replay" ? "Historical development replay" : "Benchmark results"),
       `<p>${t("{from} to {to}", { from: e(data.test_period.from ?? "—"), to: e(data.test_period.to ?? "—") })} · ${e(data.benchmark_revision ?? data.model_version)}</p>` +
+      (current ? `<p>${t("This earlier benchmark includes all series formats. Its sample differs from the current BO3 and BO5 comparison.")}</p>` : "") +
         (data.models.length
           ? table(
               [
@@ -325,7 +326,7 @@ export async function model(root) {
         : empty(t("Map veto evaluation is not available yet.")),
     ) +
     panel(
-      t("Live results"),
+      t("Live results across model versions"),
       data.live?.n
         ? table(
             [t("Published picks"), t("Accuracy"), t("Log loss")],
@@ -353,7 +354,7 @@ export async function teams(root) {
   root.innerHTML =
     heading(
       t("Team rankings"),
-      t("Current Elo ratings, recent map performance and rating history."),
+      t("Compare CSMPA’s team Elo ratings, recent map results and lineups. Elo is calculated from recorded matches."),
     ) +
     (rows.length
       ? panel(
@@ -447,7 +448,7 @@ export async function analysis(root) {
   root.innerHTML =
     heading(
       t("Match analysis"),
-      t("Explore patterns in the historical S-tier match data."),
+      t("Explore historical S-tier matches, including map trends and model evaluation charts."),
     ) + (index.mock ? notice(index, t("Chart index")) : "");
   if (!index.data.charts.length)
     root.insertAdjacentHTML(

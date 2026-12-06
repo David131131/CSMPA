@@ -1,9 +1,10 @@
 import { locale, siteUrl, t as tr } from "./i18n.js";
 import current from "virtual:major-pickem";
 import { boardKey } from "../pickem/identity.js";
-import { escape as e, pct, table, options } from "./ui.js";
+import { escape as e, pct, table, options, feed } from "./ui.js";
 import "./pickem.css";
 import { mountHub } from "./pick-board.js";
+import { stageProgress } from "../pickem/progress.js";
 
 const categories = [
   ["unbeaten", "3–0", "Undefeated"],
@@ -50,11 +51,11 @@ export async function render(root) {
   const snapshot = `<time datetime="${e(board.asOf)}">${e(time.format(new Date(board.asOf)))}</time>`;
   const dateNote = selected
     ? tr("This replay was built after kickoff using results recorded by {time}.", { time: snapshot })
-    : tr("This board is a pre-stage snapshot from {time}. Submit picks in the game before the stage starts.", { time: snapshot });
+    : tr("The simulation uses the snapshot from {time}. Official picks are submitted in CS2 and lock at the stage start.", { time: snapshot });
   root.innerHTML = `<div id="major-hub"></div>
-    <section id="field" tabindex="-1" class="panel pick-field"><div class="pick-heading"><div><h2>${tr("Compare the field")}</h2><p>${tr("Playoff chance includes all three qualifying records.")}</p></div>
+    <section id="field" tabindex="-1" class="panel pick-field"><div class="pick-heading"><div><h2>${tr("Compare the field")}</h2><p>${tr("Pre-stage odds include all three qualifying records.")}</p></div>
     <label>${tr("Sort by")}<select id="pick-sort">${options([
-      ["qualify", tr("Playoff chance")],
+      ["qualify", tr("Pre-stage playoff chance")],
       ["unbeaten", tr("Undefeated chance")],
       ["advance", tr("3–1 / 3–2 chance")],
       ["winless", tr("Winless chance")],
@@ -62,10 +63,18 @@ export async function render(root) {
     ])}</select></label></div><div id="pick-table"></div></section>
     <section id="pick-method" tabindex="-1" class="panel pick-method"><h2>${tr("How the picks were made")}</h2><p>${method}</p>
     <p>${tr("Each round pairs teams with equal records. Opponents’ win–loss records and the initial seeds determine pairing priority, with rematches avoided. The ten distinct picks maximize expected correct slots. For every lineup, we estimate the chance of five or more correct picks across the same {runs} simulated stages, separate from the runs used to select the recommendations. Empty slots earn no points. Five correct picks complete the stage accuracy challenge; a team finishing 3–0 misses a 3–1 / 3–2 slot.", { runs: board.checkRuns.toLocaleString(locale) })}</p>
-    <p>${dateNote}</p>
+    <p>${dateNote}</p><p>${tr("Stage progress uses published match results. Once the last-round pairings are known, the board shows the minimum and maximum number of correct picks across the remaining results.")}</p>
     <div class="pick-sources"><a href="${source}">${tr(board.usesMatrix ? "Matchup matrix data" : "Frozen CSMPA export")}</a><a href="https://github.com/ValveSoftware/counter-strike_rules_and_regs/blob/main/major-supplemental-rulebook.md">${tr("Valve Swiss rules")}</a><a href="https://www.pglesports.com/cs2/pgl-major-singapore-2026/">${tr("PGL event format")}</a><a href="https://blast.tv/major/pickems/">${tr("Pick’Em slots")}</a><a href="https://steamcommunity.com/market/search?appid=730&amp;q=Singapore+2026">${tr("Tournament sticker artwork")}</a></div></section>`;
   const hub = root.querySelector("#major-hub");
-  mountHub(hub, board, time);
+  const showProgress = mountHub(hub, board, time);
+  if (board.tracking && Date.now() >= Date.parse(board.firstMatch)) {
+    void Promise.all([feed("history"), feed("upcoming")]).then(([history, upcoming]) => {
+      if (history.mock || upcoming.mock) return showProgress(null);
+      showProgress(stageProgress(board, history.data.matches, [
+        ...upcoming.data.matches, ...(upcoming.data.schedule ?? []),
+      ]), upcoming.data.generated_at);
+    }).catch(() => showProgress(null));
+  }
   if (isReplay) {
     hub.querySelector(".board-toolbar").insertAdjacentHTML("beforeend", switcher);
     const replay = hub.querySelector(".replay-link");
@@ -86,7 +95,7 @@ export async function render(root) {
     root.querySelector("#pick-table").innerHTML = table(
       [
         tr("Team"),
-        tr("Playoff chance"),
+        tr("Pre-stage playoff chance"),
         "3–0",
         "3–1 / 3–2",
         "0–3",

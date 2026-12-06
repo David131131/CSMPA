@@ -10,7 +10,7 @@ export default defineConfig({
   // Actions supplies the canonical owner/name after a GitHub repository rename.
   define: {
     __GITHUB_REPOSITORY__: JSON.stringify(
-      process.env.GITHUB_REPOSITORY || "David131131/CSDA",
+      process.env.GITHUB_REPOSITORY || "David131131/CSMPA",
     ),
   },
   plugins: [

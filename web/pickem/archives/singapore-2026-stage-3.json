@@ -1,6 +1,7 @@
 {
   "event": "PGL Major Singapore 2026",
   "stage": "Stage 3",
+  "tracking": { "eventId": 8302, "startsAt": "2026-12-01T16:00:00Z", "endsAt": "2026-12-06T16:00:00Z" },
   "firstMatch": "2026-12-02T04:00:00Z",
   "asOf": "2026-12-02T00:59:42Z",
   "model": "ensemble-2026-12-01",

@@ -130,12 +130,14 @@ export async function upcoming(root) {
     events.get(event.id).matches.push(match);
   }
   const hasLater = groups.size > 1;
+  const stale = !source.mock && now - Date.parse(source.data.generated_at) > 6.5 * 60 * 60 * 1000;
   const todayMatches = matches.filter((match) => dayKey(match.start_time) === today);
   const highlighted = chooseEvent(source.data.events ?? [], matches, todayMatches, today);
   const zone = new Intl.DateTimeFormat(locale, { timeZoneName: "short" })
     .formatToParts(now).find((part) => part.type === "timeZoneName")?.value;
   const dates = [...groups].filter(([key]) => key !== today).map(([key, group]) => [key, group.label]);
   root.innerHTML = `<header class="page-head schedule-intro"><h1>${t("Schedule")}</h1>${source.mock ? "" : notice(source)}</header>` +
+    (stale ? empty(t("This schedule was last updated over 6 hours and 30 minutes ago. New fixtures and results may still be pending.")) : "") +
     (highlighted ? eventBanner({ ...highlighted, sample: source.mock }, todayMatches, matches) : "") +
     `<section class="schedule" id="schedule" tabindex="-1" aria-labelledby="schedule-title">
       <header class="schedule-head"><div><h2 id="schedule-title">${t(hasLater ? "Match schedule" : "Today’s matches")}</h2>${zone ? `<span class="zone" title="${e(Intl.DateTimeFormat().resolvedOptions().timeZone)}">${icon("clock")} ${e(zone)}</span>` : ""}</div>

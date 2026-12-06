@@ -12,7 +12,7 @@ CSMPA predicts **Counter-Strike 2** matches at Majors and top international LANs
 | View | What you can do |
 | --- | --- |
 | [Upcoming matches](https://csmpa.cn/) | Compare series win probabilities, likely maps, and lineups. |
-| [Major Pick’Em](https://csmpa.cn/pickem/) | Drag teams into your own picks and see the estimated chance of **five or more correct picks**. Share your lineup as a link or export a draft. |
+| [Major Pick’Em](https://csmpa.cn/pickem/) | Drag teams into your own picks and compare the pre-stage odds and check how many picks are correct as match results arrive. Share your lineup as a link or export a draft. |
 | [Track record](https://csmpa.cn/?view=record) | Filter results by event, team, or prediction source. Find published pre-match forecasts and historical backtests. |
 | [Team rankings](https://csmpa.cn/?view=teams) | Compare team Elo histories, recent map performance, and player lineups. |
 | [Model](https://csmpa.cn/?view=model) and [Analysis](https://csmpa.cn/?view=analysis) | Compare against Elo and HLTV rank baselines. Explore calibration, map trends, and month-by-month results. |
@@ -24,7 +24,7 @@ CSMPA predicts **Counter-Strike 2** matches at Majors and top international LANs
 3. **Evaluate.** Historical evaluation uses chronological splits and reports accuracy, log loss, and Brier score alongside simple baselines. The live record uses forecasts with a successful GitHub Pages deployment before kickoff.
 4. **Publish.** The pipeline exports JSON to `web/data/`. GitHub Actions builds the static Vite site and publishes it to GitHub Pages.
 
-The original Singapore Stage 3 Pick’Em board uses the published opening forecasts and Elo for later pairings. The full-model replay uses a 120-pair BO3 matrix reconstructed after kickoff from results observed by the original cutoff. A matrix generated before kickoff drives every round for a future stage with one available. When you change picks, the site rescans complete Swiss-stage simulations and reports the share in which your draft scores at least five correct slots. Official entries are submitted in CS2.
+The original Singapore Stage 3 Pick’Em board uses the published opening forecasts and Elo for later pairings. The full-model replay uses a 120-pair BO3 matrix reconstructed after kickoff from results observed by the original cutoff. A matrix generated before kickoff drives every round for a future stage with one available. When you change picks, the site rescans complete Swiss-stage simulations and reports the share in which your draft scores at least five correct slots. With Stage 3 underway, the board scores each draft against recorded results and shows its possible final score once the final-round pairings are known. Official entries are submitted in CS2.
 
 The Model page reports the BO3/BO5 ensemble’s historical 399 correct picks across 573 matches (69.63%) and grades the current revision separately on verified pre-kickoff forecasts. It also shows the previous model’s paired VRS trial. The [frozen release artifact](csmpa/model/artifacts/bo35-committee-v1.json) records the five members, their fitted coefficients, and the shared replay cohort.
 
