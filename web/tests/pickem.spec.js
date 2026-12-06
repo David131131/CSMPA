@@ -224,9 +224,9 @@ test("mobile Pick’Em downloads its current picks as a PNG and copies the same 
   await page.addInitScript(() => {
     window.imageText = [];
     const fillText = CanvasRenderingContext2D.prototype.fillText;
-    CanvasRenderingContext2D.prototype.fillText = function (text, ...arguments_) {
-      window.imageText.push(text);
-      return fillText.call(this, text, ...arguments_);
+    CanvasRenderingContext2D.prototype.fillText = function (text, x, y, ...options) {
+      window.imageText.push({ text, x, y });
+      return fillText.call(this, text, x, y, ...options);
     };
     Object.defineProperty(navigator, "clipboard", {
       value: { writeText: async (text) => { window.copiedPickEm = text; } },
@@ -247,9 +247,14 @@ test("mobile Pick’Em downloads its current picks as a PNG and copies the same 
   expect(download.suggestedFilename()).toMatch(/^csmpa-pickem-.*\.png$/);
   const png = await readFile(await download.path());
   expect(png.subarray(0, 8)).toEqual(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
-  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1080, 1080]);
-  expect(await page.evaluate(() => window.imageText)).toEqual(
-    expect.arrayContaining([selectedName, percent, "空位", "9/10", "CSMPA.CN"]),
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1440, 1000]);
+  const imageText = await page.evaluate(() => window.imageText);
+  expect(imageText.map(({ text }) => text)).toEqual(
+    expect.arrayContaining([percent, "9/10", "CSMPA.CN", "瑞士轮"]),
+  );
+  const undefeated = imageText.filter(({ x, y }) => x >= 752 && x <= 1008 && y >= 421 && y <= 578);
+  expect(undefeated.map(({ text }) => text)).toEqual(
+    expect.arrayContaining(["3–0  全胜", selectedName, "空位"]),
   );
 
   await page.getByRole("button", { name: "复制分享链接" }).click();

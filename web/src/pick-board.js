@@ -41,19 +41,20 @@ const start = (group) =>
     .reduce((total, g) => total + g.count, 0);
 
 // Each edge joins the current record to the record after a win or loss.
+const roundEdges = [
+  ["0-0", "1-0", "0-1"],
+  ["1-0", "2-0", "1-1"],
+  ["0-1", "1-1", "0-2"],
+  ["2-0", "unbeaten", "2-1"],
+  ["1-1", "2-1", "1-2"],
+  ["0-2", "1-2", "winless"],
+  ["2-1", "advance", "2-2"],
+  ["1-2", "2-2"],
+  ["2-2", "advance"],
+];
+
 function connectRounds(route) {
   const svg = route.querySelector("svg");
-  const edges = [
-    ["0-0", "1-0", "0-1"],
-    ["1-0", "2-0", "1-1"],
-    ["0-1", "1-1", "0-2"],
-    ["2-0", "unbeaten", "2-1"],
-    ["1-1", "2-1", "1-2"],
-    ["0-2", "1-2", "winless"],
-    ["2-1", "advance", "2-2"],
-    ["1-2", "2-2"],
-    ["2-2", "advance"],
-  ];
   function draw() {
     if (!svg.clientWidth) return;
     const origin = route.getBoundingClientRect();
@@ -64,7 +65,7 @@ function connectRounds(route) {
       ]),
     );
     const paths = [];
-    for (const [from, win, loss] of edges) {
+    for (const [from, win, loss] of roundEdges) {
       const a = nodes.get(from);
       for (const [target, outcome] of [
         [win, "win"],
@@ -137,13 +138,10 @@ export function mountHub(host, board, time) {
   let preview = validPicks(incoming);
   let ownPicks = picks;
   if (preview) picks = incoming;
-  const openings = all
-    .slice(0, 8)
-    .map(
-      (t, i) =>
-        `<li title="${e(t.name)} ${tr("vs")} ${e(all[i + 8].name)}"><span>${e(short(t))}</span><i>${tr("vs")}</i><span>${e(short(all[i + 8]))}</span></li>`,
-    )
-    .join("");
+  const openingPairs = all.slice(0, 8).map((team, index) => [team, all[index + 8]]);
+  const openings = openingPairs.map(([first, second]) =>
+    `<li title="${e(first.name)} ${tr("vs")} ${e(second.name)}"><span>${e(short(first))}</span><i>${tr("vs")}</i><span>${e(short(second))}</span></li>`,
+  ).join("");
   const round = (n, items) =>
     `<section class="route-col round-${n}"><h3>${tr("Round {n}", { n })}</h3><div class="route-stack">${items}</div></section>`;
   const record = (w, l, matches) =>
@@ -357,7 +355,6 @@ export function mountHub(host, board, time) {
     const card = {
       event: tr(board.event),
       stage: tr(board.stage),
-      heading: "CSMPA · " + tr("Major Pick’Em"),
       replay: board.usesMatrix && board.matrixMode === "replay" ? tr("Reconstructed after kickoff") : "",
       probability: pct(pickChance),
       chanceLabel: tr("Pre-stage chance of 5+ correct picks"),
@@ -369,12 +366,14 @@ export function mountHub(host, board, time) {
         ...group,
         slots: picks.slice(start(group), start(group) + group.count).map((id) => {
           const team = teams.get(id);
-          return team ? { name: short(team), art: art(id), chance: pct(team[group.key]) } : null;
+          return team ? { id, name: short(team), chance: pct(team[group.key]) } : null;
         }),
       })),
+      field: all.map((team) => ({ id: team.id, name: short(team), art: art(team.id) })),
+      openingPairs: openingPairs.map((pair) => pair.map(short)),
+      roundEdges,
+      emblem: art("pgl"),
       backdrop: art("skyline"),
-      emptyLabel: tr("Empty slot"),
-      signature: tr("Counter-Strike match predictions and analysis"),
     };
     button.disabled = true;
     shareStatus.textContent = tr("Preparing Pick’Em image…");
