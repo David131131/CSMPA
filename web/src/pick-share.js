@@ -8,10 +8,17 @@ export function sharedPicks(fragment) {
   return fragment.slice(9).split(".").map(id => Number(id) || null);
 }
 
+export function sharedBracket(fragment) {
+  if (!fragment.startsWith("#bracket=")) return undefined;
+  if (!/^#bracket=1(?:\.[0-9]{1,8}){7}$/.test(fragment)) return null;
+  return fragment.slice(11).split(".").map((id) => Number(id) || null);
+}
+
 export function shareUrl(board, picks) {
   const url = new URL(localizedPage(`pickem/${boardKey(board)}/`));
   if (board.usesMatrix && board.matrixMode === "replay") url.searchParams.set("odds", "matrix");
-  url.hash = "picks=1." + picks.map(id => id ?? 0).join(".");
+  const type = board.format === "playoffs" ? "bracket" : "picks";
+  url.hash = type + "=1." + picks.map(id => id ?? 0).join(".");
   return url.href;
 }
 

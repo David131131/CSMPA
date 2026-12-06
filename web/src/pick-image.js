@@ -1,4 +1,5 @@
 import { t } from "./i18n.js";
+import { loadImage, png } from "./pick-canvas.js";
 
 const width = 1440;
 const height = 1000;
@@ -23,18 +24,6 @@ const nodes = {
   advance: { x: columns[4], y: 463, w: 374, h: 270, colors: ["#305950", "#243b36", "#6a9c8290"] },
   "2-2": { x: columns[4], y: 790, w: 374, h: 62, series: 3 },
 };
-
-async function loadImage(source) {
-  if (!source) return null;
-  const image = new Image();
-  image.src = source;
-  try {
-    await image.decode();
-    return image;
-  } catch {
-    return null;
-  }
-}
 
 export async function pickImage({
   event, stage, replay, probability, chanceLabel, score, groups,
@@ -218,8 +207,5 @@ export async function pickImage({
   text("CSMPA.CN", 36, 973, { size: 30, color: gold, font: displayFont, weight: 700 });
   text(t("Counter-Strike match predictions and analysis"), width - 36, 971, { size: 17, color: muted, align: "right" });
 
-  return new Promise((resolve, reject) => canvas.toBlob((file) => {
-    if (file) resolve(file);
-    else reject(new Error("Could not encode the Pick’Em image."));
-  }, "image/png"));
+  return png(canvas);
 }

@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { forecast } from "../pickem/swiss.js";
+import { boardKey } from "../pickem/identity.js";
 import { pickProgress, stageProgress } from "../pickem/progress.js";
 import { readFileSync } from "node:fs";
 
@@ -70,7 +71,7 @@ test("Pick’Em separates published results from archived odds and scores local 
   const generated_at = "2026-12-05T20:45:22Z";
   await page.route("**/data/history.json", route => route.fulfill({ json: { generated_at, matches: rows(results) } }));
   await page.route("**/data/upcoming.json", route => route.fulfill({ json: { generated_at, matches: rows(schedule) } }));
-  await page.goto("./zh/pickem/");
+  await page.goto(`./zh/pickem/${boardKey(stage)}/`);
   const live = page.locator(".pick-stage-progress");
   await expect(live).toContainText("已命中 2/10 项");
   await expect(live).toContainText("最终确定命中 4/10 项");

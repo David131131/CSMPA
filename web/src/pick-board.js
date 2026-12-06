@@ -6,12 +6,8 @@ import { pickProgress } from "../pickem/progress.js";
 import { t as tr } from "./i18n.js";
 import { escape as e, pct, icon } from "./ui.js";
 
-const assets = import.meta.glob("./assets/singapore/*.webp", {
-  eager: true,
-  query: "?url",
-  import: "default",
-});
-const art = (id) => assets["./assets/singapore/" + id + ".webp"];
+import { art } from "./pick-assets.js";
+
 const groups = [
   { key: "unbeaten", record: "3–0", label: tr("Undefeated"), count: 2 },
   { key: "advance", record: "3–1 / 3–2", label: tr("Advance"), count: 6 },
