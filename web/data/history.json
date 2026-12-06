@@ -1,6 +1,29 @@
 {
- "generated_at": "2026-12-06T08:16:30Z",
+ "generated_at": "2026-12-06T11:44:52Z",
  "matches": [
+  {
+   "match_id": 2400786,
+   "start_time": "2026-12-06T06:00:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 4411,
+    "name": "Ninjas in Pyjamas"
+   },
+   "team2": {
+    "id": 12468,
+    "name": "Legacy"
+   },
+   "p_team1": 0.492,
+   "winner": "team1",
+   "score": "2-1",
+   "correct": false,
+   "source": "live"
+  },
   {
    "match_id": 2400784,
    "start_time": "2026-12-05T11:25:00Z",
