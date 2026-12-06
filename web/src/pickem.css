@@ -1006,6 +1006,21 @@
     grid-column: 2;
   }
 }
+.pick-stage-progress {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.75rem clamp(14px, 2vw, 28px);
+  background: var(--felt);
+  border-bottom: 1px solid var(--fine);
+}
+.pick-stage-progress strong {
+  color: var(--screen);
+}
+.pick-stage-progress span {
+  color: var(--quiet);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
 .pick-summary {
   display: flex;
   align-items: center;

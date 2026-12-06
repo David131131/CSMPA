@@ -1,6 +1,7 @@
 import { sharedPicks, shareUrl } from "./pick-share.js";
 import { pickerSheet } from "./picker-sheet.js";
 import { chanceOfFive } from "../pickem/score.js";
+import { pickProgress } from "../pickem/progress.js";
 import { t as tr } from "./i18n.js";
 import { escape as e, pct, icon } from "./ui.js";
 
@@ -108,6 +109,8 @@ export function mountHub(host, board, time) {
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = matchMedia("(any-pointer: fine)");
   let scoredPicks;
+  let progress;
+  let progressTime;
   let picks = recommended.slice(),
     selected = null,
     dialogSlot = null,
@@ -150,15 +153,16 @@ export function mountHub(host, board, time) {
   <div class="board-toolbar"><div class="board-hint" role="status"></div><div class="hub-time"><span>${tr("Opening round")}</span><time datetime="${board.firstMatch}">${e(time.format(new Date(board.firstMatch)))}</time></div></div>
   <div class="share-preview" hidden><span>${tr("Shared picks preview")}</span><button type="button" class="take-picks">${tr("Use these picks")}</button>
     <button type="button" class="leave-preview">${tr("Back to my picks")}</button></div>
+  <div class="pick-stage-progress" role="status" aria-atomic="true" hidden></div>
   <div class="pick-summary">
     <div id="pick-result" class="pick-result" role="status" aria-atomic="true" tabindex="-1">
       <strong class="pick-pass"></strong>
-      <div><b>${tr("Chance of 5+ correct picks")}</b><span class="pick-reference"></span></div>
+      <div><b>${tr("Pre-stage chance of 5+ correct picks")}</b><span class="pick-reference"></span></div>
     </div>
     <a class="pick-method-link" href="#pick-method">${tr("How it’s calculated")}</a>
   </div>
   <div class="arena-layout"><aside class="team-pool"><h2>${tr("Team pool")}</h2><p>${tr("16 teams")}</p><div class="pool-grid">${all.map((t) => `<button type="button" data-team="${t.id}" draggable="true" title="${e(t.name)}" aria-label="${e(tr("Select {team}", { team: t.name }))}">${sticker(t)}<span>${e(short(t))}</span></button>`).join("")}</div></aside>
-  <div class="arena-main"><div class="arena-legend"><h2>${tr("Swiss stage")}</h2><span>${tr("Odds below each team show its chance of that finish.")}</span></div>
+  <div class="arena-main"><div class="arena-legend"><h2>${tr("Swiss stage")}</h2><span>${tr("Odds below each team are from before the stage.")}</span></div>
   <div class="swiss-route"><svg class="route-lines" aria-hidden="true"></svg>${round(1, `<div class="opener-node" data-record="0-0"><b>0–0</b><ol>${openings}</ol></div>`)}${round(2, record(1, 0, 4) + record(0, 1, 4))}${round(3, record(2, 0, 2) + record(1, 1, 4) + record(0, 2, 2))}
   ${round(4, card(groups[0]) + record(2, 1, 3) + record(1, 2, 3) + card(groups[2]))}
   ${round(5, card(groups[1]) + record(2, 2, 3))}</div>
@@ -194,6 +198,29 @@ export function mountHub(host, board, time) {
   const shareStatus = host.querySelector(".share-status");
   const linkField = host.querySelector(".share-url");
   if (incoming !== undefined && !preview) draftStatus.textContent = tr("This Pick’Em link is invalid.");
+  function paintProgress() {
+    if (progress === undefined) return;
+    const summary = host.querySelector(".pick-stage-progress");
+    summary.hidden = false;
+    if (!progress) {
+      summary.textContent = tr("Awaiting verified stage results.");
+      return;
+    }
+    const { hits, min, max } = pickProgress(progress, picks.flatMap((id, index) =>
+      id === null ? [] : [{ id, slot: groupAt(index).key }],
+    ));
+    const count = progress.complete ? tr("Final score: {hits}/10 correct", { hits }) :
+      tr("{hits}/10 correct so far", { hits });
+    const range = progress.complete || max === null ? "" :
+      min === max ? tr("Final score will be {hits}/10", { hits: max }) :
+      tr("Possible final score: {min}–{max}/10", { min, max });
+    const threshold = hits >= 5 || min >= 5 ? tr("Five correct picks secured") :
+      max !== null && max < 5 ? tr("Five correct picks are out of reach") :
+      max !== null ? tr("Five correct picks are still possible") : "";
+    const stamp = new Date(progressTime);
+    const updated = Number.isFinite(+stamp) ? tr("Updated {time}", { time: time.format(stamp) }) : "";
+    summary.innerHTML = `<strong>${e(count)}</strong><span>${[range, threshold, updated].filter(Boolean).map(e).join(" · ")}</span>`;
+  }
   function paint() {
     sharedNotice.hidden = !preview;
     const isModel = groups.every((group) => {
@@ -219,13 +246,14 @@ export function mountHub(host, board, time) {
       const percent = pct(chance);
       host.querySelector(".pick-pass").textContent = percent;
       host.querySelector(".pick-foot-chance").textContent = tr(
-        "5+ correct: {percent}",
+        "Pre-stage: {percent}",
         { percent },
       );
       host.querySelector(".pick-reference").textContent = isModel
         ? ""
         : tr("Model picks: {percent}", { percent: pct(board.passChance) });
       scoredPicks = picks;
+      paintProgress();
     }
     host.querySelector(".pick-save-status").textContent = preview || isModel
       ? ""
@@ -525,4 +553,9 @@ export function mountHub(host, board, time) {
   });
   paint();
   connectRounds(host.querySelector(".swiss-route"));
+  return (next, generatedAt) => {
+    progress = next;
+    progressTime = generatedAt;
+    paintProgress();
+  };
 }

@@ -1,6 +1,6 @@
 ### What is predicted
 
-CSMPA predicts the winner of each S-tier CS2 series. This includes Majors and international LANs with at least $250,000 in prize money and four participating HLTV top-ten teams.
+CSMPA publishes series win probabilities for Majors and international LANs with at least $250,000 in prize money and at least four distinct teams ranked in the HLTV top ten at their matches. The broader collection includes other events that contribute to team ratings and recent form.
 
 ### Inputs available before a match
 
@@ -12,12 +12,14 @@ A complete lineup observed on the upcoming match page takes precedence. Otherwis
 
 ### Maps and series
 
-BO3 and BO5 forecasts combine five logistic models that use different sets of pre-match rankings, series Elo, team form and player data. Two members blend their series odds with simulated map odds. The model combines the five forecasts on the log-odds scale. Member selection and weights were set with 2025 data. BO1 forecasts use the original series and map models with equal weights.
+BO3 and BO5 forecasts combine five logistic models that use different sets of pre-match rankings, series Elo, team form and player data. Two members blend their series odds with simulated map odds. The model combines the five forecasts on the log-odds scale. Ranking inputs include HLTV and Valve Regional Standings when available. The Valve points feature uses earlier published tables and matches lineups by player nicknames. Member selection and weights were set with 2025 data. BO1 forecasts use the original series and map models with equal weights.
 
 The map model simulates 300 vetoes using prior ban and pick habits, map strength and the series format. For Major BO1s, the first team bans two maps, the other bans three, and the first team bans one. For Major BO3s, the first two bans and two picks alternate, then the second picker bans first. When the higher seed's choice of first actor is unknown, the simulation gives either team an equal chance. Other tournaments use the most common complete order observed earlier in the same event, stage and format, with a format default for opening matches.
 
 ### How performance is measured
 
-**Historical development replay** uses matches before 3 December 2026 UTC. The current BO3/BO5 comparison refits before each month, then scores the same 573 S-tier matches for each model. The older benchmark covers all series formats. Results in this period informed earlier experiments, so both tables describe retrospective performance.
+**Historical development replay** uses matches before 3 December 2026 UTC. For the current BO3/BO5 comparison, each monthly model was fit using earlier matches and evaluated on the following month. The comparison uses the same 573 S-tier matches for each candidate. The older benchmark covers all series formats. Results in this period informed earlier experiments, so both tables describe retrospective performance.
 
 **Prospective evaluation** counts the first published BO3/BO5 forecast from the current revision for each eligible match beginning 4 December 2026 UTC. The first forecast deployed successfully to GitHub Pages before kickoff fixes the team IDs, lineup sources, input features, probabilities and the Elo and rank baselines. A rescheduled match is eligible when the deployment precedes both scheduled starts and both teams still match. The current revision uses frozen coefficients. Earlier forecasts are available in the track record.
+
+**Reading the scores.** Accuracy is the share of matches won by the model’s predicted winner. Log loss and Brier score measure the quality of the probabilities. Lower values indicate better probabilistic predictions. The track record combines public archives across model revisions and marks each historical backtest row separately.

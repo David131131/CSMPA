@@ -484,3 +484,17 @@ test("Singapore Major stages use localized labels and distinct event filters", a
   await expect(rows.filter({ hasText: "PGL Major Singapore 2026 · Stage 3" })).toHaveCount(2);
   await expect(rows.filter({ hasText: "PGL Major Singapore 2026 · Playoffs" })).toHaveCount(1);
 });
+
+test("the schedule warns when the newest real feed is stale", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-05T22:00:00Z"));
+  const data = await fixture("upcoming");
+  data.generated_at = "2026-12-05T14:00:00Z";
+  await page.route("**/data/upcoming.json", route => route.fulfill({ json: data }));
+  await page.goto("./?lang=zh-CN");
+  const warning = page.getByText("赛程已超过 6 小时 30 分钟未更新。最新场次和赛果可能尚未同步。");
+  await expect(warning).toBeVisible();
+  data.generated_at = "2026-12-05T21:00:00Z";
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "赛程", exact: true })).toBeVisible();
+  await expect(warning).toHaveCount(0);
+});

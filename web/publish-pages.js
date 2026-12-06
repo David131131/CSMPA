@@ -37,11 +37,11 @@ function metadata({ title, description, language, path, alternate, artwork }) {
 function labels(language) {
   return language === "zh-CN" ? {
     home: "CS2 赛程与比赛预测", intro: "查看 S 级赛事的赛程、赛前胜率和已公开的预测记录。",
-    pick: "Major Pick’Em 竞猜", pickDesc: "自己选择晋级队伍，查看猜中至少五项的概率，分享完整竞猜。",
+    pick: "Major Pick’Em 竞猜", pickDesc: "选择并分享你的 Major 竞猜，比较赛前概率，并按已公布赛果查看命中情况。",
     events: "赛事", matches: "比赛", history: "预测记录", language: "English",
   } : {
     home: "CS2 Match Schedule & Predictions", intro: "S-tier schedules, pre-match win probabilities and public prediction results.",
-    pick: "Major Pick’Em Simulator", pickDesc: "Build and share a Major Pick’Em lineup with an estimated chance of at least five correct picks.",
+    pick: "Major Pick’Em Simulator", pickDesc: "Build and share your Major picks, compare pre-stage odds, and track correct picks as results are published.",
     events: "Events", matches: "Matches", history: "Track record", language: "中文",
   };
 }
