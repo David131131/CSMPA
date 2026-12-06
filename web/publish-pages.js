@@ -2,12 +2,12 @@ import { cp, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { forecast } from "./pickem/swiss.js";
 import { boardKey } from "./pickem/identity.js";
+import { escape } from "./src/html.js";
+import { newsPage } from "./src/news.js";
 
 const site = new URL(process.env.CSMPA_SITE_URL || "https://csmpa.cn/");
 const languages = ["en", "zh-CN"];
 const localized = (language, path) => language === "zh-CN" ? "zh/" + path : path;
-const escape = (value) => String(value ?? "").replace(/[&<>"']/g, char =>
-  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 const teamNames = (match) => [match.team1.name, match.team2.name].map(escape);
 const absolute = (path) => new URL(path, site).href;
 
@@ -64,6 +64,7 @@ function rosterBoard(stage, useMatrix = false) {
 
 export async function publishPages(dir) {
   const shell = await readFile(resolve(dir, "index.html"), "utf8");
+  const steamNews = await optionalJson(resolve(dir, "steam-news.json"), null);
   const schedule = await optionalJson(resolve("data", "upcoming.json"), { matches: [] });
   const history = await optionalJson(resolve("data", "history.json"), { matches: [] });
   const scorecards = await optionalJson(resolve("data", "scorecards", "index.json"), { matches: [] });
@@ -109,6 +110,7 @@ export async function publishPages(dir) {
     const text = labels(language);
     const nav = `<div class="nav-inner"><a class="brand" href="${root}${localized(language, "")}">CSMPA</a><nav>
       <a href="${root}${localized(language, "pickem/")}">${text.pick}</a>
+      <a href="${root}${localized(language, "news/")}">${language === "zh-CN" ? "新闻" : "News"}</a>
       <a href="${root}?view=record&amp;lang=${language}">${text.history}</a>
       <a href="${root}${alternate}" hreflang="${language === "en" ? "zh-CN" : "en"}">${text.language}</a></nav></div>`;
     let html = shell
@@ -139,6 +141,10 @@ export async function publishPages(dir) {
         ${currentIds.length ? `<section class="panel"><h2>${text.events}</h2><ul>${currentIds.map(id => `<li><a href="${root}${localized(language, `events/${id}/`)}">${escape(eventName(eventRows.get(id).name))}</a></li>`).join("")}</ul></section>` : ""}
         ${schedule.matches.length ? `<section class="panel"><h2>${text.matches}</h2>${matchList(schedule.matches.filter(m => rows.has(m.match_id)).slice(0, 12), root, language)}</section>` : ""}
         <p><a href="${root}${localized(language, "pickem/")}">${text.pick}</a></p>`,
+    });
+    const news = newsPage(language, steamNews);
+    writePage(language, "news/", "news", {
+      title: news.title, description: news.description, body: () => news.markup,
     });
     for (const [target, input] of [["pickem/", stage], ...[...stages].map(([key, data]) => [`pickem/${key}/`, data])]) {
       writePage(language, target, "pickem", {
