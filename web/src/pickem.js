@@ -1,5 +1,6 @@
-import { locale, siteUrl, t as tr } from "./i18n.js";
+import { locale, localizedPage, siteUrl, t as tr } from "./i18n.js";
 import current from "virtual:major-pickem";
+import playoffs from "../pickem/playoffs.json";
 import { boardKey } from "../pickem/identity.js";
 import { escape as e, pct, table, options, feed } from "./ui.js";
 import "./pickem.css";
@@ -14,13 +15,25 @@ const categories = [
 export async function render(root) {
   const url = new URL(location.href);
   const key = document.body.dataset.board;
+  const playoffKey = boardKey(playoffs);
+  const swissShare = url.hash.startsWith("#picks=");
+  if ((!key || key === playoffKey) && !swissShare) {
+    const { renderPlayoffs } = await import("./playoffs.js");
+    renderPlayoffs(root, playoffs, boardKey(current));
+    return;
+  }
   let original = current;
   let archive;
-  if (key && key !== boardKey(current)) {
+  if (key && key !== boardKey(current) && key !== playoffKey) {
     const response = await fetch(siteUrl(`boards/${encodeURIComponent(key)}.json`));
     if (!response.ok) throw new Error("Pick’Em archive is unavailable.");
     archive = await response.json();
     original = archive.original;
+    if (original.format === "playoffs") {
+      const { renderPlayoffs } = await import("./playoffs.js");
+      renderPlayoffs(root, original, boardKey(current));
+      return;
+    }
   }
   const isReplay = original.matrixMode === "replay";
   const selected = isReplay && url.searchParams.get("odds") === "matrix";
@@ -67,6 +80,8 @@ export async function render(root) {
     <div class="pick-sources"><a href="${source}">${tr(board.usesMatrix ? "Matchup matrix data" : "Frozen CSMPA export")}</a><a href="https://github.com/ValveSoftware/counter-strike_rules_and_regs/blob/main/major-supplemental-rulebook.md">${tr("Valve Swiss rules")}</a><a href="https://www.pglesports.com/cs2/pgl-major-singapore-2026/">${tr("PGL event format")}</a><a href="https://blast.tv/major/pickems/">${tr("Pick’Em slots")}</a><a href="https://steamcommunity.com/market/search?appid=730&amp;q=Singapore+2026">${tr("Tournament sticker artwork")}</a></div></section>`;
   const hub = root.querySelector("#major-hub");
   const showProgress = mountHub(hub, board, time);
+  hub.querySelector(".board-toolbar").insertAdjacentHTML("beforeend",
+    `<a class="pick-method-link" href="${localizedPage("pickem/")}">${tr("View playoffs")}</a>`);
   if (board.tracking && Date.now() >= Date.parse(board.firstMatch)) {
     void Promise.all([feed("history"), feed("upcoming")]).then(([history, upcoming]) => {
       if (history.mock || upcoming.mock) return showProgress(null);

@@ -68,8 +68,9 @@ export async function publishPages(dir) {
   const history = await optionalJson(resolve("data", "history.json"), { matches: [] });
   const scorecards = await optionalJson(resolve("data", "scorecards", "index.json"), { matches: [] });
   const stage = await optionalJson(resolve("pickem", "stage.json"));
+  const playoffs = await optionalJson(resolve("pickem", "playoffs.json"));
   const translations = await optionalJson(resolve("src", "zh-CN.json"));
-  const stages = new Map([[boardKey(stage), stage]]);
+  const stages = new Map([[boardKey(stage), stage], [boardKey(playoffs), playoffs]]);
   for (const file of (await readdir(resolve("pickem", "archives"))).filter(name => name.endsWith(".json"))) {
     const stored = await optionalJson(resolve("pickem", "archives", file));
     if (!stages.has(boardKey(stored))) stages.set(boardKey(stored), stored);
@@ -94,7 +95,7 @@ export async function publishPages(dir) {
   const important = new Set();
   const pending = [];
   for (const [key, input] of stages) {
-    const normal = rosterBoard(input, input.matrix?.mode === "frozen");
+    const normal = input.format === "playoffs" ? input : rosterBoard(input, input.matrix?.mode === "frozen");
     const matrix = input.matrix?.mode === "replay" ? rosterBoard(input, true) : null;
     await mkdir(resolve(dir, "boards"), { recursive: true });
     await writeFile(resolve(dir, "boards", key + ".json"), JSON.stringify({ original: normal, matrix }));
@@ -140,7 +141,7 @@ export async function publishPages(dir) {
         ${schedule.matches.length ? `<section class="panel"><h2>${text.matches}</h2>${matchList(schedule.matches.filter(m => rows.has(m.match_id)).slice(0, 12), root, language)}</section>` : ""}
         <p><a href="${root}${localized(language, "pickem/")}">${text.pick}</a></p>`,
     });
-    for (const [target, input] of [["pickem/", stage], ...[...stages].map(([key, data]) => [`pickem/${key}/`, data])]) {
+    for (const [target, input] of [["pickem/", playoffs], ["pickem/playoffs/", playoffs], ...[...stages].map(([key, data]) => [`pickem/${key}/`, data])]) {
       writePage(language, target, "pickem", {
         title: `${translate(input.event)} · ${translate(input.stage)} — ${text.pick}`, description: text.pickDesc, artwork: "og-pickem.webp", board: boardKey(input),
         body: () => `<header class="page-head"><div><h1>${escape(translate(input.event))} · ${escape(translate(input.stage))}</h1><p>${text.pickDesc}</p></div></header>`,

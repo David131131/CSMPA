@@ -17,6 +17,7 @@ test("English is the default, Chinese stays selected across navigation, and Engl
     page.getByRole("heading", { name: "赛程", exact: true }),
   ).toBeVisible();
   await page.getByRole("link", { name: /打开竞猜面板/ }).click();
+  await page.getByRole("link", { name: "第三阶段存档" }).click();
   await page.getByRole("button", { name: "编辑竞猜" }).click();
   const dialog = page.getByRole("dialog", { name: "选择战队" });
   await expect(dialog.getByRole("combobox", { name: "竞猜槽" })).toBeVisible();
@@ -29,7 +30,7 @@ test("English is the default, Chinese stays selected across navigation, and Engl
     page.getByRole("heading", { name: "Major Pick’Em", exact: true }),
   ).toBeVisible();
   await expect(page.locator(".pick-count")).toHaveText("9 / 10 picks");
-  await expect(page).toHaveURL(/view=pickem/);
+  await expect(page).toHaveURL(/pickem\/[^/]+\/$/);
 });
 
 test("the five research pages expose localized headings, controls and methodology", async ({

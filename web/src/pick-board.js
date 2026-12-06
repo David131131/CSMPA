@@ -1,16 +1,13 @@
-import { sharedPicks, shareUrl } from "./pick-share.js";
+import { downloadPickFile, sharedPicks, shareUrl } from "./pick-share.js";
+import { boardKey } from "../pickem/identity.js";
 import { pickerSheet } from "./picker-sheet.js";
 import { chanceOfFive } from "../pickem/score.js";
 import { pickProgress } from "../pickem/progress.js";
 import { t as tr } from "./i18n.js";
 import { escape as e, pct, icon } from "./ui.js";
 
-const assets = import.meta.glob("./assets/singapore/*.webp", {
-  eager: true,
-  query: "?url",
-  import: "default",
-});
-const art = (id) => assets["./assets/singapore/" + id + ".webp"];
+import { art } from "./pick-assets.js";
+
 const groups = [
   { key: "unbeaten", record: "3–0", label: tr("Undefeated"), count: 2 },
   { key: "advance", record: "3–1 / 3–2", label: tr("Advance"), count: 6 },
@@ -40,19 +37,20 @@ const start = (group) =>
     .reduce((total, g) => total + g.count, 0);
 
 // Each edge joins the current record to the record after a win or loss.
+const roundEdges = [
+  ["0-0", "1-0", "0-1"],
+  ["1-0", "2-0", "1-1"],
+  ["0-1", "1-1", "0-2"],
+  ["2-0", "unbeaten", "2-1"],
+  ["1-1", "2-1", "1-2"],
+  ["0-2", "1-2", "winless"],
+  ["2-1", "advance", "2-2"],
+  ["1-2", "2-2"],
+  ["2-2", "advance"],
+];
+
 function connectRounds(route) {
   const svg = route.querySelector("svg");
-  const edges = [
-    ["0-0", "1-0", "0-1"],
-    ["1-0", "2-0", "1-1"],
-    ["0-1", "1-1", "0-2"],
-    ["2-0", "unbeaten", "2-1"],
-    ["1-1", "2-1", "1-2"],
-    ["0-2", "1-2", "winless"],
-    ["2-1", "advance", "2-2"],
-    ["1-2", "2-2"],
-    ["2-2", "advance"],
-  ];
   function draw() {
     if (!svg.clientWidth) return;
     const origin = route.getBoundingClientRect();
@@ -63,7 +61,7 @@ function connectRounds(route) {
       ]),
     );
     const paths = [];
-    for (const [from, win, loss] of edges) {
+    for (const [from, win, loss] of roundEdges) {
       const a = nodes.get(from);
       for (const [target, outcome] of [
         [win, "win"],
@@ -109,6 +107,7 @@ export function mountHub(host, board, time) {
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = matchMedia("(any-pointer: fine)");
   let scoredPicks;
+  let pickChance;
   let progress;
   let progressTime;
   let picks = recommended.slice(),
@@ -135,20 +134,18 @@ export function mountHub(host, board, time) {
   let preview = validPicks(incoming);
   let ownPicks = picks;
   if (preview) picks = incoming;
-  const openings = all
-    .slice(0, 8)
-    .map(
-      (t, i) =>
-        `<li title="${e(t.name)} ${tr("vs")} ${e(all[i + 8].name)}"><span>${e(short(t))}</span><i>${tr("vs")}</i><span>${e(short(all[i + 8]))}</span></li>`,
-    )
-    .join("");
+  const openingPairs = all.slice(0, 8).map((team, index) => [team, all[index + 8]]);
+  const openings = openingPairs.map(([first, second]) =>
+    `<li title="${e(first.name)} ${tr("vs")} ${e(second.name)}"><span>${e(short(first))}</span><i>${tr("vs")}</i><span>${e(short(second))}</span></li>`,
+  ).join("");
   const round = (n, items) =>
     `<section class="route-col round-${n}"><h3>${tr("Round {n}", { n })}</h3><div class="route-stack">${items}</div></section>`;
   const record = (w, l, matches) =>
     `<div class="record-node" data-record="${w}-${l}"><b>${w}–${l}</b><small>${tr("{count} series", { count: matches })}</small></div>`;
   const card = (group) =>
     `<section class="pick-card pick-${group.key}" data-record="${group.key}"><header><b>${group.record}</b><span>${group.label}</span></header><ul>${Array.from({ length: group.count }, (_, i) => `<li><button class="team-slot" data-slot="${start(group) + i}" type="button"></button></li>`).join("")}</ul></section>`;
-  host.innerHTML = `<header class="page-head hub-hero"><div class="hub-event"><img class="event-emblem" src="${art("pgl")}" alt=""><div><h2>${e(tr(board.event))}</h2><h1>${tr("Major Pick’Em")}</h1></div></div><div class="hub-actions"><button type="button" class="edit-picks">${icon("layers")} ${tr("Edit picks")}</button><button type="button" class="share-picks">${tr("Share picks")}</button><a href="#field">${tr("Compare teams")}</a><span class="share-status" role="status"></span></div></header>
+  host.innerHTML = `<header class="page-head hub-hero"><div class="hub-event"><img class="event-emblem" src="${art("pgl")}" alt=""><div><h2>${e(tr(board.event))}</h2><h1>${tr("Major Pick’Em")}</h1></div></div><div class="hub-actions"><button type="button" class="edit-picks">${icon("layers")} ${tr("Edit picks")}</button><button type="button" class="export-image">${icon("download")} ${tr("Download image")}</button><button type="button" class="share-picks">${icon("link")} ${tr("Copy share link")}</button><a href="#field">${tr("Compare teams")}</a><span class="share-status" role="status"></span>
+    <input class="share-url" type="url" readonly hidden aria-label="${tr("Pick’Em share link")}"></div></header>
   <section class="hub" aria-label="${tr("Swiss prediction board")}"><header class="hub-bar"><div class="hub-stage">${icon("trophy")} <strong>${e(tr(board.stage))}</strong><span>${tr("Swiss · Best of 3")}</span></div><span class="board-mode"></span></header>
   <div class="board-toolbar"><div class="board-hint" role="status"></div><div class="hub-time"><span>${tr("Opening round")}</span><time datetime="${board.firstMatch}">${e(time.format(new Date(board.firstMatch)))}</time></div></div>
   <div class="share-preview" hidden><span>${tr("Shared picks preview")}</span><button type="button" class="take-picks">${tr("Use these picks")}</button>
@@ -177,7 +174,6 @@ export function mountHub(host, board, time) {
       <button class="restore" type="button">${tr("Restore model picks")}</button>
     </div>
     <p class="draft-status" role="status" aria-atomic="true"></p>
-    <input class="share-url" type="url" readonly hidden aria-label="${tr("Pick’Em share link")}">
   </footer>
   </section>
   <dialog class="sticker-picker" aria-labelledby="picker-title">
@@ -198,6 +194,11 @@ export function mountHub(host, board, time) {
   const shareStatus = host.querySelector(".share-status");
   const linkField = host.querySelector(".share-url");
   if (incoming !== undefined && !preview) draftStatus.textContent = tr("This Pick’Em link is invalid.");
+  function currentScore() {
+    return pickProgress(progress, picks.flatMap((id, index) =>
+      id === null ? [] : [{ id, slot: groupAt(index).key }],
+    ));
+  }
   function paintProgress() {
     if (progress === undefined) return;
     const summary = host.querySelector(".pick-stage-progress");
@@ -206,9 +207,7 @@ export function mountHub(host, board, time) {
       summary.textContent = tr("Awaiting verified stage results.");
       return;
     }
-    const { hits, min, max } = pickProgress(progress, picks.flatMap((id, index) =>
-      id === null ? [] : [{ id, slot: groupAt(index).key }],
-    ));
+    const { hits, min, max } = currentScore();
     const count = progress.complete ? tr("Final score: {hits}/10 correct", { hits }) :
       tr("{hits}/10 correct so far", { hits });
     const range = progress.complete || max === null ? "" :
@@ -242,8 +241,8 @@ export function mountHub(host, board, time) {
           ? []
           : [{ index: teams.get(id).seed - 1, slot: groupAt(index).key }],
       );
-      const chance = chanceOfFive(samples, slip);
-      const percent = pct(chance);
+      pickChance = chanceOfFive(samples, slip);
+      const percent = pct(pickChance);
       host.querySelector(".pick-pass").textContent = percent;
       host.querySelector(".pick-foot-chance").textContent = tr(
         "Pre-stage: {percent}",
@@ -291,6 +290,10 @@ export function mountHub(host, board, time) {
             team: teams.get(selected).name,
           });
   }
+  function clearShareFeedback() {
+    linkField.hidden = true;
+    shareStatus.textContent = "";
+  }
   function save() {
     if (!preview) {
       try {
@@ -301,8 +304,7 @@ export function mountHub(host, board, time) {
       }
     }
     selected = null;
-    linkField.hidden = true;
-    shareStatus.textContent = "";
+    clearShareFeedback();
     paint();
   }
   function exitPreview() {
@@ -324,20 +326,61 @@ export function mountHub(host, board, time) {
       draftStatus.textContent = incoming === undefined ? "" : tr("This Pick’Em link is invalid.");
     }
     selected = null;
-    linkField.hidden = true;
+    clearShareFeedback();
     paint();
   });
   async function copyShare() {
-    linkField.value = shareUrl(board, picks);
+    const snapshot = picks;
+    linkField.value = shareUrl(board, snapshot);
     try {
       await navigator.clipboard.writeText(linkField.value);
+      if (snapshot !== picks) return;
       linkField.hidden = true;
       shareStatus.textContent = tr("Pick’Em link copied.");
     } catch {
+      if (snapshot !== picks) return;
       linkField.hidden = false;
       linkField.focus();
       linkField.select();
-      draftStatus.textContent = tr("Copy the selected link to share your picks.");
+      shareStatus.textContent = tr("Copy the selected link to share your picks.");
+    }
+  }
+  async function exportImage(button) {
+    const placed = picks.filter((id) => id !== null).length;
+    const score = progress ? currentScore() : null;
+    const card = {
+      event: tr(board.event),
+      stage: tr(board.stage),
+      replay: board.usesMatrix && board.matrixMode === "replay" ? tr("Reconstructed after kickoff") : "",
+      probability: pct(pickChance),
+      chanceLabel: tr("Pre-stage chance of 5+ correct picks"),
+      score: {
+        value: `${score?.hits ?? placed}/10`,
+        label: tr(!score ? "Picks filled" : progress.complete ? "Final correct picks" : "Correct picks so far"),
+      },
+      groups: groups.map((group) => ({
+        ...group,
+        slots: picks.slice(start(group), start(group) + group.count).map((id) => {
+          const team = teams.get(id);
+          return team ? { id, name: short(team), chance: pct(team[group.key]) } : null;
+        }),
+      })),
+      field: all.map((team) => ({ id: team.id, name: short(team), art: art(team.id) })),
+      openingPairs: openingPairs.map((pair) => pair.map(short)),
+      roundEdges,
+      emblem: art("pgl"),
+      backdrop: art("skyline"),
+    };
+    button.disabled = true;
+    shareStatus.textContent = tr("Preparing Pick’Em image…");
+    try {
+      const { pickImage } = await import("./pick-image.js");
+      downloadPickFile(await pickImage(card), `csmpa-pickem-${boardKey(board)}.png`);
+      shareStatus.textContent = tr("Pick’Em image download started.");
+    } catch {
+      shareStatus.textContent = tr("Could not create the image. Try again.");
+    } finally {
+      button.disabled = false;
     }
   }
   function exportDraft() {
@@ -351,14 +394,7 @@ export function mountHub(host, board, time) {
     const file = new Blob([JSON.stringify(draft, null, 2) + "\n"], {
       type: "application/json",
     });
-    const url = URL.createObjectURL(file);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "csmpa-pickem-draft.json";
-    host.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    downloadPickFile(file, "csmpa-pickem-draft.json");
     draftStatus.textContent = tr("Draft download started.");
   }
 
@@ -480,6 +516,8 @@ export function mountHub(host, board, time) {
         btn.hasAttribute("data-pick") ? Number(btn.dataset.pick) : null,
       );
       dialog.close();
+    } else if (btn.matches(".export-image")) {
+      void exportImage(btn);
     } else if (btn.matches(".share-picks")) {
       void copyShare();
     } else if (btn.matches(".take-picks")) {
@@ -491,6 +529,7 @@ export function mountHub(host, board, time) {
     } else if (btn.matches(".leave-preview")) {
       picks = ownPicks.slice();
       exitPreview();
+      clearShareFeedback();
       paint();
       host.querySelector(".edit-picks").focus();
     } else if (btn.matches(".export-draft")) {

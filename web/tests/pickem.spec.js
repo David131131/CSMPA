@@ -3,9 +3,12 @@ import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { chanceOfFive, collectOutcomes } from "../pickem/score.js";
 import { forecast, allocate } from "../pickem/swiss.js";
+import { boardKey } from "../pickem/identity.js";
 const stage = JSON.parse(
   readFileSync(new URL("../pickem/stage.json", import.meta.url)),
 );
+const swissPath = `./pickem/${boardKey(stage)}/`;
+const swissChinesePath = `./zh/pickem/${boardKey(stage)}/`;
 
 test("Swiss record totals and slot allocation conserve the sixteen-team field", () => {
   const board = forecast(stage, 2500);
@@ -77,6 +80,7 @@ test("Major Pick’Em shows a frozen board, disjoint picks and sortable odds on 
   await page.goto("./");
   await page.getByRole("button", { name: "Toggle navigation" }).click();
   await page.getByRole("link", { name: "Major Pick’Em" }).click();
+  await page.getByRole("link", { name: "Stage 3 archive" }).click();
   await expect(page.getByRole("heading", { name: stage.event })).toBeVisible();
   await expect(page.locator(".pick-card li")).toHaveCount(10);
   await expect(page.locator("#pick-table tbody tr")).toHaveCount(16);
@@ -96,7 +100,7 @@ test("slot picker saves a phone draft and restores the pre-stage recommendations
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("./?view=pickem");
+  await page.goto(swissPath);
   const first = page.locator('.team-slot[data-slot="0"]');
   const pass = page.locator(".pick-pass");
   await expect(first).toHaveAccessibleName(/Vitality/);
@@ -131,7 +135,7 @@ test("slot picker saves a phone draft and restores the pre-stage recommendations
 
 test("the phone team sheet follows a drag, returns after a short pull, and dismisses on a full pull", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("./?view=pickem");
+  await page.goto(swissPath);
   const edit = page.getByRole("button", { name: "Edit picks", exact: true });
   const sheet = page.getByRole("dialog");
   const grip = sheet.locator(".picker-grip");
@@ -160,7 +164,7 @@ test("the phone team sheet follows a drag, returns after a short pull, and dismi
 test("dragging a placed sticker swaps the picks and keeps both teams", async ({
   page,
 }) => {
-  await page.goto("./?view=pickem");
+  await page.goto(swissPath);
   const slots = page.locator(".team-slot");
   await expect(slots.nth(0)).toHaveAccessibleName(/Vitality/);
   await expect(slots.nth(1)).toHaveAccessibleName(/FURIA/);
@@ -186,14 +190,14 @@ test("a shared board restores identical odds and preserves the recipient’s dra
       value: { writeText: () => Promise.reject(new Error("Clipboard unavailable")) },
     });
   });
-  await page.goto("./pickem/");
+  await page.goto(swissPath);
   const first = page.locator('.team-slot[data-slot="0"]');
   const pass = page.locator(".pick-pass");
   await first.click();
   await page.getByRole("button", { name: "Clear slot" }).click();
   await expect(page.locator(".pick-count")).toHaveText("9 / 10 picks");
   const sharedChance = await pass.innerText();
-  await page.getByRole("button", { name: "Share picks" }).click();
+  await page.getByRole("button", { name: "Copy share link" }).click();
   const linkField = page.getByRole("textbox", { name: "Pick’Em share link" });
   await expect(linkField).toBeVisible();
   const share = await linkField.inputValue();
@@ -218,11 +222,61 @@ test("a shared board restores identical odds and preserves the recipient’s dra
   await expect(pass).toHaveText(sharedChance);
 });
 
+test("mobile Pick’Em downloads its current picks as a PNG and copies the same draft", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.clock.setFixedTime(new Date(Date.parse(stage.firstMatch) - 60000));
+  await page.addInitScript(() => {
+    window.imageText = [];
+    const fillText = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText = function (text, x, y, ...options) {
+      window.imageText.push({ text, x, y });
+      return fillText.call(this, text, x, y, ...options);
+    };
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: async (text) => { window.copiedPickEm = text; } },
+    });
+  });
+  await page.goto(swissChinesePath);
+  const slots = page.locator(".team-slot");
+  await slots.nth(0).click();
+  await page.getByRole("dialog").locator('[data-pick="5995"]').click();
+  const selectedName = await slots.nth(0).locator(".slot-name").innerText();
+  await slots.nth(1).click();
+  await page.locator(".clear-slot").click();
+  const percent = await page.locator(".pick-pass").innerText();
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "导出竞猜图" }).click(),
+  ]);
+  expect(download.suggestedFilename()).toMatch(/^csmpa-pickem-.*\.png$/);
+  const png = await readFile(await download.path());
+  expect(png.subarray(0, 8)).toEqual(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1440, 1000]);
+  const imageText = await page.evaluate(() => window.imageText);
+  expect(imageText.map(({ text }) => text)).toEqual(
+    expect.arrayContaining([percent, "9/10", "CSMPA.CN", "瑞士轮"]),
+  );
+  const undefeated = imageText.filter(({ x, y }) => x >= 752 && x <= 1008 && y >= 421 && y <= 578);
+  expect(undefeated.map(({ text }) => text)).toEqual(
+    expect.arrayContaining(["3–0  全胜", selectedName, "空位"]),
+  );
+
+  await page.getByRole("button", { name: "复制分享链接" }).click();
+  const shared = await page.evaluate(() => window.copiedPickEm);
+  expect(shared).toMatch(/\/zh\/pickem\/[^/]+\/#picks=1\.5995\.0\./);
+  await expect(page.locator(".share-status")).toHaveText("已复制竞猜链接。");
+  await page.goto(shared);
+  await expect(page.locator(".share-preview")).toBeVisible();
+  await expect(slots.nth(0).locator(".slot-name")).toHaveText(selectedName);
+  await expect(page.locator(".pick-pass")).toHaveText(percent);
+});
+
 test("home entry opens the board and lets a keyboard user compare teams by slot", async ({
   page,
 }) => {
   await page.goto("./");
   await page.getByRole("link", { name: /Open Pick’Em board/ }).click();
+  await page.getByRole("link", { name: "Stage 3 archive" }).click();
   const edit = page.getByRole("button", { name: "Edit picks", exact: true });
   await edit.focus();
   await page.keyboard.press("Enter");
@@ -242,7 +296,7 @@ test("home entry opens the board and lets a keyboard user compare teams by slot"
 
 test("an exported partial draft restores the same slots and odds on a new host", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("./?view=pickem");
+  await page.goto(swissPath);
   const slots = page.locator(".team-slot");
   await slots.nth(0).click();
   await page.getByRole("dialog").locator('[data-pick="5995"]').click();
@@ -282,7 +336,7 @@ test("an exported partial draft restores the same slots and odds on a new host",
 });
 
 test("import validates the stage and teams and confirms overwriting a custom draft", async ({ page }) => {
-  await page.goto("./?view=pickem&lang=zh-CN");
+  await page.goto(swissChinesePath);
   const [download] = await Promise.all([
     page.waitForEvent("download"),
     page.getByRole("button", { name: "导出草稿" }).click(),
@@ -340,7 +394,7 @@ test("a full matchup table is required and used in every Swiss round", () => {
 
 test("Singapore full-model replay is labeled and can switch back to the published archive", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
-  await page.goto("?view=pickem&lang=zh-CN");
+  await page.goto(swissChinesePath);
   await page.getByRole("link", { name: "试用完整模型回放" }).click();
   await expect(page).toHaveURL(/odds=matrix/);
   await expect(page.locator(".matrix-replay-note")).toContainText("阶段开赛后重建");
