@@ -114,6 +114,16 @@
 }
 .player-history tr[aria-current]:hover { background: var(--tint); }
 .player-trend { margin-bottom: 1rem; }
+[data-view="player"] .match-detail-head {
+  display: grid;
+  justify-content: start;
+  gap: 0.55rem;
+}
+[data-view="player"] .match-detail-head h1 { text-transform: none; }
+.stats-swipe-note { display: none; }
+@media (max-width: 600px) {
+  .stats-swipe-note { display: block; }
+}
 .player-profile-links {
   display: flex;
   gap: 0.65rem 1.2rem;

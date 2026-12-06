@@ -437,6 +437,7 @@
   "Five correct picks are still possible": "仍有机会达到 5 项门槛",
   "Pre-stage playoff chance": "赛前晋级概率",
   "The simulation uses the snapshot from {time}. Official picks are submitted in CS2 and lock at the stage start.": "模拟使用 {time} 的数据快照。正式竞猜需在 CS2 内提交，阶段开赛时锁定。",
+  "Swipe a table sideways for more stats.": "左右滑动表格可查看更多统计。",
   "Player profile": "选手档案",
   "K–D": "击杀–死亡",
   "K–D diff": "击杀差",

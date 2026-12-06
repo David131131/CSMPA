@@ -106,9 +106,11 @@ export const notice = (feed, label = "") =>
     : "") +
   "</div>";
 
-export function table(headers, rows, caption, { mobileCards = false } = {}) {
+export function table(headers, rows, caption, { mobileCards = false, scrollLabel = "" } = {}) {
   return (
-    '<div class="scroll"><table' +
+    '<div class="scroll"' +
+    (scrollLabel ? ` role="region" tabindex="0" aria-label="${escape(scrollLabel)}"` : "") +
+    "><table" +
     (mobileCards ? ' class="mobile-cards"' : "") +
     '><caption class="sr">' +
     escape(caption) +

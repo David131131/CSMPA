@@ -68,8 +68,9 @@ function sameRatingVersion(rows) {
 
 function scoreboard(match, groups, players) {
   const version = sameRatingVersion(players);
+  const swipeNote = `<p class="detail-note stats-swipe-note">${t("Swipe a table sideways for more stats.")}</p>`;
   const columns = players.some(player => Number.isFinite(player.swing)) ? metrics : metrics.slice(0, -1);
-  return sides.map((side, i) => {
+  return swipeNote + sides.map((side, i) => {
     const team = match[side].name;
     const rated = groups[i];
     return `<section class="stat-team ${side}"><h3>${e(team)}</h3>${rated.length ? table(
@@ -81,6 +82,7 @@ function scoreboard(match, groups, players) {
         ...columns.map(([, value]) => e(value(player))),
       ]),
       t("{team} player statistics", { team }),
+      { scrollLabel: t("{team} player statistics", { team }) },
     ) : empty(t("No player statistics are available for this team."))}</section>`;
   }).join("");
 }
