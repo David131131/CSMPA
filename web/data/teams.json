@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T17:16:34Z",
+ "generated_at": "2026-12-07T20:16:27Z",
  "teams": [
   {
    "id": 9565,
@@ -4331,7 +4331,7 @@
    "id": 13286,
    "name": "FUT",
    "elo": 1689,
-   "hltv_rank": 11,
+   "hltv_rank": 9,
    "maps_played_90d": 26,
    "map_winrate_90d": 0.692,
    "elo_history": [
@@ -7963,7 +7963,7 @@
    "id": 10621,
    "name": "1win",
    "elo": 1593,
-   "hltv_rank": 15,
+   "hltv_rank": 13,
    "maps_played_90d": 27,
    "map_winrate_90d": 0.593,
    "elo_history": [
@@ -10241,7 +10241,7 @@
    "id": 4411,
    "name": "Ninjas in Pyjamas",
    "elo": 1538,
-   "hltv_rank": 18,
+   "hltv_rank": 17,
    "maps_played_90d": 26,
    "map_winrate_90d": 0.538,
    "elo_history": [
