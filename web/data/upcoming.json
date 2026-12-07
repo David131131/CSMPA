@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T20:17:25Z",
+ "generated_at": "2026-12-07T23:58:36Z",
  "model_version": "bo35-committee-v1-2026-12-07",
  "matches": [
   {
@@ -93,7 +93,7 @@
      }
     ]
    },
-   "p_team1": 0.5631,
+   "p_team1": 0.5638,
    "model_revision": "bo35-committee-v1",
    "factors": [
     {
@@ -156,11 +156,11 @@
    "forecast_snapshot": {
     "match_id": 2400789,
     "revision": "bo35-committee-v1",
-    "made_at": 1796674645,
+    "made_at": 1796687916,
     "start_ts": 1796893200,
     "team1_id": 5995,
     "team2_id": 4411,
-    "p_team1": 0.5630650794075942,
+    "p_team1": 0.5637684269444414,
     "inputs": {
      "lineups": [
       {
@@ -460,21 +460,21 @@
         "used": true
        },
        "valve": {
-        "gap": 0.52,
-        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
-        "team1_points": 1616,
-        "team2_points": 1564
+        "gap": 0.69,
+        "commit": "5b543948dac4603bf1609cdf3c3a99ae45b438a2",
+        "team1_points": 1643,
+        "team2_points": 1574
        }
       },
       {
        "family": "rank",
        "history": "extended",
-       "p_team1": 0.5573803078415893,
+       "p_team1": 0.5588155151840315,
        "p_map": 0.5784381210700764,
        "features": {
         "prior_hltv_ratio": 0.4054651081081644,
         "prior_vrs_log_ratio": 0.16705408466316624,
-        "valve_points_diff": 0.52
+        "valve_points_diff": 0.69
        },
        "lineups": [
         {
@@ -517,21 +517,21 @@
         "used": true
        },
        "valve": {
-        "gap": 0.52,
-        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
-        "team1_points": 1616,
-        "team2_points": 1564
+        "gap": 0.69,
+        "commit": "5b543948dac4603bf1609cdf3c3a99ae45b438a2",
+        "team1_points": 1643,
+        "team2_points": 1574
        }
       },
       {
        "family": "rating",
        "history": "core",
-       "p_team1": 0.6070654415238487,
+       "p_team1": 0.6070434339730804,
        "p_map": null,
        "features": {
         "prior_hltv_ratio": 0.4054651081081644,
         "prior_vrs_log_ratio": 0.16705408466316624,
-        "valve_points_diff": 0.52,
+        "valve_points_diff": 0.69,
         "series_elo_slow": 77.07835169071063,
         "series_elo_fast": 81.53714636336827,
         "series_elo_lan": 76.35917139139929,
@@ -579,16 +579,16 @@
         "used": true
        },
        "valve": {
-        "gap": 0.52,
-        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
-        "team1_points": 1616,
-        "team2_points": 1564
+        "gap": 0.69,
+        "commit": "5b543948dac4603bf1609cdf3c3a99ae45b438a2",
+        "team1_points": 1643,
+        "team2_points": 1574
        }
       },
       {
        "family": "core_rank",
        "history": "extended",
-       "p_team1": 0.5571545006604964,
+       "p_team1": 0.5582249982080362,
        "p_map": null,
        "features": {
         "veto_logit": 0.5677090898679513,
@@ -600,7 +600,7 @@
         "load_7d_diff": -5.0,
         "prior_hltv_ratio": 0.4054651081081644,
         "prior_vrs_log_ratio": 0.16705408466316624,
-        "valve_points_diff": 0.52
+        "valve_points_diff": 0.69
        },
        "lineups": [
         {
@@ -643,16 +643,16 @@
         "used": true
        },
        "valve": {
-        "gap": 0.52,
-        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
-        "team1_points": 1616,
-        "team2_points": 1564
+        "gap": 0.69,
+        "commit": "5b543948dac4603bf1609cdf3c3a99ae45b438a2",
+        "team1_points": 1643,
+        "team2_points": 1574
        }
       },
       {
        "family": "full",
        "history": "core",
-       "p_team1": 0.5345558703194787,
+       "p_team1": 0.535303977727824,
        "p_map": null,
        "features": {
         "veto_logit": 0.7232589688401124,
@@ -664,7 +664,7 @@
         "load_7d_diff": -5.0,
         "prior_hltv_ratio": 0.4054651081081644,
         "prior_vrs_log_ratio": 0.16705408466316624,
-        "valve_points_diff": 0.52,
+        "valve_points_diff": 0.69,
         "series_elo_slow": 77.07835169071063,
         "series_elo_fast": 81.53714636336827,
         "series_elo_lan": 76.35917139139929,
@@ -717,10 +717,10 @@
         "used": true
        },
        "valve": {
-        "gap": 0.52,
-        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
-        "team1_points": 1616,
-        "team2_points": 1564
+        "gap": 0.69,
+        "commit": "5b543948dac4603bf1609cdf3c3a99ae45b438a2",
+        "team1_points": 1643,
+        "team2_points": 1574
        }
       }
      ]
@@ -818,7 +818,7 @@
      }
     ]
    },
-   "p_team1": 0.4484,
+   "p_team1": 0.4394,
    "model_revision": "bo35-committee-v1",
    "factors": [
     {
@@ -881,11 +881,11 @@
    "forecast_snapshot": {
     "match_id": 2400790,
     "revision": "bo35-committee-v1",
-    "made_at": 1796674645,
+    "made_at": 1796687916,
     "start_ts": 1796904000,
     "team1_id": 13286,
     "team2_id": 4608,
-    "p_team1": 0.44837647848401657,
+    "p_team1": 0.43941805062694733,
     "inputs": {
      "lineups": [
       {
@@ -1187,21 +1187,21 @@
         "used": true
        },
        "valve": {
-        "gap": 1.32,
-        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
-        "team1_points": 1721,
-        "team2_points": 1589
+        "gap": -0.84,
+        "commit": "5b543948dac4603bf1609cdf3c3a99ae45b438a2",
+        "team1_points": 1678,
+        "team2_points": 1762
        }
       },
       {
        "family": "rank",
        "history": "extended",
-       "p_team1": 0.46862034414956283,
+       "p_team1": 0.45029614064216184,
        "p_map": 0.4086168685359651,
        "features": {
         "prior_hltv_ratio": -0.3184537311185346,
         "prior_vrs_log_ratio": 0.1823215567939546,
-        "valve_points_diff": 1.32
+        "valve_points_diff": -0.84
        },
        "lineups": [
         {
@@ -1244,21 +1244,21 @@
         "used": true
        },
        "valve": {
-        "gap": 1.32,
-        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
-        "team1_points": 1721,
-        "team2_points": 1589
+        "gap": -0.84,
+        "commit": "5b543948dac4603bf1609cdf3c3a99ae45b438a2",
+        "team1_points": 1678,
+        "team2_points": 1762
        }
       },
       {
        "family": "rating",
        "history": "core",
-       "p_team1": 0.4968661276869684,
+       "p_team1": 0.4971591772030175,
        "p_map": null,
        "features": {
         "prior_hltv_ratio": -0.3184537311185346,
         "prior_vrs_log_ratio": 0.1823215567939546,
-        "valve_points_diff": 1.32,
+        "valve_points_diff": -0.84,
         "series_elo_slow": -37.297841178169165,
         "series_elo_fast": 8.37756859395995,
         "series_elo_lan": -18.688571091817494,
@@ -1306,16 +1306,16 @@
         "used": true
        },
        "valve": {
-        "gap": 1.32,
-        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
-        "team1_points": 1721,
-        "team2_points": 1589
+        "gap": -0.84,
+        "commit": "5b543948dac4603bf1609cdf3c3a99ae45b438a2",
+        "team1_points": 1678,
+        "team2_points": 1762
        }
       },
       {
        "family": "core_rank",
        "history": "extended",
-       "p_team1": 0.4301064736844148,
+       "p_team1": 0.4166459925387395,
        "p_map": null,
        "features": {
         "veto_logit": 0.11931606995531041,
@@ -1327,7 +1327,7 @@
         "load_7d_diff": -4.0,
         "prior_hltv_ratio": -0.3184537311185346,
         "prior_vrs_log_ratio": 0.1823215567939546,
-        "valve_points_diff": 1.32
+        "valve_points_diff": -0.84
        },
        "lineups": [
         {
@@ -1370,16 +1370,16 @@
         "used": true
        },
        "valve": {
-        "gap": 1.32,
-        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
-        "team1_points": 1721,
-        "team2_points": 1589
+        "gap": -0.84,
+        "commit": "5b543948dac4603bf1609cdf3c3a99ae45b438a2",
+        "team1_points": 1678,
+        "team2_points": 1762
        }
       },
       {
        "family": "full",
        "history": "core",
-       "p_team1": 0.4086442277875475,
+       "p_team1": 0.3994443539801982,
        "p_map": null,
        "features": {
         "veto_logit": 0.1732016020642741,
@@ -1391,7 +1391,7 @@
         "load_7d_diff": -4.0,
         "prior_hltv_ratio": -0.3184537311185346,
         "prior_vrs_log_ratio": 0.1823215567939546,
-        "valve_points_diff": 1.32,
+        "valve_points_diff": -0.84,
         "series_elo_slow": -37.297841178169165,
         "series_elo_fast": 8.37756859395995,
         "series_elo_lan": -18.688571091817494,
@@ -1444,10 +1444,10 @@
         "used": true
        },
        "valve": {
-        "gap": 1.32,
-        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
-        "team1_points": 1721,
-        "team2_points": 1589
+        "gap": -0.84,
+        "commit": "5b543948dac4603bf1609cdf3c3a99ae45b438a2",
+        "team1_points": 1678,
+        "team2_points": 1762
        }
       }
      ]
@@ -1545,7 +1545,7 @@
      }
     ]
    },
-   "p_team1": 0.7524,
+   "p_team1": 0.7505,
    "model_revision": "bo35-committee-v1",
    "factors": [
     {
@@ -1558,7 +1558,7 @@
      "label": "Prior VRS ranking",
      "value": "4.00×",
      "favors": "team1",
-     "weight": 0.248
+     "weight": 0.249
     },
     {
      "label": "Elo difference",
@@ -1608,11 +1608,11 @@
    "forecast_snapshot": {
     "match_id": 2400791,
     "revision": "bo35-committee-v1",
-    "made_at": 1796674645,
+    "made_at": 1796687916,
     "start_ts": 1796979600,
     "team1_id": 9565,
     "team2_id": 10621,
-    "p_team1": 0.7524437476349076,
+    "p_team1": 0.7504547430163581,
     "inputs": {
      "lineups": [
       {
@@ -1908,21 +1908,21 @@
         "used": true
        },
        "valve": {
-        "gap": 3.24,
-        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
-        "team1_points": 1922,
-        "team2_points": 1598
+        "gap": 2.63,
+        "commit": "5b543948dac4603bf1609cdf3c3a99ae45b438a2",
+        "team1_points": 1863,
+        "team2_points": 1600
        }
       },
       {
        "family": "rank",
        "history": "extended",
-       "p_team1": 0.7394644153184131,
+       "p_team1": 0.7351326505545857,
        "p_map": 0.7723518735955187,
        "features": {
         "prior_hltv_ratio": 1.3217558399823195,
         "prior_vrs_log_ratio": 1.3862943611198906,
-        "valve_points_diff": 3.24
+        "valve_points_diff": 2.63
        },
        "lineups": [
         {
@@ -1965,21 +1965,21 @@
         "used": true
        },
        "valve": {
-        "gap": 3.24,
-        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
-        "team1_points": 1922,
-        "team2_points": 1598
+        "gap": 2.63,
+        "commit": "5b543948dac4603bf1609cdf3c3a99ae45b438a2",
+        "team1_points": 1863,
+        "team2_points": 1600
        }
       },
       {
        "family": "rating",
        "history": "core",
-       "p_team1": 0.7701685534506852,
+       "p_team1": 0.7702271468894482,
        "p_map": null,
        "features": {
         "prior_hltv_ratio": 1.3217558399823195,
         "prior_vrs_log_ratio": 1.3862943611198906,
-        "valve_points_diff": 3.24,
+        "valve_points_diff": 2.63,
         "series_elo_slow": 212.01937287211808,
         "series_elo_fast": 177.6946713880982,
         "series_elo_lan": 204.81681841041404,
@@ -2027,16 +2027,16 @@
         "used": true
        },
        "valve": {
-        "gap": 3.24,
-        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
-        "team1_points": 1922,
-        "team2_points": 1598
+        "gap": 2.63,
+        "commit": "5b543948dac4603bf1609cdf3c3a99ae45b438a2",
+        "team1_points": 1863,
+        "team2_points": 1600
        }
       },
       {
        "family": "core_rank",
        "history": "extended",
-       "p_team1": 0.7633575861986973,
+       "p_team1": 0.7605330729355279,
        "p_map": null,
        "features": {
         "veto_logit": 1.1581758704402108,
@@ -2048,7 +2048,7 @@
         "load_7d_diff": -3.0,
         "prior_hltv_ratio": 1.3217558399823195,
         "prior_vrs_log_ratio": 1.3862943611198906,
-        "valve_points_diff": 3.24
+        "valve_points_diff": 2.63
        },
        "lineups": [
         {
@@ -2091,16 +2091,16 @@
         "used": true
        },
        "valve": {
-        "gap": 3.24,
-        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
-        "team1_points": 1922,
-        "team2_points": 1598
+        "gap": 2.63,
+        "commit": "5b543948dac4603bf1609cdf3c3a99ae45b438a2",
+        "team1_points": 1863,
+        "team2_points": 1600
        }
       },
       {
        "family": "full",
        "history": "core",
-       "p_team1": 0.7648497188631426,
+       "p_team1": 0.7629035077573527,
        "p_map": null,
        "features": {
         "veto_logit": 1.4320750097239086,
@@ -2112,7 +2112,7 @@
         "load_7d_diff": -3.0,
         "prior_hltv_ratio": 1.3217558399823195,
         "prior_vrs_log_ratio": 1.3862943611198906,
-        "valve_points_diff": 3.24,
+        "valve_points_diff": 2.63,
         "series_elo_slow": 212.01937287211808,
         "series_elo_fast": 177.6946713880982,
         "series_elo_lan": 204.81681841041404,
@@ -2165,10 +2165,10 @@
         "used": true
        },
        "valve": {
-        "gap": 3.24,
-        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
-        "team1_points": 1922,
-        "team2_points": 1598
+        "gap": 2.63,
+        "commit": "5b543948dac4603bf1609cdf3c3a99ae45b438a2",
+        "team1_points": 1863,
+        "team2_points": 1600
        }
       }
      ]
@@ -2266,7 +2266,7 @@
      }
     ]
    },
-   "p_team1": 0.5445,
+   "p_team1": 0.5454,
    "model_revision": "bo35-committee-v1",
    "factors": [
     {
@@ -2329,11 +2329,11 @@
    "forecast_snapshot": {
     "match_id": 2400792,
     "revision": "bo35-committee-v1",
-    "made_at": 1796674645,
+    "made_at": 1796687916,
     "start_ts": 1796990400,
     "team1_id": 8297,
     "team2_id": 7020,
-    "p_team1": 0.5445130050489109,
+    "p_team1": 0.5454204706774655,
     "inputs": {
      "lineups": [
       {
@@ -2632,21 +2632,21 @@
         "used": true
        },
        "valve": {
-        "gap": 0.7,
-        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
-        "team1_points": 1912,
-        "team2_points": 1842
+        "gap": 0.93,
+        "commit": "5b543948dac4603bf1609cdf3c3a99ae45b438a2",
+        "team1_points": 1938,
+        "team2_points": 1845
        }
       },
       {
        "family": "rank",
        "history": "extended",
-       "p_team1": 0.5632590104981909,
+       "p_team1": 0.5649989514306634,
        "p_map": 0.4631531066769541,
        "features": {
         "prior_hltv_ratio": 1.0986122886681098,
         "prior_vrs_log_ratio": 1.3862943611198906,
-        "valve_points_diff": 0.7
+        "valve_points_diff": 0.93
        },
        "lineups": [
         {
@@ -2689,21 +2689,21 @@
         "used": true
        },
        "valve": {
-        "gap": 0.7,
-        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
-        "team1_points": 1912,
-        "team2_points": 1842
+        "gap": 0.93,
+        "commit": "5b543948dac4603bf1609cdf3c3a99ae45b438a2",
+        "team1_points": 1938,
+        "team2_points": 1845
        }
       },
       {
        "family": "rating",
        "history": "core",
-       "p_team1": 0.6200164284086499,
+       "p_team1": 0.6199870204334494,
        "p_map": null,
        "features": {
         "prior_hltv_ratio": 1.0986122886681098,
         "prior_vrs_log_ratio": 1.3862943611198906,
-        "valve_points_diff": 0.7,
+        "valve_points_diff": 0.93,
         "series_elo_slow": -17.61206766361647,
         "series_elo_fast": 51.71389554457255,
         "series_elo_lan": 15.401428583269762,
@@ -2751,16 +2751,16 @@
         "used": true
        },
        "valve": {
-        "gap": 0.7,
-        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
-        "team1_points": 1912,
-        "team2_points": 1842
+        "gap": 0.93,
+        "commit": "5b543948dac4603bf1609cdf3c3a99ae45b438a2",
+        "team1_points": 1938,
+        "team2_points": 1845
        }
       },
       {
        "family": "core_rank",
        "history": "extended",
-       "p_team1": 0.5199506059838772,
+       "p_team1": 0.5214159547379023,
        "p_map": null,
        "features": {
         "veto_logit": 0.5014334415472222,
@@ -2772,7 +2772,7 @@
         "load_7d_diff": -3.0,
         "prior_hltv_ratio": 1.0986122886681098,
         "prior_vrs_log_ratio": 1.3862943611198906,
-        "valve_points_diff": 0.7
+        "valve_points_diff": 0.93
        },
        "lineups": [
         {
@@ -2815,16 +2815,16 @@
         "used": true
        },
        "valve": {
-        "gap": 0.7,
-        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
-        "team1_points": 1912,
-        "team2_points": 1842
+        "gap": 0.93,
+        "commit": "5b543948dac4603bf1609cdf3c3a99ae45b438a2",
+        "team1_points": 1938,
+        "team2_points": 1845
        }
       },
       {
        "family": "full",
        "history": "core",
-       "p_team1": 0.5530015533884333,
+       "p_team1": 0.554007015688684,
        "p_map": null,
        "features": {
         "veto_logit": 0.4337810243739789,
@@ -2836,7 +2836,7 @@
         "load_7d_diff": -3.0,
         "prior_hltv_ratio": 1.0986122886681098,
         "prior_vrs_log_ratio": 1.3862943611198906,
-        "valve_points_diff": 0.7,
+        "valve_points_diff": 0.93,
         "series_elo_slow": -17.61206766361647,
         "series_elo_fast": 51.71389554457255,
         "series_elo_lan": 15.401428583269762,
@@ -2889,10 +2889,10 @@
         "used": true
        },
        "valve": {
-        "gap": 0.7,
-        "commit": "f8c55f250fdef796d708aa32814587932154fa04",
-        "team1_points": 1912,
-        "team2_points": 1842
+        "gap": 0.93,
+        "commit": "5b543948dac4603bf1609cdf3c3a99ae45b438a2",
+        "team1_points": 1938,
+        "team2_points": 1845
        }
       }
      ]
