@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T02:16:25Z",
+ "generated_at": "2026-12-07T05:16:23Z",
  "teams": [
   {
    "id": 9565,
@@ -8650,8 +8650,8 @@
    "name": "Legacy",
    "elo": 1559,
    "hltv_rank": 14,
-   "maps_played_90d": 62,
-   "map_winrate_90d": 0.468,
+   "maps_played_90d": 59,
+   "map_winrate_90d": 0.458,
    "elo_history": [
     {
      "date": "2024-03-17",
@@ -12972,8 +12972,8 @@
    "name": "9z",
    "elo": 1507,
    "hltv_rank": 18,
-   "maps_played_90d": 43,
-   "map_winrate_90d": 0.349,
+   "maps_played_90d": 41,
+   "map_winrate_90d": 0.317,
    "elo_history": [
     {
      "date": "2024-04-08",
@@ -13836,8 +13836,8 @@
    "name": "magic",
    "elo": 1500,
    "hltv_rank": 17,
-   "maps_played_90d": 15,
-   "map_winrate_90d": 0.4,
+   "maps_played_90d": 12,
+   "map_winrate_90d": 0.417,
    "elo_history": [
     {
      "date": "2026-05-09",
@@ -17888,8 +17888,8 @@
    "name": "5star",
    "elo": 1432,
    "hltv_rank": 127,
-   "maps_played_90d": 9,
-   "map_winrate_90d": 0.444,
+   "maps_played_90d": 7,
+   "map_winrate_90d": 0.571,
    "elo_history": [
     {
      "date": "2026-09-08",
