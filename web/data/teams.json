@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T08:29:43Z",
+ "generated_at": "2026-12-07T11:56:33Z",
  "teams": [
   {
    "id": 9565,
@@ -884,8 +884,8 @@
    "name": "FURIA",
    "elo": 1763,
    "hltv_rank": 1,
-   "maps_played_90d": 97,
-   "map_winrate_90d": 0.629,
+   "maps_played_90d": 94,
+   "map_winrate_90d": 0.628,
    "elo_history": [
     {
      "date": "2023-12-06",
@@ -8058,8 +8058,8 @@
    "name": "BETBOOM",
    "elo": 1592,
    "hltv_rank": 7,
-   "maps_played_90d": 71,
-   "map_winrate_90d": 0.507,
+   "maps_played_90d": 69,
+   "map_winrate_90d": 0.493,
    "elo_history": [
     {
      "date": "2023-10-16",
@@ -9218,8 +9218,8 @@
    "name": "PARIVISION",
    "elo": 1542,
    "hltv_rank": 13,
-   "maps_played_90d": 50,
-   "map_winrate_90d": 0.44,
+   "maps_played_90d": 48,
+   "map_winrate_90d": 0.417,
    "elo_history": [
     {
      "date": "2024-07-24",
@@ -11442,8 +11442,8 @@
    "name": "GamerLegion",
    "elo": 1529,
    "hltv_rank": 19,
-   "maps_played_90d": 5,
-   "map_winrate_90d": 0.2,
+   "maps_played_90d": 2,
+   "map_winrate_90d": 0.0,
    "elo_history": [
     {
      "date": "2023-10-16",
@@ -15090,8 +15090,8 @@
    "name": "BIG",
    "elo": 1485,
    "hltv_rank": 24,
-   "maps_played_90d": 5,
-   "map_winrate_90d": 0.2,
+   "maps_played_90d": 3,
+   "map_winrate_90d": 0.333,
    "elo_history": [
     {
      "date": "2024-05-01",
@@ -16556,8 +16556,8 @@
    "name": "TYLOO",
    "elo": 1456,
    "hltv_rank": 34,
-   "maps_played_90d": 28,
-   "map_winrate_90d": 0.25,
+   "maps_played_90d": 26,
+   "map_winrate_90d": 0.269,
    "elo_history": [
     {
      "date": "2023-11-08",
