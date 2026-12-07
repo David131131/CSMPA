@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T11:56:33Z",
+ "generated_at": "2026-12-07T14:27:41Z",
  "teams": [
   {
    "id": 9565,
@@ -5682,8 +5682,8 @@
    "name": "G2",
    "elo": 1626,
    "hltv_rank": 12,
-   "maps_played_90d": 65,
-   "map_winrate_90d": 0.492,
+   "maps_played_90d": 62,
+   "map_winrate_90d": 0.5,
    "elo_history": [
     {
      "date": "2023-10-16",
@@ -9624,8 +9624,8 @@
    "name": "Astralis",
    "elo": 1540,
    "hltv_rank": 21,
-   "maps_played_90d": 22,
-   "map_winrate_90d": 0.364,
+   "maps_played_90d": 19,
+   "map_winrate_90d": 0.316,
    "elo_history": [
     {
      "date": "2023-11-08",
