@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T11:36:58Z",
+ "generated_at": "2026-12-08T20:16:21Z",
  "teams": [
   {
    "id": 9565,
@@ -884,8 +884,8 @@
    "name": "FURIA",
    "elo": 1763,
    "hltv_rank": 1,
-   "maps_played_90d": 94,
-   "map_winrate_90d": 0.628,
+   "maps_played_90d": 92,
+   "map_winrate_90d": 0.62,
    "elo_history": [
     {
      "date": "2023-12-06",
@@ -8058,8 +8058,8 @@
    "name": "BETBOOM",
    "elo": 1592,
    "hltv_rank": 7,
-   "maps_played_90d": 69,
-   "map_winrate_90d": 0.493,
+   "maps_played_90d": 67,
+   "map_winrate_90d": 0.478,
    "elo_history": [
     {
      "date": "2023-10-16",
@@ -9218,8 +9218,8 @@
    "name": "PARIVISION",
    "elo": 1542,
    "hltv_rank": 13,
-   "maps_played_90d": 48,
-   "map_winrate_90d": 0.417,
+   "maps_played_90d": 46,
+   "map_winrate_90d": 0.435,
    "elo_history": [
     {
      "date": "2024-07-24",
@@ -9624,8 +9624,8 @@
    "name": "Astralis",
    "elo": 1540,
    "hltv_rank": 21,
-   "maps_played_90d": 19,
-   "map_winrate_90d": 0.316,
+   "maps_played_90d": 17,
+   "map_winrate_90d": 0.353,
    "elo_history": [
     {
      "date": "2023-11-08",

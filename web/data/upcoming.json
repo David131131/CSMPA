@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T11:54:27Z",
+ "generated_at": "2026-12-08T20:17:17Z",
  "model_version": "bo35-committee-v1-2026-12-08",
  "matches": [
   {
@@ -156,7 +156,7 @@
    "forecast_snapshot": {
     "match_id": 2400789,
     "revision": "bo35-committee-v1",
-    "made_at": 1796730867,
+    "made_at": 1796761037,
     "start_ts": 1796893200,
     "team1_id": 5995,
     "team2_id": 4411,
@@ -881,7 +881,7 @@
    "forecast_snapshot": {
     "match_id": 2400790,
     "revision": "bo35-committee-v1",
-    "made_at": 1796730867,
+    "made_at": 1796761037,
     "start_ts": 1796904000,
     "team1_id": 13286,
     "team2_id": 4608,
@@ -1608,7 +1608,7 @@
    "forecast_snapshot": {
     "match_id": 2400791,
     "revision": "bo35-committee-v1",
-    "made_at": 1796730867,
+    "made_at": 1796761037,
     "start_ts": 1796979600,
     "team1_id": 9565,
     "team2_id": 10621,
@@ -2329,7 +2329,7 @@
    "forecast_snapshot": {
     "match_id": 2400792,
     "revision": "bo35-committee-v1",
-    "made_at": 1796730867,
+    "made_at": 1796761037,
     "start_ts": 1796990400,
     "team1_id": 8297,
     "team2_id": 7020,
@@ -2900,32 +2900,7 @@
    }
   }
  ],
- "schedule": [
-  {
-   "match_id": 2400788,
-   "start_time": "2026-12-06T12:20:00Z",
-   "event": {
-    "id": 8302,
-    "name": "PGL Major Singapore 2026",
-    "is_major": true
-   },
-   "team1": {
-    "id": 4494,
-    "name": "MOUZ"
-   },
-   "team2": {
-    "id": 7020,
-    "name": "Spirit"
-   },
-   "status": "finished",
-   "stage": "Best of 3 (LAN) * Swiss round 5 (teams with a 2-2 record). Winner advances to playoffs, losing team is eliminated.",
-   "best_of": 3,
-   "lan": true,
-   "p_team1": 0.5504224818642367,
-   "winner": "team2",
-   "score": "1-2"
-  }
- ],
+ "schedule": [],
  "events": [
   {
    "id": 8302,
