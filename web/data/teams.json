@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T02:16:23Z",
+ "generated_at": "2026-12-08T05:40:53Z",
  "teams": [
   {
    "id": 9565,
@@ -7126,8 +7126,8 @@
    "name": "The MongolZ",
    "elo": 1604,
    "hltv_rank": 9,
-   "maps_played_90d": 35,
-   "map_winrate_90d": 0.457,
+   "maps_played_90d": 33,
+   "map_winrate_90d": 0.485,
    "elo_history": [
     {
      "date": "2024-03-17",
@@ -10576,7 +10576,7 @@
    "name": "FaZe",
    "elo": 1536,
    "hltv_rank": 20,
-   "maps_played_90d": 15,
+   "maps_played_90d": 12,
    "map_winrate_90d": 0.333,
    "elo_history": [
     {
@@ -13836,8 +13836,8 @@
    "name": "magic",
    "elo": 1500,
    "hltv_rank": 17,
-   "maps_played_90d": 12,
-   "map_winrate_90d": 0.417,
+   "maps_played_90d": 9,
+   "map_winrate_90d": 0.333,
    "elo_history": [
     {
      "date": "2026-05-09",
@@ -17888,8 +17888,8 @@
    "name": "5star",
    "elo": 1432,
    "hltv_rank": 127,
-   "maps_played_90d": 7,
-   "map_winrate_90d": 0.571,
+   "maps_played_90d": 5,
+   "map_winrate_90d": 0.4,
    "elo_history": [
     {
      "date": "2026-09-08",
