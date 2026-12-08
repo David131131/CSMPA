@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T08:59:19Z",
+ "generated_at": "2026-12-08T11:36:58Z",
  "teams": [
   {
    "id": 9565,
@@ -11442,8 +11442,8 @@
    "name": "GamerLegion",
    "elo": 1529,
    "hltv_rank": 19,
-   "maps_played_90d": 2,
-   "map_winrate_90d": 0.0,
+   "maps_played_90d": 0,
+   "map_winrate_90d": null,
    "elo_history": [
     {
      "date": "2023-10-16",
@@ -16556,8 +16556,8 @@
    "name": "TYLOO",
    "elo": 1456,
    "hltv_rank": 34,
-   "maps_played_90d": 26,
-   "map_winrate_90d": 0.269,
+   "maps_played_90d": 24,
+   "map_winrate_90d": 0.208,
    "elo_history": [
     {
      "date": "2023-11-08",
