@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T11:32:08Z",
+ "generated_at": "2026-12-09T23:16:17Z",
  "teams": [
   {
    "id": 9565,
@@ -5682,8 +5682,8 @@
    "name": "G2",
    "elo": 1626,
    "hltv_rank": 12,
-   "maps_played_90d": 56,
-   "map_winrate_90d": 0.482,
+   "maps_played_90d": 54,
+   "map_winrate_90d": 0.463,
    "elo_history": [
     {
      "date": "2023-10-16",
@@ -9132,8 +9132,8 @@
    "name": "Alliance",
    "elo": 1544,
    "hltv_rank": 50,
-   "maps_played_90d": 4,
-   "map_winrate_90d": 0.5,
+   "maps_played_90d": 2,
+   "map_winrate_90d": 0.0,
    "elo_history": [
     {
      "date": "2026-07-01",
@@ -13836,8 +13836,8 @@
    "name": "magic",
    "elo": 1500,
    "hltv_rank": 17,
-   "maps_played_90d": 7,
-   "map_winrate_90d": 0.143,
+   "maps_played_90d": 5,
+   "map_winrate_90d": 0.2,
    "elo_history": [
     {
      "date": "2026-05-09",
@@ -17888,8 +17888,8 @@
    "name": "5star",
    "elo": 1432,
    "hltv_rank": 127,
-   "maps_played_90d": 2,
-   "map_winrate_90d": 0.0,
+   "maps_played_90d": 0,
+   "map_winrate_90d": null,
    "elo_history": [
     {
      "date": "2026-09-08",
