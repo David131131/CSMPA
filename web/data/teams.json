@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T02:16:17Z",
+ "generated_at": "2026-12-09T05:16:16Z",
  "teams": [
   {
    "id": 9565,
@@ -5682,8 +5682,8 @@
    "name": "G2",
    "elo": 1626,
    "hltv_rank": 12,
-   "maps_played_90d": 59,
-   "map_winrate_90d": 0.492,
+   "maps_played_90d": 56,
+   "map_winrate_90d": 0.482,
    "elo_history": [
     {
      "date": "2023-10-16",
@@ -9132,8 +9132,8 @@
    "name": "Alliance",
    "elo": 1544,
    "hltv_rank": 50,
-   "maps_played_90d": 6,
-   "map_winrate_90d": 0.667,
+   "maps_played_90d": 4,
+   "map_winrate_90d": 0.5,
    "elo_history": [
     {
      "date": "2026-07-01",
@@ -12972,7 +12972,7 @@
    "name": "9z",
    "elo": 1507,
    "hltv_rank": 18,
-   "maps_played_90d": 39,
+   "maps_played_90d": 36,
    "map_winrate_90d": 0.333,
    "elo_history": [
     {
@@ -16556,8 +16556,8 @@
    "name": "TYLOO",
    "elo": 1456,
    "hltv_rank": 34,
-   "maps_played_90d": 24,
-   "map_winrate_90d": 0.208,
+   "maps_played_90d": 22,
+   "map_winrate_90d": 0.227,
    "elo_history": [
     {
      "date": "2023-11-08",
