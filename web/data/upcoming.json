@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T02:17:17Z",
+ "generated_at": "2026-12-10T05:17:04Z",
  "model_version": "bo35-committee-v1-2026-12-10",
  "matches": [
   {
@@ -156,7 +156,7 @@
    "forecast_snapshot": {
     "match_id": 2400789,
     "revision": "bo35-committee-v1",
-    "made_at": 1796869037,
+    "made_at": 1796879824,
     "start_ts": 1796893200,
     "team1_id": 5995,
     "team2_id": 4411,
@@ -881,7 +881,7 @@
    "forecast_snapshot": {
     "match_id": 2400790,
     "revision": "bo35-committee-v1",
-    "made_at": 1796869037,
+    "made_at": 1796879824,
     "start_ts": 1796904000,
     "team1_id": 13286,
     "team2_id": 4608,
@@ -1608,7 +1608,7 @@
    "forecast_snapshot": {
     "match_id": 2400791,
     "revision": "bo35-committee-v1",
-    "made_at": 1796869037,
+    "made_at": 1796879824,
     "start_ts": 1796979600,
     "team1_id": 9565,
     "team2_id": 10621,
@@ -2329,7 +2329,7 @@
    "forecast_snapshot": {
     "match_id": 2400792,
     "revision": "bo35-committee-v1",
-    "made_at": 1796869037,
+    "made_at": 1796879824,
     "start_ts": 1796990400,
     "team1_id": 8297,
     "team2_id": 7020,
