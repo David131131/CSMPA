@@ -1,6 +1,29 @@
 {
- "generated_at": "2026-12-10T14:28:17Z",
+ "generated_at": "2026-12-10T20:16:16Z",
  "matches": [
+  {
+   "match_id": 2400790,
+   "start_time": "2026-12-10T12:25:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 13286,
+    "name": "FUT"
+   },
+   "team2": {
+    "id": 4608,
+    "name": "Natus Vincere"
+   },
+   "p_team1": 0.4484,
+   "winner": "team2",
+   "score": "0-2",
+   "correct": true,
+   "source": "live"
+  },
   {
    "match_id": 2400789,
    "start_time": "2026-12-10T09:00:00Z",

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T14:28:17Z",
+ "generated_at": "2026-12-10T20:16:16Z",
  "teams": [
   {
    "id": 9565,
@@ -3488,10 +3488,10 @@
   {
    "id": 4608,
    "name": "Natus Vincere",
-   "elo": 1706,
+   "elo": 1716,
    "hltv_rank": 8,
-   "maps_played_90d": 70,
-   "map_winrate_90d": 0.557,
+   "maps_played_90d": 72,
+   "map_winrate_90d": 0.569,
    "elo_history": [
     {
      "date": "2023-10-16",
@@ -4292,37 +4292,41 @@
     {
      "date": "2026-12-06",
      "elo": 1706
+    },
+    {
+     "date": "2026-12-10",
+     "elo": 1716
     }
    ],
    "players": [
     {
      "id": 20127,
      "nick": "w0nderful",
-     "skill": 1.219,
+     "skill": 1.226,
      "maps": 80
     },
     {
      "id": 18987,
      "nick": "b1t",
-     "skill": 1.178,
+     "skill": 1.179,
      "maps": 80
     },
     {
      "id": 22673,
      "nick": "makazze",
-     "skill": 1.129,
+     "skill": 1.123,
      "maps": 80
     },
     {
      "id": 14759,
      "nick": "iM",
-     "skill": 1.095,
+     "skill": 1.101,
      "maps": 80
     },
     {
      "id": 9816,
      "nick": "Aleksib",
-     "skill": 1.044,
+     "skill": 1.042,
      "maps": 80
     }
    ]
@@ -4330,10 +4334,10 @@
   {
    "id": 13286,
    "name": "FUT",
-   "elo": 1689,
+   "elo": 1679,
    "hltv_rank": 9,
-   "maps_played_90d": 26,
-   "map_winrate_90d": 0.692,
+   "maps_played_90d": 28,
+   "map_winrate_90d": 0.643,
    "elo_history": [
     {
      "date": "2025-10-14",
@@ -4562,37 +4566,41 @@
     {
      "date": "2026-12-04",
      "elo": 1689
+    },
+    {
+     "date": "2026-12-10",
+     "elo": 1679
     }
    ],
    "players": [
     {
      "id": 19164,
      "nick": "SunPayus",
-     "skill": 1.192,
+     "skill": 1.191,
      "maps": 80
     },
     {
      "id": 20584,
      "nick": "dem0n",
-     "skill": 1.16,
+     "skill": 1.165,
      "maps": 80
     },
     {
      "id": 23553,
      "nick": "dziugss",
-     "skill": 1.106,
+     "skill": 1.105,
      "maps": 80
     },
     {
      "id": 19187,
      "nick": "xfl0ud",
-     "skill": 1.095,
+     "skill": 1.097,
      "maps": 80
     },
     {
      "id": 22203,
      "nick": "Krabeni",
-     "skill": 1.084,
+     "skill": 1.085,
      "maps": 80
     }
    ]
