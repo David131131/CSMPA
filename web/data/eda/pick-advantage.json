@@ -19,7 +19,7 @@
     {
      "map": "All maps",
      "win_rate": 0.53,
-     "n": 3924
+     "n": 3926
     },
     {
      "map": "Mirage",
@@ -39,7 +39,7 @@
     {
      "map": "Nuke",
      "win_rate": 0.52,
-     "n": 588
+     "n": 589
     },
     {
      "map": "Ancient",
@@ -48,8 +48,8 @@
     },
     {
      "map": "Anubis",
-     "win_rate": 0.506,
-     "n": 326
+     "win_rate": 0.508,
+     "n": 327
     },
     {
      "map": "Overpass",
