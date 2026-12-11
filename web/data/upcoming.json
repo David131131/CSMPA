@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T12:16:23Z",
+ "generated_at": "2026-12-11T15:11:56Z",
  "model_version": "bo35-committee-v1-2026-12-11",
  "matches": [
   {
@@ -156,7 +156,7 @@
    "forecast_snapshot": {
     "match_id": 2400793,
     "revision": "bo35-committee-v1",
-    "made_at": 1796991383,
+    "made_at": 1797001916,
     "start_ts": 1797066000,
     "team1_id": 5995,
     "team2_id": 4608,
@@ -530,7 +530,7 @@
       {
        "family": "rating",
        "history": "core",
-       "p_team1": 0.3811652411189743,
+       "p_team1": 0.3811652411189744,
        "p_map": null,
        "features": {
         "prior_hltv_ratio": -0.40546510810816444,
@@ -807,7 +807,7 @@
   },
   {
    "match_id": 2400792,
-   "start_time": "2026-12-11T12:00:00Z",
+   "start_time": "2026-12-11T12:40:00Z",
    "event": {
     "id": 8302,
     "name": "PGL Major Singapore 2026",
@@ -821,7 +821,7 @@
     "id": 7020,
     "name": "Spirit"
    },
-   "status": "pending_result",
+   "status": "live",
    "stage": "Best of 3 (LAN) * Quarter-final",
    "best_of": 3,
    "lan": true,
