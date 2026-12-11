@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T05:16:12Z",
+ "generated_at": "2026-12-11T08:45:31Z",
  "teams": [
   {
    "id": 9565,
@@ -8662,8 +8662,8 @@
    "name": "Legacy",
    "elo": 1559,
    "hltv_rank": 14,
-   "maps_played_90d": 55,
-   "map_winrate_90d": 0.418,
+   "maps_played_90d": 52,
+   "map_winrate_90d": 0.404,
    "elo_history": [
     {
      "date": "2024-03-17",
@@ -12558,8 +12558,8 @@
    "name": "MIBR",
    "elo": 1513,
    "hltv_rank": 17,
-   "maps_played_90d": 20,
-   "map_winrate_90d": 0.45,
+   "maps_played_90d": 17,
+   "map_winrate_90d": 0.471,
    "elo_history": [
     {
      "date": "2023-12-05",
