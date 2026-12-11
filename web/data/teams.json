@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-11T14:40:27Z",
+ "generated_at": "2026-12-11T17:37:28Z",
  "teams": [
   {
    "id": 8297,
    "name": "FURIA",
-   "elo": 1763,
+   "elo": 1767,
    "hltv_rank": 1,
-   "maps_played_90d": 88,
+   "maps_played_90d": 91,
    "map_winrate_90d": 0.648,
    "elo_history": [
     {
@@ -840,37 +840,41 @@
     {
      "date": "2026-12-04",
      "elo": 1763
+    },
+    {
+     "date": "2026-12-11",
+     "elo": 1767
     }
    ],
    "players": [
     {
      "id": 24144,
      "nick": "molodoy",
-     "skill": 1.231,
+     "skill": 1.241,
      "maps": 80
     },
     {
      "id": 15631,
      "nick": "KSCERATO",
-     "skill": 1.224,
+     "skill": 1.219,
      "maps": 80
     },
     {
      "id": 12553,
      "nick": "yuurih",
-     "skill": 1.121,
+     "skill": 1.133,
      "maps": 80
     },
     {
      "id": 13915,
      "nick": "YEKINDAR",
-     "skill": 1.112,
+     "skill": 1.106,
      "maps": 80
     },
     {
      "id": 2023,
      "nick": "FalleN",
-     "skill": 1.06,
+     "skill": 1.072,
      "maps": 80
     }
    ]
@@ -1760,10 +1764,10 @@
   {
    "id": 7020,
    "name": "Spirit",
-   "elo": 1731,
+   "elo": 1726,
    "hltv_rank": 3,
-   "maps_played_90d": 56,
-   "map_winrate_90d": 0.518,
+   "maps_played_90d": 59,
+   "map_winrate_90d": 0.508,
    "elo_history": [
     {
      "date": "2023-12-06",
@@ -2504,37 +2508,41 @@
     {
      "date": "2026-12-06",
      "elo": 1731
+    },
+    {
+     "date": "2026-12-11",
+     "elo": 1726
     }
    ],
    "players": [
     {
-     "id": 21167,
-     "nick": "donk",
-     "skill": 1.196,
+     "id": 16920,
+     "nick": "sh1ro",
+     "skill": 1.202,
      "maps": 80
     },
     {
-     "id": 16920,
-     "nick": "sh1ro",
-     "skill": 1.19,
+     "id": 21167,
+     "nick": "donk",
+     "skill": 1.193,
      "maps": 80
     },
     {
      "id": 19808,
      "nick": "tN1R",
-     "skill": 1.107,
-     "maps": 80
-    },
-    {
-     "id": 20423,
-     "nick": "zont1x",
-     "skill": 1.09,
+     "skill": 1.122,
      "maps": 80
     },
     {
      "id": 18317,
      "nick": "magixx",
-     "skill": 1.086,
+     "skill": 1.092,
+     "maps": 80
+    },
+    {
+     "id": 20423,
+     "nick": "zont1x",
+     "skill": 1.087,
      "maps": 80
     }
    ]
