@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T18:00:24Z",
+ "generated_at": "2026-12-11T20:17:05Z",
  "model_version": "bo35-committee-v1-2026-12-11",
  "matches": [
   {
@@ -17,7 +17,7 @@
     "id": 5995,
     "name": "G2",
     "hltv_rank": 12,
-    "vrs_rank": 8,
+    "vrs_rank": 7,
     "elo": 1634,
     "lineup_source": "last_match",
     "players": [
@@ -156,7 +156,7 @@
    "forecast_snapshot": {
     "match_id": 2400793,
     "revision": "bo35-committee-v1",
-    "made_at": 1797012024,
+    "made_at": 1797020225,
     "start_ts": 1797066000,
     "team1_id": 5995,
     "team2_id": 4608,
@@ -746,7 +746,7 @@
     "id": 10621,
     "name": "1win",
     "hltv_rank": 13,
-    "vrs_rank": 10,
+    "vrs_rank": 9,
     "elo": 1609,
     "lineup_source": "last_match",
     "players": [
@@ -885,7 +885,7 @@
    "forecast_snapshot": {
     "match_id": 2400794,
     "revision": "bo35-committee-v1",
-    "made_at": 1797012024,
+    "made_at": 1797020225,
     "start_ts": 1797076800,
     "team1_id": 10621,
     "team2_id": 8297,
