@@ -38,8 +38,8 @@
     },
     {
      "map": "Cache",
-     "ct_share": 0.52,
-     "n": 110
+     "ct_share": 0.521,
+     "n": 111
     },
     {
      "map": "Ancient",
@@ -49,7 +49,7 @@
     {
      "map": "Inferno",
      "ct_share": 0.505,
-     "n": 777
+     "n": 778
     },
     {
      "map": "Dust2",

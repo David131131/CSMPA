@@ -1,6 +1,29 @@
 {
- "generated_at": "2026-12-11T08:45:31Z",
+ "generated_at": "2026-12-11T11:44:54Z",
  "matches": [
+  {
+   "match_id": 2400791,
+   "start_time": "2026-12-11T09:00:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 9565,
+    "name": "Vitality"
+   },
+   "team2": {
+    "id": 10621,
+    "name": "1win"
+   },
+   "p_team1": 0.7524,
+   "winner": "team2",
+   "score": "0-2",
+   "correct": false,
+   "source": "live"
+  },
   {
    "match_id": 2400790,
    "start_time": "2026-12-10T12:25:00Z",
