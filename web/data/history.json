@@ -1,6 +1,29 @@
 {
- "generated_at": "2026-12-12T11:45:20Z",
+ "generated_at": "2026-12-12T14:16:36Z",
  "matches": [
+  {
+   "match_id": 2400794,
+   "start_time": "2026-12-12T12:00:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 10621,
+    "name": "1win"
+   },
+   "team2": {
+    "id": 8297,
+    "name": "FURIA"
+   },
+   "p_team1": 0.2553,
+   "winner": "team2",
+   "score": "0-2",
+   "correct": true,
+   "source": "live"
+  },
   {
    "match_id": 2400793,
    "start_time": "2026-12-12T09:00:00Z",
