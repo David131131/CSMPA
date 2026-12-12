@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T20:23:31Z",
+ "generated_at": "2026-12-12T23:16:59Z",
  "model_version": "bo35-committee-v1-2026-12-12",
  "matches": [
   {
@@ -156,7 +156,7 @@
    "forecast_snapshot": {
     "match_id": 2400795,
     "revision": "bo35-committee-v1",
-    "made_at": 1797107011,
+    "made_at": 1797117419,
     "start_ts": 1797143400,
     "team1_id": 5995,
     "team2_id": 10621,
@@ -877,7 +877,7 @@
    "forecast_snapshot": {
     "match_id": 2400796,
     "revision": "bo35-committee-v1",
-    "made_at": 1797107011,
+    "made_at": 1797117419,
     "start_ts": 1797156000,
     "team1_id": 4608,
     "team2_id": 8297,
