@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-11T23:16:09Z",
- "model_version": "bo35-committee-v1-2026-12-11",
+ "generated_at": "2026-12-12T02:16:08Z",
+ "model_version": "bo35-committee-v1-2026-12-12",
  "benchmark_revision": "ensemble-kd-v1",
  "current_model": {
   "revision": "bo35-committee-v1",
