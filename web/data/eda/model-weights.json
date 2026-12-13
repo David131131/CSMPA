@@ -21,7 +21,7 @@
     },
     {
      "feature": "Supporting cast",
-     "weight": 0.261
+     "weight": 0.259
     },
     {
      "feature": "Player form",
@@ -33,15 +33,15 @@
     },
     {
      "feature": "Event form",
-     "weight": -0.021
-    },
-    {
-     "feature": "Maps last 7d",
-     "weight": -0.011
+     "weight": -0.009
     },
     {
      "feature": "Experience",
-     "weight": 0.006
+     "weight": 0.008
+    },
+    {
+     "feature": "Maps last 7d",
+     "weight": -0.008
     }
    ]
   }

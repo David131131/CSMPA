@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T14:54:52Z",
+ "generated_at": "2026-12-13T17:16:43Z",
  "model_version": "bo35-committee-v1-2026-12-13",
  "matches": [],
  "schedule": [
@@ -91,13 +91,13 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "status": "live",
+   "status": "finished",
    "stage": "Best of 5 (LAN) * Grand final",
    "best_of": 5,
    "lan": true,
    "p_team1": 0.4377174191646765,
-   "winner": null,
-   "score": null
+   "winner": "team2",
+   "score": "1-3"
   }
  ],
  "events": [
