@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T08:42:30Z",
+ "generated_at": "2026-12-13T11:21:30Z",
  "teams": [
   {
    "id": 8297,
@@ -5708,10 +5708,10 @@
   {
    "id": 5995,
    "name": "G2",
-   "elo": 1624,
+   "elo": 1629,
    "hltv_rank": 12,
-   "maps_played_90d": 50,
-   "map_winrate_90d": 0.46,
+   "maps_played_90d": 53,
+   "map_winrate_90d": 0.472,
    "elo_history": [
     {
      "date": "2023-10-16",
@@ -6532,37 +6532,41 @@
     {
      "date": "2026-12-12",
      "elo": 1624
+    },
+    {
+     "date": "2026-12-13",
+     "elo": 1629
     }
    ],
    "players": [
     {
      "id": 20447,
      "nick": "HeavyGod",
-     "skill": 1.103,
+     "skill": 1.107,
      "maps": 80
     },
     {
      "id": 20425,
      "nick": "r1nkle",
-     "skill": 1.098,
+     "skill": 1.092,
      "maps": 80
     },
     {
      "id": 21062,
      "nick": "MATYS",
-     "skill": 1.07,
+     "skill": 1.071,
      "maps": 80
     },
     {
      "id": 9436,
      "nick": "NertZ",
-     "skill": 1.058,
+     "skill": 1.056,
      "maps": 80
     },
     {
      "id": 3972,
      "nick": "huNter-",
-     "skill": 1.005,
+     "skill": 1.011,
      "maps": 80
     }
    ]
@@ -7998,10 +8002,10 @@
   {
    "id": 10621,
    "name": "1win",
-   "elo": 1601,
+   "elo": 1596,
    "hltv_rank": 13,
-   "maps_played_90d": 31,
-   "map_winrate_90d": 0.581,
+   "maps_played_90d": 34,
+   "map_winrate_90d": 0.559,
    "elo_history": [
     {
      "date": "2026-10-03",
@@ -8062,6 +8066,10 @@
     {
      "date": "2026-12-12",
      "elo": 1601
+    },
+    {
+     "date": "2026-12-13",
+     "elo": 1596
     }
    ],
    "players": [
@@ -8074,26 +8082,26 @@
     {
      "id": 20101,
      "nick": "fame",
-     "skill": 1.106,
+     "skill": 1.112,
      "maps": 80
     },
     {
      "id": 16555,
      "nick": "Ax1Le",
-     "skill": 1.091,
+     "skill": 1.085,
      "maps": 80
     },
     {
      "id": 19235,
      "nick": "BELCHONOKK",
-     "skill": 1.046,
+     "skill": 1.04,
      "maps": 80
     },
     {
      "id": 16921,
      "nick": "nafany",
-     "skill": 0.997,
-     "maps": 75
+     "skill": 1.002,
+     "maps": 78
     }
    ]
   },
