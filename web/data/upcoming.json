@@ -1,32 +1,8 @@
 {
- "generated_at": "2026-12-13T11:37:03Z",
+ "generated_at": "2026-12-13T14:54:52Z",
  "model_version": "bo35-committee-v1-2026-12-13",
  "matches": [],
  "schedule": [
-  {
-   "match_id": 2400792,
-   "start_time": "2026-12-11T12:40:00Z",
-   "event": {
-    "id": 8302,
-    "name": "PGL Major Singapore 2026",
-    "is_major": true
-   },
-   "team1": {
-    "id": 8297,
-    "name": "FURIA"
-   },
-   "team2": {
-    "id": 7020,
-    "name": "Spirit"
-   },
-   "status": "finished",
-   "stage": "Best of 3 (LAN) * Quarter-final",
-   "best_of": 3,
-   "lan": true,
-   "p_team1": 0.5445130050489109,
-   "winner": "team1",
-   "score": "2-1"
-  },
   {
    "match_id": 2400793,
    "start_time": "2026-12-12T09:00:00Z",
