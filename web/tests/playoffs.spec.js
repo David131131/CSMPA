@@ -39,6 +39,12 @@ test("the default Chinese Pick’Em edits, exports and shares the Singapore play
   await page.goto("./zh/pickem/");
   await expect(page.getByRole("heading", { name: "淘汰赛对阵" })).toBeVisible();
   await expect(page.locator("article.playoff-match")).toHaveCount(7);
+  await expect(page.locator(".playoff-team.advanced")).toHaveCount(7);
+  await expect(page.locator(".playoff-champion")).toContainText("FURIA");
+  await expect(page.locator(".playoff-summary")).toContainText("3–1");
+  await expect(page.locator(".playoff-match-meta a")).toHaveCount(7);
+  await expect(page.locator(".playoff-match[data-game='6'] b")).toHaveText(["1", "3"]);
+  await page.getByRole("button", { name: "我的竞猜" }).click();
   await expect(page.locator(".playoff-team[aria-pressed=true]")).toHaveCount(7);
   const first = page.locator("article[data-game='0']");
   await first.getByRole("button", { name: /Ninjas in Pyjamas/ }).click();
@@ -66,4 +72,23 @@ test("the default Chinese Pick’Em edits, exports and shares the Singapore play
   await page.goto(shared);
   await expect(page.locator(".playoff-preview")).toBeVisible();
   await expect(semifinal.getByRole("button", { name: /Ninjas in Pyjamas/ })).toHaveAttribute("aria-pressed", "true");
+});
+
+test("Singapore champions and finished bracket link to the correct series", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-14T01:00:00Z"));
+  await page.route("**/data/upcoming.json", route => route.fulfill({
+    json: { generated_at: "2026-12-14T00:30:00Z", matches: [], schedule: [], events: [] },
+  }));
+  await page.goto("./");
+  await expect(page.locator(".champions")).toContainText("FURIA");
+  await expect(page.getByText("Grand final details")).toHaveAttribute("href", /id=2400796/);
+  await page.getByText("Open Pick’Em board").click();
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "Download bracket" }).click(),
+  ]);
+  expect((await readFile(await download.path())).readUInt32BE(16)).toBe(1440);
+  await expect(page.locator(".advanced span")).toHaveText(["G2", "Natus Vincere", "1win", "FURIA", "Natus Vincere", "FURIA", "FURIA"]);
+  await expect(page.locator(".playoff-match-meta a").last()).toHaveAttribute("href", /id=2400796/);
+  await expect(page.locator(".playoff-champion")).toContainText("FURIA");
 });

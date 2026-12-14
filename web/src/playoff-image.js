@@ -61,11 +61,11 @@ export async function playoffImage(board, view) {
   fill(shade, 0, 0, width, 198);
   image(emblem, 44, 37, 112, 116);
   text(t(board.event).toLocaleUpperCase(), 181, 64, 23, { color: gold });
-  text(t("Major Pick’Em").toLocaleUpperCase() + " · " + t("Playoffs"), 181, 142, 66, { family: display, max: 1190 });
+  text(t(view.showResults ? "Final bracket" : "Major Pick’Em").toLocaleUpperCase() + " · " + t("Playoffs"), 181, 142, 66, { family: display, max: 1190 });
 
   fill("#362722", 0, 198, width, 102);
   text(view.all, 42, 267, 58, { family: display, color: gold, max: 170 });
-  text(t("Chance to hit all three accuracy targets"), 229, 256, 23, { max: 430 });
+  text(view.totalLabel, 229, 256, 23, { max: 430 });
   for (const [index, [label, value]] of view.metrics.entries()) {
     const x = 709 + index * 230;
     text(value, x, 247, 28, { color: gold });
@@ -109,12 +109,12 @@ export async function playoffImage(board, view) {
       text(team.chance, x + w - 13, top + 25, 16, { align: "right", color: gold });
     }
   }
-  text(t("Your champion"), champion.x, 336, 24, { color: muted, family: display });
+  text(view.championLabel, champion.x, 336, 24, { color: muted, family: display });
   panel(champion, "#3d2b21", "#ad8755");
   const middle = champion.x + champion.w / 2;
   image(stickers.get(view.champion?.id), middle - 52, champion.y + 16, 104, 104);
   text(view.champion?.name ?? t("Pick the final winner"), middle, champion.y + 153, 30, { color: gold, align: "center", family: display, max: champion.w - 30 });
-  if (view.champion) text(t("Pre-playoff title chance: {chance}", { chance: view.champion.chance }), middle, champion.y + 181, 16, { color: muted, align: "center", max: champion.w - 28 });
+  if (view.champion && !view.showResults) text(t("Pre-playoff title chance: {chance}", { chance: view.champion.chance }), middle, champion.y + 181, 16, { color: muted, align: "center", max: champion.w - 28 });
   fill("#3c2c27", 0, 870, width, 1);
   text("CSMPA.CN", 42, 909, 26, { color: gold, family: display });
   text(t("Counter-Strike match predictions and analysis"), 1398, 907, 16, { color: muted, align: "right" });
