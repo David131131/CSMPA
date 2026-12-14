@@ -44,6 +44,7 @@
   background: #3a2d27;
 }
 
+.switch-bracket,
 .playoff-preview button,
 .playoff-body .restore {
   padding: 0.5rem 0.75rem;
@@ -210,6 +211,7 @@
   font-size: 0.83rem;
 }
 
+.playoff-team.advanced,
 .playoff-team[aria-pressed="true"] {
   color: #fff1cc;
   background: #7d613841;
@@ -295,3 +297,9 @@ button.playoff-team[aria-pressed="false"]::after {
   .playoff-summary { grid-template-columns: minmax(0, 1fr); }
   .playoff-summary dd { font-size: 1rem; }
 }
+
+.playoff-hub [hidden] { display: none; }
+.switch-bracket { color: #ffda95; background: #443126; }
+.switch-bracket:hover { border-color: #ffda95; }
+.playoff-team.advanced b { font-size: 1rem; }
+.playoff-summary dd { overflow-wrap: anywhere; }
