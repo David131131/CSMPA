@@ -1,32 +1,8 @@
 {
- "generated_at": "2026-12-14T08:16:20Z",
+ "generated_at": "2026-12-14T11:16:21Z",
  "model_version": "bo35-committee-v1-2026-12-14",
  "matches": [],
  "schedule": [
-  {
-   "match_id": 2400793,
-   "start_time": "2026-12-12T09:00:00Z",
-   "event": {
-    "id": 8302,
-    "name": "PGL Major Singapore 2026",
-    "is_major": true
-   },
-   "team1": {
-    "id": 5995,
-    "name": "G2"
-   },
-   "team2": {
-    "id": 4608,
-    "name": "Natus Vincere"
-   },
-   "status": "finished",
-   "stage": "Best of 3 (LAN) * Semi-final",
-   "best_of": 3,
-   "lan": true,
-   "p_team1": 0.34177697210954333,
-   "winner": "team2",
-   "score": "0-2"
-  },
   {
    "match_id": 2400794,
    "start_time": "2026-12-12T12:00:00Z",
