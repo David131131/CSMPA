@@ -1,32 +1,8 @@
 {
- "generated_at": "2026-12-14T11:16:21Z",
+ "generated_at": "2026-12-14T14:21:51Z",
  "model_version": "bo35-committee-v1-2026-12-14",
  "matches": [],
  "schedule": [
-  {
-   "match_id": 2400794,
-   "start_time": "2026-12-12T12:00:00Z",
-   "event": {
-    "id": 8302,
-    "name": "PGL Major Singapore 2026",
-    "is_major": true
-   },
-   "team1": {
-    "id": 10621,
-    "name": "1win"
-   },
-   "team2": {
-    "id": 8297,
-    "name": "FURIA"
-   },
-   "status": "finished",
-   "stage": "Best of 3 (LAN) * Semi-final",
-   "best_of": 3,
-   "lan": true,
-   "p_team1": 0.25526755027489034,
-   "winner": "team2",
-   "score": "0-2"
-  },
   {
    "match_id": 2400795,
    "start_time": "2026-12-13T06:30:00Z",
