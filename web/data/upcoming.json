@@ -1,40 +1,7 @@
 {
- "generated_at": "2026-12-15T08:44:35Z",
+ "generated_at": "2026-12-15T11:27:31Z",
  "model_version": "bo35-committee-v1-2026-12-15",
  "matches": [],
- "schedule": [
-  {
-   "match_id": 2400796,
-   "start_time": "2026-12-13T10:45:00Z",
-   "event": {
-    "id": 8302,
-    "name": "PGL Major Singapore 2026",
-    "is_major": true
-   },
-   "team1": {
-    "id": 4608,
-    "name": "Natus Vincere"
-   },
-   "team2": {
-    "id": 8297,
-    "name": "FURIA"
-   },
-   "status": "finished",
-   "stage": "Best of 5 (LAN) * Grand final",
-   "best_of": 5,
-   "lan": true,
-   "p_team1": 0.4377174191646765,
-   "winner": "team2",
-   "score": "1-3"
-  }
- ],
- "events": [
-  {
-   "id": 8302,
-   "name": "PGL Major Singapore 2026",
-   "is_major": true,
-   "start_date": "2026-12-02",
-   "end_date": "2026-12-13"
-  }
- ]
+ "schedule": [],
+ "events": []
 }
