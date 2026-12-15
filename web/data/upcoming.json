@@ -1,32 +1,8 @@
 {
- "generated_at": "2026-12-15T05:16:22Z",
+ "generated_at": "2026-12-15T08:44:35Z",
  "model_version": "bo35-committee-v1-2026-12-15",
  "matches": [],
  "schedule": [
-  {
-   "match_id": 2400795,
-   "start_time": "2026-12-13T06:30:00Z",
-   "event": {
-    "id": 8302,
-    "name": "PGL Major Singapore 2026",
-    "is_major": true
-   },
-   "team1": {
-    "id": 5995,
-    "name": "G2"
-   },
-   "team2": {
-    "id": 10621,
-    "name": "1win"
-   },
-   "status": "finished",
-   "stage": "Best of 3 (LAN) * 3rd place decider match",
-   "best_of": 3,
-   "lan": true,
-   "p_team1": 0.5156772848127843,
-   "winner": "team1",
-   "score": "2-1"
-  },
   {
    "match_id": 2400796,
    "start_time": "2026-12-13T10:45:00Z",
