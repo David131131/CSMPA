@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-16T14:27:37Z",
+ "generated_at": "2026-12-16T17:31:50Z",
  "teams": [
   {
    "id": 8297,
    "name": "FURIA",
    "elo": 1786,
    "hltv_rank": 1,
-   "maps_played_90d": 97,
+   "maps_played_90d": 94,
    "map_winrate_90d": 0.66,
    "elo_history": [
     {
@@ -3510,8 +3510,8 @@
    "name": "Natus Vincere",
    "elo": 1715,
    "hltv_rank": 8,
-   "maps_played_90d": 78,
-   "map_winrate_90d": 0.564,
+   "maps_played_90d": 76,
+   "map_winrate_90d": 0.579,
    "elo_history": [
     {
      "date": "2023-10-16",
@@ -6584,8 +6584,8 @@
    "name": "Aurora",
    "elo": 1615,
    "hltv_rank": 6,
-   "maps_played_90d": 70,
-   "map_winrate_90d": 0.543,
+   "maps_played_90d": 68,
+   "map_winrate_90d": 0.529,
    "elo_history": [
     {
      "date": "2024-05-15",
@@ -12606,8 +12606,8 @@
    "name": "MIBR",
    "elo": 1513,
    "hltv_rank": 17,
-   "maps_played_90d": 17,
-   "map_winrate_90d": 0.471,
+   "maps_played_90d": 14,
+   "map_winrate_90d": 0.5,
    "elo_history": [
     {
      "date": "2023-12-05",
