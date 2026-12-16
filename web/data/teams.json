@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T08:42:06Z",
+ "generated_at": "2026-12-16T11:43:36Z",
  "teams": [
   {
    "id": 8297,
@@ -2560,8 +2560,8 @@
    "name": "MOUZ",
    "elo": 1722,
    "hltv_rank": 2,
-   "maps_played_90d": 75,
-   "map_winrate_90d": 0.64,
+   "maps_played_90d": 72,
+   "map_winrate_90d": 0.653,
    "elo_history": [
     {
      "date": "2023-10-16",
