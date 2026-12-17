@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T11:43:53Z",
+ "generated_at": "2026-12-17T14:24:28Z",
  "teams": [
   {
    "id": 8297,
@@ -12606,8 +12606,8 @@
    "name": "MIBR",
    "elo": 1513,
    "hltv_rank": 17,
-   "maps_played_90d": 14,
-   "map_winrate_90d": 0.5,
+   "maps_played_90d": 11,
+   "map_winrate_90d": 0.455,
    "elo_history": [
     {
      "date": "2023-12-05",
@@ -13900,8 +13900,8 @@
    "name": "magic",
    "elo": 1500,
    "hltv_rank": 17,
-   "maps_played_90d": 3,
-   "map_winrate_90d": 0.333,
+   "maps_played_90d": 0,
+   "map_winrate_90d": null,
    "elo_history": [
     {
      "date": "2026-05-09",
