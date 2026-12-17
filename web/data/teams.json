@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T08:44:18Z",
+ "generated_at": "2026-12-17T11:43:53Z",
  "teams": [
   {
    "id": 8297,
@@ -2560,8 +2560,8 @@
    "name": "MOUZ",
    "elo": 1722,
    "hltv_rank": 2,
-   "maps_played_90d": 72,
-   "map_winrate_90d": 0.653,
+   "maps_played_90d": 69,
+   "map_winrate_90d": 0.652,
    "elo_history": [
     {
      "date": "2023-10-16",
@@ -3510,8 +3510,8 @@
    "name": "Natus Vincere",
    "elo": 1715,
    "hltv_rank": 8,
-   "maps_played_90d": 76,
-   "map_winrate_90d": 0.579,
+   "maps_played_90d": 73,
+   "map_winrate_90d": 0.589,
    "elo_history": [
     {
      "date": "2023-10-16",
