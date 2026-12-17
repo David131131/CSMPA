@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T14:24:28Z",
+ "generated_at": "2026-12-17T17:38:44Z",
  "teams": [
   {
    "id": 8297,
@@ -6584,8 +6584,8 @@
    "name": "Aurora",
    "elo": 1615,
    "hltv_rank": 6,
-   "maps_played_90d": 68,
-   "map_winrate_90d": 0.529,
+   "maps_played_90d": 66,
+   "map_winrate_90d": 0.515,
    "elo_history": [
     {
      "date": "2024-05-15",
