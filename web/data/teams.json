@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-17T17:38:44Z",
+ "generated_at": "2026-12-17T20:41:04Z",
  "teams": [
   {
    "id": 8297,
    "name": "FURIA",
    "elo": 1786,
    "hltv_rank": 1,
-   "maps_played_90d": 94,
-   "map_winrate_90d": 0.66,
+   "maps_played_90d": 92,
+   "map_winrate_90d": 0.674,
    "elo_history": [
     {
      "date": "2023-12-06",
@@ -892,8 +892,8 @@
    "name": "Vitality",
    "elo": 1760,
    "hltv_rank": 4,
-   "maps_played_90d": 62,
-   "map_winrate_90d": 0.645,
+   "maps_played_90d": 60,
+   "map_winrate_90d": 0.633,
    "elo_history": [
     {
      "date": "2023-10-16",
