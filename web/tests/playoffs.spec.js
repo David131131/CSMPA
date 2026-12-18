@@ -79,6 +79,7 @@ test("home retires the Major banner and the recap covers all four stages", async
   await expect(page.locator(".schedule")).toBeVisible();
   await expect(page.locator(".champions")).toHaveCount(0);
   await page.getByRole("link", { name: "Major recap" }).click();
+  await expect(page.locator(".recap-graphic canvas")).toBeVisible();
   await expect(page.locator(".recap-match")).toHaveCount(8);
   await expect(page.locator(".recap-match strong").first()).toHaveText("FURIA");
   await expect(page.locator(".recap-score").first()).toHaveText("3–1");
@@ -89,6 +90,9 @@ test("home retires the Major banner and the recap covers all four stages", async
   for (const stage of ["第一阶段", "第二阶段", "第三阶段"]) {
     await page.getByRole("link", {name: stage}).click();
     await expect(page.locator(".recap-match")).toHaveCount(33);
+    await expect(page.locator(".recap-graphic canvas")).toHaveAttribute("height", "1000");
+    await page.locator(".recap-graphic button").click();
+    await expect(page.locator(".recap-graphic button")).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator(".recap-teams li")).toHaveCount(10);
     await expect(page.locator(".recap-results header")).toContainText(stage === "第三阶段" ? "赛前公开预测" : "历史回测");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);

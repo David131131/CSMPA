@@ -26,7 +26,7 @@ const nodes = {
 };
 
 export async function pickImage({
-  event, stage, replay, probability, chanceLabel, score, groups,
+  event, stage, recap = false, replay, probability, chanceLabel, score, groups,
   field, openingPairs, roundEdges, emblem, backdrop,
 }) {
   const [skyline, logo, teamImages] = await Promise.all([
@@ -96,7 +96,7 @@ export async function pickImage({
   contain(logo, 44, 37, 114, 122);
   const titleX = logo ? 185 : 52;
   text(event.toLocaleUpperCase(), titleX, 67, { size: 20, color: gold, font: monoFont, weight: 500, maxWidth: 990 });
-  text(t("Major Pick’Em").toLocaleUpperCase(), titleX, 143, { size: 76, font: displayFont, weight: 700, maxWidth: 1050 });
+  text(t(recap ? "Major recap" : "Major Pick’Em").toLocaleUpperCase(), titleX, 143, { size: 76, font: displayFont, weight: 700, maxWidth: 1050 });
 
   fill("#251e1c", 0, heroHeight, width, 110);
   fill(line, 0, heroHeight, width, 1);
@@ -207,5 +207,5 @@ export async function pickImage({
   text("CSMPA.CN", 36, 973, { size: 30, color: gold, font: displayFont, weight: 700 });
   text(t("Counter-Strike match predictions and analysis"), width - 36, 971, { size: 17, color: muted, align: "right" });
 
-  return png(canvas);
+  return recap ? canvas : png(canvas);
 }

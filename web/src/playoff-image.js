@@ -118,5 +118,5 @@ export async function playoffImage(board, view) {
   fill("#3c2c27", 0, 870, width, 1);
   text("CSMPA.CN", 42, 909, 26, { color: gold, family: display });
   text(t("Counter-Strike match predictions and analysis"), 1398, 907, 16, { color: muted, align: "right" });
-  return png(canvas);
+  return view.recap ? canvas : png(canvas);
 }

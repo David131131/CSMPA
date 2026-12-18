@@ -25,6 +25,25 @@ function title(event) {
   return isSingapore(event) ? t("Singapore Major 2026") : t(event.name);
 }
 
+// Announced before the match feed opens. Keep calendar dates independent of viewer time zone.
+const winterEvent = {
+  name: "BLAST Bounty 2027 Season 1", start_date: "2027-01-14", end_date: "2027-01-24",
+  venue: "Malta", url: "https://www.hltv.org/events/8295/blast-bounty-2027-season-1",
+};
+
+function eventDates(event) {
+  if (!event.start_date) return "";
+  const start = new Date(event.start_date);
+  const end = new Date(event.end_date || event.start_date);
+  if (!Number.isFinite(+start) || !(end >= start)) return "";
+  if (locale === "zh-CN" && event.start_date.slice(0, 7) === event.end_date?.slice(0, 7) && +end > +start) {
+    return start.toLocaleDateString(locale, { dateStyle: "long", timeZone: "UTC" }) + "至" + end.getUTCDate() + "日";
+  }
+  return new Intl.DateTimeFormat(locale, {
+    year: "numeric", month: "long", day: "numeric", timeZone: "UTC",
+  }).formatRange(start, end);
+}
+
 function chooseEvent(events, matches, todayMatches, today) {
   const byId = new Map(events.map((event) => [String(event.id), event]));
   const live = todayMatches.find((match) => match.status === "live");
@@ -43,11 +62,15 @@ function chooseEvent(events, matches, todayMatches, today) {
   const next = matches.find((match) => match.status === "upcoming" && dayKey(match.start_time) > today);
   const nextEvent = events.filter((event) => event.start_date > today)
     .sort((a, b) => a.start_date.localeCompare(b.start_date))[0];
-  if (next) return { event: next.event, representative: next, label: "Next event" };
+  if (next && (!nextEvent || dayKey(next.start_time) < nextEvent.start_date || nextEvent.id === next.event.id)) {
+    const event = byId.get(String(next.event.id)) ?? next.event;
+    return { event: { ...event, start_date: event.start_date || dayKey(next.start_time) }, representative: next, label: "Next event" };
+  }
   return nextEvent ? { event: nextEvent, label: "Next event" } : null;
 }
 
 function eventBanner({ event, representative, label, sample }, todayMatches, matches) {
+  const date = eventDates(event);
   const singapore = isSingapore(event);
   const phase = representative ? displayEvent(representative).phase : null;
   const belongs = (match) => singapore ? isSingapore(match.event) : String(match.event.id) === String(event.id);
@@ -59,13 +82,16 @@ function eventBanner({ event, representative, label, sample }, todayMatches, mat
     <div class="event-banner-content">
       <div class="event-banner-kicker">${icon("trophy")} ${t(label)}</div>
       <h2 id="featured-event">${e(title(event))}</h2>
-      ${phase || count || later ? `<div class="event-banner-meta">
+      ${date || phase || count || later ? `<div class="event-banner-meta">
+        ${date ? `<span>${e(date)}</span>` : ""}
+        ${event.venue ? `<span>${e(t(event.venue))}</span>` : ""}
         ${phase ? `<span class="event-phase">${e(phase)}</span>` : ""}
         ${count ? `<span>${e(count === 1 ? t("1 match today") : t("{n} matches today", { n: count }))}</span>` : ""}
         ${later ? `<span>${e(later === 1 ? t("1 match on a later date") : t("{n} matches on later dates", { n: later }))}</span>` : ""}
       </div>` : ""}
       <div class="event-banner-actions">
-        <a href="#schedule">${icon("calendar")} ${t(todayMatches.length ? "View today’s matches" : "View match schedule")}</a>
+        ${event === winterEvent ? `<a href="${winterEvent.url}">${t("Event overview")} · HLTV ${icon("right")}</a>` :
+          `<a href="#schedule">${icon("calendar")} ${t(todayMatches.length ? "View today’s matches" : "View match schedule")}</a>`}
         ${!sample && Number.isInteger(event.id) ? `<a href="${e(localizedPage(`events/${event.id}/`))}">${t("Event overview")} ${icon("right")}</a>` : ""}
       </div>
     </div>
@@ -131,7 +157,12 @@ export async function upcoming(root) {
   const hasLater = groups.size > 1;
   const stale = !source.mock && now - Date.parse(source.data.generated_at) > 6.5 * 60 * 60 * 1000;
   const todayMatches = matches.filter((match) => dayKey(match.start_time) === today);
-  const highlighted = chooseEvent(source.data.events ?? [], matches, todayMatches, today);
+  const featured = chooseEvent(source.data.events ?? [], matches, todayMatches, today);
+  const preview = !source.mock && today > "2026-12-13" && today <= winterEvent.end_date &&
+    (!featured || (featured.label === "Next event" && featured.event.start_date > winterEvent.start_date));
+  const highlighted = preview
+    ? { event: winterEvent, label: today < winterEvent.start_date ? "Next S-tier event" : "Current event" }
+    : featured;
   const zone = new Intl.DateTimeFormat(locale, { timeZoneName: "short" })
     .formatToParts(now).find((part) => part.type === "timeZoneName")?.value;
   const dates = [...groups].filter(([key]) => key !== today).map(([key, group]) => [key, group.label]);
