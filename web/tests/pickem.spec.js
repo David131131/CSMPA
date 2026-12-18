@@ -77,10 +77,7 @@ test("Major Pick’Em shows a frozen board, disjoint picks and sortable odds on 
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("./");
-  await page.getByRole("button", { name: "Toggle navigation" }).click();
-  await page.getByRole("link", { name: "Major Pick’Em" }).click();
-  await page.getByRole("link", { name: "Stage 3 archive" }).click();
+  await page.goto(swissPath);
   await expect(page.getByRole("heading", { name: stage.event })).toBeVisible();
   await expect(page.locator(".pick-card li")).toHaveCount(10);
   await expect(page.locator("#pick-table tbody tr")).toHaveCount(16);
@@ -271,12 +268,10 @@ test("mobile Pick’Em downloads its current picks as a PNG and copies the same 
   await expect(page.locator(".pick-pass")).toHaveText(percent);
 });
 
-test("home entry opens the board and lets a keyboard user compare teams by slot", async ({
+test("the archived link opens the board and lets a keyboard user compare teams by slot", async ({
   page,
 }) => {
-  await page.goto("./");
-  await page.getByRole("link", { name: /Open Pick’Em board/ }).click();
-  await page.getByRole("link", { name: "Stage 3 archive" }).click();
+  await page.goto(swissPath);
   const edit = page.getByRole("button", { name: "Edit picks", exact: true });
   await edit.focus();
   await page.keyboard.press("Enter");

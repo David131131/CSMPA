@@ -37,11 +37,11 @@ function metadata({ title, description, language, path, alternate, artwork }) {
 function labels(language) {
   return language === "zh-CN" ? {
     home: "CS2 赛程与比赛预测", intro: "查看 S 级赛事的赛程、赛前胜率和已公开的预测记录。",
-    pick: "Major Pick’Em 竞猜", pickDesc: "选择并分享你的 Major 竞猜，比较赛前概率，并按已公布赛果查看命中情况。",
+    pick: "Major 回顾", pickDesc: "查看新加坡 Major 各阶段晋级战队、模型胜率和实际赛果。",
     events: "赛事", matches: "比赛", history: "预测记录", language: "English",
   } : {
     home: "CS2 Match Schedule & Predictions", intro: "S-tier schedules, pre-match win probabilities and public prediction results.",
-    pick: "Major Pick’Em Simulator", pickDesc: "Build and share your Major picks, compare pre-stage odds, and track correct picks as results are published.",
+    pick: "Major recap", pickDesc: "Review Singapore Major qualifiers, model probabilities and match results across all four stages.",
     events: "Events", matches: "Matches", history: "Track record", language: "中文",
   };
 }
@@ -143,20 +143,20 @@ export async function publishPages(dir) {
     });
     for (const [target, input] of [["pickem/", playoffs], ["pickem/playoffs/", playoffs], ...[...stages].map(([key, data]) => [`pickem/${key}/`, data])]) {
       writePage(language, target, "pickem", {
-        title: `${translate(input.event)} · ${translate(input.stage)} — ${text.pick}`, description: text.pickDesc, artwork: "og-pickem.webp", board: boardKey(input),
-        body: () => `<header class="page-head"><div><h1>${escape(translate(input.event))} · ${escape(translate(input.stage))}</h1><p>${text.pickDesc}</p></div></header>`,
+        title: target === "pickem/" ? `${translate(input.event)} — ${text.pick}` : `${translate(input.event)} · ${translate(input.stage)} — ${text.pick}`, description: text.pickDesc, artwork: "og-pickem.webp", board: target === "pickem/" ? "" : boardKey(input),
+        body: () => `<header class="page-head"><div><h1>${escape(translate(input.event))} · ${escape(target === "pickem/" ? text.pick : translate(input.stage))}</h1><p>${text.pickDesc}</p></div></header>`,
       });
     }
+    const recent = Date.parse(schedule.generated_at || new Date().toISOString()) - 45 * 86400000;
     for (const [id, event] of eventRows) {
       const title = `${eventName(event.name)} — ${language === "zh-CN" ? "赛程与比分" : "Schedule & Results"}`;
       const description = `${eventName(event.name)} · ${text.intro}`;
       writePage(language, `events/${id}/`, "event", {
-        title, description, indexed: currentIds.includes(id),
+        title, description, indexed: currentIds.includes(id) || event.matches.some(match => dates(match) >= recent),
         body: root => `<header class="page-head"><div><h1>${escape(eventName(event.name))}</h1><p>${text.intro}</p></div></header>
           <section class="panel prose"><h2>${text.matches}</h2>${matchList(event.matches,root,language)}</section>`,
       });
     }
-    const recent = Date.parse(schedule.generated_at || new Date().toISOString()) - 45 * 86400000;
     for (const match of latest) {
       const title = matchHeading(match);
       const name = eventName(match.event?.name || "CS2");

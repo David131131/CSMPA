@@ -16,21 +16,13 @@ test("English is the default, Chinese stays selected across navigation, and Engl
   await expect(
     page.getByRole("heading", { name: "赛程", exact: true }),
   ).toBeVisible();
-  await page.getByRole("link", { name: /打开竞猜面板/ }).click();
-  await page.getByRole("link", { name: "第三阶段存档" }).click();
-  await page.getByRole("button", { name: "编辑竞猜" }).click();
-  const dialog = page.getByRole("dialog", { name: "选择战队" });
-  await expect(dialog.getByRole("combobox", { name: "竞猜槽" })).toBeVisible();
-  await dialog.getByRole("button", { name: "清空槽位" }).click();
-  await page.reload();
-  await expect(page.locator(".pick-count")).toHaveText("已选 9 / 10");
+  await page.getByRole("button", { name: "切换导航菜单" }).click();
+  await page.getByRole("link", { name: "Major 回顾" }).click();
+  await page.getByRole("link", { name: "第二阶段" }).click();
+  await expect(page.locator(".recap-match")).toHaveCount(33);
   await page.getByRole("button", { name: "Switch to English" }).click();
-  await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(
-    page.getByRole("heading", { name: "Major Pick’Em", exact: true }),
-  ).toBeVisible();
-  await expect(page.locator(".pick-count")).toHaveText("9 / 10 picks");
-  await expect(page).toHaveURL(/pickem\/[^/]+\/$/);
+  await expect(page.getByRole("link", { name: "Stage 2" })).toHaveAttribute("aria-current", "page");
+  await expect(page.locator(".recap-results")).toContainText("Historical backtest");
 });
 
 test("the five research pages expose localized headings, controls and methodology", async ({
@@ -60,7 +52,7 @@ test("language links still work when browser storage is unavailable", async ({
   });
   await page.goto("./");
   await page.getByRole("button", { name: "切换为中文" }).click();
-  await page.getByRole("link", { name: /打开竞猜面板/ }).click();
+  await page.getByRole("link", { name: "Major 回顾" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
   await expect(page).toHaveURL(/lang=zh-CN/);
 });
