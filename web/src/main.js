@@ -14,7 +14,7 @@ document.querySelector(".skip").textContent = t("Skip to content");
 
 const pages = [
   ["upcoming", t("Schedule")],
-  ["pickem", t("Major Pick’Em")],
+  ["pickem", t("Major recap")],
   ["record", t("Track record")],
   ["teams", t("Team rankings")],
   ["model", t("Model")],
@@ -92,7 +92,11 @@ async function render() {
     if (key === "upcoming") mock = await upcoming(root);
     else if (key === "match") mock = await (await import("./match-detail.js")).matchDetail(root, params.get("id") ?? document.body.dataset.matchId);
     else if (key === "player") await (await import("./player-detail.js")).playerDetail(root, params.get("id"), params.get("match"));
-    else if (key === "pickem") await (await import("./pickem.js")).render(root);
+    else if (key === "pickem") {
+      const archived = document.body.dataset.board || /^#(picks|bracket)=/.test(location.hash);
+      if (archived) await (await import("./pickem.js")).render(root);
+      else (await import("./major-recap.js")).render(root);
+    }
     else if (key === "about") {
       root.innerHTML =
         heading(

@@ -1,7 +1,6 @@
 import { locale, localizedPage, t, viewLink } from "./i18n.js";
 import { feed, escape as e, icon, notice, empty, day, time, options } from "./ui.js";
 import { displayEvent, matchLink, matchName, probability, stage, tags } from "./match-ui.js";
-import furia from "./assets/singapore/8297.webp";
 import arena from "./assets/arena-cup.jpg";
 import skyline from "./assets/singapore/skyline.webp";
 import emblem from "./assets/singapore/pgl.webp";
@@ -67,28 +66,10 @@ function eventBanner({ event, representative, label, sample }, todayMatches, mat
       </div>` : ""}
       <div class="event-banner-actions">
         <a href="#schedule">${icon("calendar")} ${t(todayMatches.length ? "View today’s matches" : "View match schedule")}</a>
-        ${singapore ? `<a href="${e(viewLink("pickem"))}">${t("Open Pick’Em board")} ${icon("right")}</a>` : ""}
         ${!sample && Number.isInteger(event.id) ? `<a href="${e(localizedPage(`events/${event.id}/`))}">${t("Event overview")} ${icon("right")}</a>` : ""}
       </div>
     </div>
     ${singapore ? `<img class="event-banner-emblem" src="${emblem}" alt="" width="100" height="100">` : ""}
-  </section>`;
-}
-
-function championBanner() {
-  return `<section class="event-banner event-banner--singapore champions" aria-labelledby="featured-event">
-    <img class="event-banner-art" src="${skyline}" alt="" fetchpriority="high">
-    <img class="champion-emblem" src="${furia}" alt="">
-    <div class="event-banner-content">
-      <div class="event-banner-kicker">${icon("trophy")} ${t("Singapore Major 2026")}</div>
-      <h2 id="featured-event">FURIA <span>${t("Major champions")}</span></h2>
-      <div class="champion-score">FURIA <strong>3 – 1</strong> NAVI</div>
-      <div class="champion-maps"><span>Dust2 13–5 · Ancient 13–7</span> <span>Inferno 8–13 · Cache 13–4</span></div>
-      <div class="event-banner-actions">
-        <a href="${e(viewLink("match", { id: 2400796 }))}">${t("Grand final details")} ${icon("right")}</a>
-        <a href="${e(viewLink("pickem"))}">${t("Open Pick’Em board")} ${icon("right")}</a>
-      </div>
-    </div>
   </section>`;
 }
 
@@ -151,14 +132,12 @@ export async function upcoming(root) {
   const stale = !source.mock && now - Date.parse(source.data.generated_at) > 6.5 * 60 * 60 * 1000;
   const todayMatches = matches.filter((match) => dayKey(match.start_time) === today);
   const highlighted = chooseEvent(source.data.events ?? [], matches, todayMatches, today);
-  const celebrate = !source.mock && now >= Date.parse("2026-12-13T15:00:00Z") &&
-    (!highlighted || isSingapore(highlighted.event) || highlighted.label === "Next event");
   const zone = new Intl.DateTimeFormat(locale, { timeZoneName: "short" })
     .formatToParts(now).find((part) => part.type === "timeZoneName")?.value;
   const dates = [...groups].filter(([key]) => key !== today).map(([key, group]) => [key, group.label]);
   root.innerHTML = `<header class="page-head schedule-intro"><h1>${t("Schedule")}</h1>${source.mock ? "" : notice(source)}</header>` +
     (stale ? empty(t("This schedule was last updated over 6 hours and 30 minutes ago. New fixtures and results may still be pending.")) : "") +
-    (celebrate ? championBanner() : highlighted ? eventBanner({ ...highlighted, sample: source.mock }, todayMatches, matches) : "") +
+    (highlighted ? eventBanner({ ...highlighted, sample: source.mock }, todayMatches, matches) : "") +
     `<section class="schedule" id="schedule" tabindex="-1" aria-labelledby="schedule-title">
       <header class="schedule-head"><div><h2 id="schedule-title">${t(hasLater ? "Match schedule" : "Today’s matches")}</h2>${zone ? `<span class="zone" title="${e(Intl.DateTimeFormat().resolvedOptions().timeZone)}">${icon("clock")} ${e(zone)}</span>` : ""}</div>
         ${hasLater ? `<label class="day-filter"><span class="sr">${t("Filter schedule by day")}</span>${icon("calendar")}

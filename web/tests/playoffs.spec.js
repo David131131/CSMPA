@@ -23,7 +23,7 @@ test("all eight teams have normalized championship chances from the published kn
   expect(playoffResults(board, rows.slice(0, 4), model.sides)).toEqual([...model.recommended.slice(0, 4), null, null, null]);
 });
 
-test("the default Chinese Pick’Em edits, exports and shares the Singapore playoffs", async ({ page }) => {
+test("the archived Chinese Pick’Em edits, exports and shares the Singapore playoffs", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.addInitScript(() => {
     Object.defineProperty(navigator, "clipboard", {
@@ -36,7 +36,7 @@ test("the default Chinese Pick’Em edits, exports and shares the Singapore play
       return fillText.call(this, label, ...args);
     };
   });
-  await page.goto("./zh/pickem/");
+  await page.goto("./zh/pickem/playoffs/");
   await expect(page.getByRole("heading", { name: "淘汰赛对阵" })).toBeVisible();
   await expect(page.locator("article.playoff-match")).toHaveCount(7);
   await expect(page.locator(".playoff-team.advanced")).toHaveCount(7);
@@ -74,21 +74,23 @@ test("the default Chinese Pick’Em edits, exports and shares the Singapore play
   await expect(semifinal.getByRole("button", { name: /Ninjas in Pyjamas/ })).toHaveAttribute("aria-pressed", "true");
 });
 
-test("Singapore champions and finished bracket link to the correct series", async ({ page }) => {
-  await page.clock.setFixedTime(new Date("2026-12-14T01:00:00Z"));
-  await page.route("**/data/upcoming.json", route => route.fulfill({
-    json: { generated_at: "2026-12-14T00:30:00Z", matches: [], schedule: [], events: [] },
-  }));
+test("home retires the Major banner and the recap covers all four stages", async ({ page }) => {
   await page.goto("./");
-  await expect(page.locator(".champions")).toContainText("FURIA");
-  await expect(page.getByText("Grand final details")).toHaveAttribute("href", /id=2400796/);
-  await page.getByText("Open Pick’Em board").click();
-  const [download] = await Promise.all([
-    page.waitForEvent("download"),
-    page.getByRole("button", { name: "Download bracket" }).click(),
-  ]);
-  expect((await readFile(await download.path())).readUInt32BE(16)).toBe(1440);
-  await expect(page.locator(".advanced span")).toHaveText(["G2", "Natus Vincere", "1win", "FURIA", "Natus Vincere", "FURIA", "FURIA"]);
-  await expect(page.locator(".playoff-match-meta a").last()).toHaveAttribute("href", /id=2400796/);
-  await expect(page.locator(".playoff-champion")).toContainText("FURIA");
+  await expect(page.locator(".schedule")).toBeVisible();
+  await expect(page.locator(".champions")).toHaveCount(0);
+  await page.getByRole("link", { name: "Major recap" }).click();
+  await expect(page.locator(".recap-match")).toHaveCount(8);
+  await expect(page.locator(".recap-match strong").first()).toHaveText("FURIA");
+  await expect(page.locator(".recap-score").first()).toHaveText("3–1");
+  await expect(page.locator(".recap-match").first()).toContainText("56.2%");
+  await expect(page.locator(".recap-match").first()).toHaveAttribute("href", /id=2400796/);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("./zh/pickem/");
+  for (const stage of ["第一阶段", "第二阶段", "第三阶段"]) {
+    await page.getByRole("link", {name: stage}).click();
+    await expect(page.locator(".recap-match")).toHaveCount(33);
+    await expect(page.locator(".recap-teams li")).toHaveCount(10);
+    await expect(page.locator(".recap-results header")).toContainText(stage === "第三阶段" ? "赛前公开预测" : "历史回测");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  }
 });
