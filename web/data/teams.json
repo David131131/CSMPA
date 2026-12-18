@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-18T09:17:58Z",
+ "generated_at": "2026-12-18T12:02:46Z",
  "teams": [
   {
    "id": 8297,
    "name": "FURIA",
    "elo": 1786,
    "hltv_rank": 1,
-   "maps_played_90d": 92,
+   "maps_played_90d": 89,
    "map_winrate_90d": 0.674,
    "elo_history": [
     {
@@ -2560,8 +2560,8 @@
    "name": "MOUZ",
    "elo": 1722,
    "hltv_rank": 2,
-   "maps_played_90d": 69,
-   "map_winrate_90d": 0.652,
+   "maps_played_90d": 66,
+   "map_winrate_90d": 0.667,
    "elo_history": [
     {
      "date": "2023-10-16",
@@ -12606,8 +12606,8 @@
    "name": "MIBR",
    "elo": 1513,
    "hltv_rank": 17,
-   "maps_played_90d": 11,
-   "map_winrate_90d": 0.455,
+   "maps_played_90d": 9,
+   "map_winrate_90d": 0.333,
    "elo_history": [
     {
      "date": "2023-12-05",
