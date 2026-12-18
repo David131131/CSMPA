@@ -98,6 +98,7 @@ test("history filters compose and chart data is accessible", async ({
 test("real and mock feeds can coexist and an empty real export is authoritative", async ({
   page,
 }) => {
+  await page.clock.setFixedTime(new Date("2027-01-25T15:00:00Z"));
   await page.route("**/data/upcoming.json", (route) =>
     route.fulfill({
       json: {
@@ -497,4 +498,15 @@ test("the schedule warns when the newest real feed is stale", async ({ page }) =
   await page.reload();
   await expect(page.getByRole("heading", { name: "赛程", exact: true })).toBeVisible();
   await expect(warning).toHaveCount(0);
+});
+
+test("winter break previews the next S-tier event without inventing fixtures", async ({page}) => {
+  await page.clock.setFixedTime(new Date("2026-12-18T12:00:00Z"));
+  await page.route("**/data/upcoming.json", route => route.fulfill({
+    json: { generated_at: "2026-12-18T11:00:00Z", matches: [], schedule: [] },
+  }));
+  await page.goto("./zh/");
+  await expect(page.locator(".event-banner")).toContainText("BLAST Bounty 2027 Season 1");
+  await expect(page.locator(".event-banner")).toContainText(/2027年1月14日.*24日/);
+  await expect(page.locator(".fixture")).toHaveCount(0);
 });
