@@ -36,10 +36,36 @@ With the project Python requirements and the CSMPA SQLite database available, ru
 python web/top20/build.py data/csmpa.db --tune
 ```
 
-This opens SQLite read-only and regenerates the JSON using the pinned configuration. The optional flag also reports a 90-configuration comparison. It does not change the chosen parameters. Inspect any diff before publishing. Keep the [event awards](top20/awards.json) in sync with each linked HLTV event page. Award counts are scoped to those sources. The player autographs use Singapore 2026 Gold stickers from the Steam CDN via the same catalogue as the Major page.
+This opens SQLite read-only and regenerates the JSON using the pinned configuration. The optional flag compares 1,215 configurations using 2024 and 2025 only. It stops before writing if the winner differs from the pinned model. Inspect any diff before publishing. Keep the [event awards](top20/awards.json) in sync with each linked HLTV event page. Award counts are scoped to those sources. The player autographs use Singapore 2026 Gold stickers from the Steam CDN via the same catalogue as the Major page.
 
 The displayed **CSMPA Form Index** is the mean of HLTV map scores weighted by rounds played. Each split uses that same definition. The model separately applies event weights and shrinkage, counts weighted awards and estimates a ranking. The Form Index is not a probability. Opponent rank comes from the match page. Stage filters use match descriptions and can miss non-standard bracket names. Map scores are retrospective, including formula revisions. The sample covers recorded core events through 13 December 2026 UTC.
 
 The [2024 list](https://www.hltv.org/news/40608/top-20-players-of-2024-final-list) and [2025 list](https://www.hltv.org/news/43492/top-20-players-of-2025-final-list) provide ordinal labels. Each season is standardized separately. Players outside the published twenty are tied below them. Fit uses nonnegative pairwise logistic regression with L2 regularization. Candidates require at least 35 maps across four event IDs. Major preliminary stages count as separate IDs.
 
-The grid compares five feature sets, two award transforms, three weights for comparisons to unlisted players and three penalties. We minimize total absolute rank displacement across the union of both lists, treating absence as rank 21. We train on 2024 to replay 2025 and reverse years for sensitivity. Both years were used for selection, so neither estimates independent future accuracy. The selected model adds performance against top-five opposition, uses linear weighted awards, scales comparisons to unlisted players by 0.08 and keeps L2 at 4. The final fit uses both years. Single-year ranks are sensitivity checks only.
+### Choosing a ranking
+
+We count a hit only when the player and the position both match. We train on 2024 to replay 2025 and reverse the years as a sensitivity check. Selection maximizes total exact hits, then the lower of the two annual counts, then combined Top 20 and Top 10 membership hits. The JSON retains rank distance for diagnostics only. Both lists influenced selection, so these results cannot establish future accuracy.
+
+| Replay | Exact positions | Top 20 membership | Top 10 membership |
+| --- | --- | --- | --- |
+| 2024 → 2025 | 8 → 9 | 20 → 19 | 10 → 8 |
+| 2025 → 2024 (reverse) | 4 → 6 | 19 → 19 | 9 → 10 |
+
+Each cell compares the previous forecast with the selected model. The final fit uses both years. The two single-year ranks in each player record measure sensitivity to training year.
+
+The grid varies the event weights for maps and awards independently (three levels each), the weight for pairs involving an unlisted player, the L2 penalty, three feature sets and five MVP/EVP multiplier pairs. The selected model keeps the top-five opposition feature, uses 0.25 for unlisted comparisons and L2 of 16. It multiplies the fitted contributions of standardized MVP and EVP features by 1.50 and 1.10 respectively. Multiplying raw counts before standardization would cancel out.
+
+### Event weights in the selected model
+
+These are CSMPA estimates. Only the first matching rule applies. A Cologne Major receives the Major weight once. Map weights affect performance, consistency, exposure and playoff depth. Each award contributes once per event. The public badges show actual counts and the displayed Form Index keeps its round-based definition.
+
+| Event | Map weight | Weight per award |
+| --- | ---: | ---: |
+| Major opening stages and Stages 1–2 | 0.35 | No awards in the sample |
+| Major main event | 3.20 | 2.40 |
+| Katowice, Cologne or Kraków | 2.475 | 1.925 |
+| Other S-tier IEM | Field × 1.375 | Field × 1.125 |
+| Non-S or fewer than six top-ten teams | Field − 0.45 | Field − 0.15 |
+| Other core events | Field | Field |
+
+The field weight is 0.65 with fewer than four top-ten teams, 1.30 with at least nine and 1 otherwise. The extended event collection remains excluded.

@@ -72,7 +72,8 @@ test("podium is centered, bilingual and explains the ordering by keyboard", asyn
   const method = page.locator("#method");
   await method.locator("summary").press("Enter");
   await expect(method).toHaveAttribute("open", "");
-  await expect(method).toContainText(/sh1ro.*flameZ/);
+  await expect(method).toContainText("Major main events carry the most weight");
+  await expect(method).toContainText(/sh1ro and flameZ each earned 5 EVPs/);
   await expect(page.locator(".awards-intro > p")).toContainText("top-five teams");
   await page.getByRole("button", { name: "切换为中文" }).click();
   await expect(page).toHaveURL(/\/zh\/top20\/$/);
@@ -80,6 +81,8 @@ test("podium is centered, bilingual and explains the ordering by keyboard", asyn
   await expect(method.locator("summary")).toContainText("排名怎么算");
   await method.locator("summary").press("Space");
   await expect(method.locator("div")).toBeVisible();
+  await expect(method).toContainText("Major 正赛权重最高");
+  await expect(method).toContainText("sh1ro 和 flameZ 都获得了 5 次 EVP");
 });
 
 test("mobile podium stacks first place and suppresses motion in both languages", async ({ page }) => {
