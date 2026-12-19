@@ -67,6 +67,7 @@ export async function publishPages(dir) {
   const schedule = await optionalJson(resolve("data", "upcoming.json"), { matches: [] });
   const history = await optionalJson(resolve("data", "history.json"), { matches: [] });
   const scorecards = await optionalJson(resolve("data", "scorecards", "index.json"), { matches: [] });
+  const forecast20 = JSON.parse(await readFile(resolve("top20", "forecast.json"), "utf8"));
   const stage = await optionalJson(resolve("pickem", "stage.json"));
   const playoffs = await optionalJson(resolve("pickem", "playoffs.json"));
   const translations = await optionalJson(resolve("src", "zh-CN.json"));
@@ -109,6 +110,7 @@ export async function publishPages(dir) {
     const staticView = view === "event";
     const text = labels(language);
     const nav = `<div class="nav-inner"><a class="brand" href="${root}${localized(language, "")}">CSMPA</a><nav>
+      <a href="${root}${localized(language, "top20/")}">Top 20</a>
       <a href="${root}${localized(language, "pickem/")}">${text.pick}</a>
       <a href="${root}?view=record&amp;lang=${language}">${text.history}</a>
       <a href="${root}${alternate}" hreflang="${language === "en" ? "zh-CN" : "en"}">${text.language}</a></nav></div>`;
@@ -139,7 +141,15 @@ export async function publishPages(dir) {
       body: (root) => `<header class="page-head"><div><h1>${text.home}</h1><p>${text.intro}</p></div></header>
         ${currentIds.length ? `<section class="panel"><h2>${text.events}</h2><ul>${currentIds.map(id => `<li><a href="${root}${localized(language, `events/${id}/`)}">${escape(eventName(eventRows.get(id).name))}</a></li>`).join("")}</ul></section>` : ""}
         ${schedule.matches.length ? `<section class="panel"><h2>${text.matches}</h2>${matchList(schedule.matches.filter(m => rows.has(m.match_id)).slice(0, 12), root, language)}</section>` : ""}
+        <p><a href="${root}${localized(language, "top20/")}">${translate("2026 Top 20 predictions")}</a></p>
         <p><a href="${root}${localized(language, "pickem/")}">${text.pick}</a></p>`,
+    });
+    const forecastTitle = translate("2026 HLTV Top 20 player predictions");
+    const forecastDescription = translate("CSMPA’s independent CS2 forecast with player form, awards and performances against top-five teams.");
+    writePage(language, "top20/", "top20", {
+      title: forecastTitle, description: forecastDescription,
+      body: () => `<header class="page-head"><div><h1>${escape(forecastTitle)}</h1><p>${escape(forecastDescription)}</p></div></header>
+        <ol>${forecast20.players.slice(0, 20).map(p => `<li>${escape(p.name)} · ${escape(p.team)} · CSMPA Form Index ${p.form.toFixed(3)} · ${p.mvp.length} MVP · ${p.evp.length} EVP</li>`).join("")}</ol>`,
     });
     for (const [target, input] of [["pickem/", playoffs], ["pickem/playoffs/", playoffs], ...[...stages].map(([key, data]) => [`pickem/${key}/`, data])]) {
       writePage(language, target, "pickem", {
