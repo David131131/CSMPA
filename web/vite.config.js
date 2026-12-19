@@ -41,7 +41,7 @@ export default defineConfig({
     },
     {
       name: "copy-site-feeds",
-      async writeBundle({ dir }) {
+      async writeBundle({ dir }, bundle) {
         for (const name of ["data", "mock", "content"]) {
           try {
             await stat(name);
@@ -51,7 +51,7 @@ export default defineConfig({
           }
           await cp(name, resolve(dir, name), { recursive: true });
         }
-        await publishPages(dir);
+        await publishPages(dir, bundle);
       },
     },
   ],

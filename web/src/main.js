@@ -6,6 +6,7 @@ import "@fontsource/barlow-condensed/latin-700.css";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import "@fontsource/montserrat/latin-800.css";
 import "./style.css";
+import "./top20.css";
 import { icon, heading, empty, sample } from "./ui.js";
 import { upcoming } from "./upcoming.js";
 
@@ -85,10 +86,14 @@ theme.onclick = () => {
 };
 if (params.has("view") || !document.body.dataset.view) document.title = pageName + " · CSMPA";
 main.dataset.view = key;
-main.innerHTML = `<div id="page"><p class="empty" role="status">${t("Loading {page}…", { page: pageName })}</p></div>`;
+// Keep the static standings in place so the entrance animation only runs once.
+const hasStandings = key === "top20" && main.querySelector(".annual") &&
+  document.body.dataset.language === (isChinese ? "zh-CN" : "en");
+if (!hasStandings) main.innerHTML = `<div id="page"><p class="empty" role="status">${t("Loading {page}…", { page: pageName })}</p></div>`;
 const root = main.querySelector("#page");
 async function render() {
   try {
+    if (hasStandings) return;
     let mock = false;
     if (key === "upcoming") mock = await upcoming(root);
     else if (key === "top20") (await import("./top20.js")).render(root);
