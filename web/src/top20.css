@@ -1,241 +1,421 @@
+/* This edition keeps its stage lighting in either site theme. */
+:root:has(.annual) {
+  --canvas: #0b1426;
+  --paper: #111f36;
+  --ink: #f6f9ff;
+  --muted: #b6c7df;
+  --soft: #1c304a;
+  --accent: #22d3ee;
+  --orange: #f97316;
+  --line: #2c405a;
+  color-scheme: dark;
+  min-height: 100%;
+  background:
+    radial-gradient(ellipse 50rem 29rem at 50% 22rem, #14446b4d, transparent),
+    radial-gradient(ellipse 35rem 25rem at 75% 20rem, #a8461a10, transparent),
+    var(--canvas);
+}
+body:has(.annual) #rail {
+  --nav-glass: #0e1b30f2;
+  --nav-edge: #273b54;
+  --nav-shadow: 0 8px 24px -16px #030817;
+  --nav-active: #11364b;
+  --logo-line: var(--accent);
+  --logo-accent: var(--orange);
+}
 .annual {
-  --metal: #885516;
-  --blue: #325a91;
-  --wash: #f1f5fa;
-  --head: "Barlow Condensed", sans-serif;
-  padding-top: clamp(1rem, 2.5vw, 2rem);
+  --title: "Montserrat", var(--body-font);
+  --numbers: "IBM Plex Mono", monospace;
+  max-width: 72rem;
+  margin: auto;
 }
-[data-theme="dark"] .annual { --metal: #ffcf86; --blue: #abcfff; --wash: #212e39; }
-.annual .annual-hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: 0.95fr 1.6fr;
-  gap: 1rem;
-  align-items: center;
-  padding: clamp(1rem, 2.2vw, 2rem);
-  padding-left: clamp(1rem, 4vw, 4rem);
-  border-radius: 1.5rem;
-  color: white;
-  background:
-    radial-gradient(ellipse at 18% -15%, #37496699, transparent 55%),
-    linear-gradient(115deg, #0c1321, #1d293d 64%, #111923);
-  box-shadow: 0 22px 32px -28px #030b1caa;
-}
-.annual-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    repeating-linear-gradient(118deg, transparent 0 5px, #f4d69d20 5px 6px);
-  mask-image: linear-gradient(112deg, transparent 20%, black 40%, transparent 55%);
-}
-.annual-kicker {
-  color: #f0ca82;
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  font: 500 0.85rem var(--mono);
-  letter-spacing: 0.12em;
-}
-.annual .annual-hero.page-head .annual-intro h1 {
-  margin-top: 0.75rem;
-  font: 700 clamp(3.2rem, 6.35vw, 6rem)/0.97 var(--head);
-  letter-spacing: -0.025em;
-}
-.annual-intro h1 span { color: #ffda96; }
-.annual-intro h1 small {
+.annual .awards-intro {
   display: block;
-  font: 600 clamp(1.05rem, 1.8vw, 1.6rem)/1.25 var(--body-font);
-  letter-spacing: -0.02em;
-  text-transform: none;
-  margin-top: 0.6rem;
+  padding: clamp(2rem, 4vw, 3.5rem) 0 1.7rem;
+  text-align: center;
 }
-.annual .annual-hero p { font-size: 0.86rem; margin-top: 1.25rem; color: #c1ccdc; }
-.annual-podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(6px, 1vw, 14px); }
-.annual-card {
-  --medal: #ffda96;
-  --light: #df942b56;
-  position: relative;
+.awards-label,
+.tier-title {
   display: flex;
-  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  gap: 0.2rem;
-  padding: 1rem 0.25rem 1.3rem;
-  background: radial-gradient(ellipse at 50% 0%, var(--light), transparent 85%), #0a0f19a6;
-  border: 1px solid color-mix(in srgb, var(--medal) 32%, transparent);
-  border-radius: 1rem;
-  text-decoration: none;
+  gap: 0.8rem;
+  color: var(--accent);
+  font: 800 0.8rem/1.35 var(--title);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
 }
-.annual-card:nth-child(2) { --medal: #d4e5fc; --light: #6992b44a; }
-.annual-card:nth-child(3) { --medal: #ffb88b; --light: #cd6c464d; }
-.annual-card::before {
+.awards-label span { color: var(--orange); }
+.awards-label::before, .awards-label::after {
+  content: "";
+  width: clamp(1.2rem, 5vw, 4rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #22d3eea6);
+}
+.awards-label::after { transform: rotate(180deg); }
+#page .awards-intro h1 {
+  margin: 0.65rem 0 0.75rem;
+  font: 800 clamp(2rem, 5.2vw, 4.7rem)/1.05 var(--title);
+  letter-spacing: -0.052em;
+}
+.awards-intro h1 > span:first-child { color: var(--accent); }
+#page .awards-intro p {
+  margin: auto;
+  max-width: 78ch;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #c4d3e7;
+  text-wrap: balance;
+}
+.awards-method { margin: 0.5rem auto 0; max-width: 49rem; }
+.awards-method summary {
+  width: fit-content;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #71e7f8;
+  border-radius: 6px;
+  padding: 0 0.5rem;
+}
+.awards-method summary span {
+  display: grid;
+  place-items: center;
+  border: 1.5px solid;
+  border-radius: 50%;
+  width: 1.25rem;
+  height: 1.25rem;
+  font: 600 0.75rem/1 sans-serif;
+}
+.awards-method summary::after {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  margin: 0 0.2rem 0.2rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.awards-method[open] summary::after { transform: translateY(0.2rem) rotate(225deg); }
+.awards-method summary:hover { background: #22d3ee12; }
+.awards-method summary:focus-visible { outline: 2px solid var(--accent); }
+.awards-method > div {
+  padding: 1rem 1.25rem;
+  margin-top: 0.4rem;
+  border-radius: 0.85rem;
+  border: 1px solid #34526d;
+  background: var(--paper);
+  text-align: start;
+}
+#page .awards-method p { font-size: 0.94rem; text-wrap: pretty; }
+#page .awards-method p + p { margin-top: 0.5rem; }
+.annual ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.contender {
+  position: relative;
+  min-width: 0;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 8% minmax(0, 1fr) 26% 24%;
+  padding: 0.95rem 2.2%;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: linear-gradient(110deg, #142844, #101e34 70%);
+  font-variant-numeric: tabular-nums;
+}
+.place {
+  color: var(--accent);
+  font: 800 clamp(1.6rem, 2.6vw, 2.3rem)/1 var(--title);
+  letter-spacing: -0.05em;
+}
+.identity {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 0.15rem 0;
+}
+.team-mark {
+  grid-row: 1 / 3;
+  object-fit: contain;
+  margin-right: clamp(0.7rem, 1.5vw, 1.35rem);
+}
+.identity strong {
+  font: 800 clamp(1.2rem, 1.8vw, 1.6rem)/1.15 var(--title);
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+.identity span {
+  display: block;
+  grid-row: 2;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.identity:not(:has(img)) { grid-template-columns: 1fr; }
+.index {
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: 1fr auto;
+  gap: 0.45rem 0.25rem;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: #bfd0e6;
+}
+.index b {
+  color: var(--ink);
+  font: 500 1.15rem/1 var(--numbers);
+}
+.index-track {
+  height: 4px;
+  grid-column: 1 / -1;
+  display: block;
+  overflow: hidden;
+  background: #354b66;
+  border-radius: 8px;
+}
+.index-track > span { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+.medals {
+  display: flex;
+  justify-content: flex-end;
+  gap: clamp(0.4rem, 0.85vw, 0.75rem);
+}
+.award {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  padding: 0.42rem 0.78rem;
+  border: 1px solid;
+  border-radius: 2rem;
+  font: 800 0.72rem/1 var(--title);
+  letter-spacing: 0.025em;
+}
+.award b { font: 800 0.9rem/1 var(--title); }
+.award-mvp { background: #f973161a; border-color: #f973166e; color: #ffab70; }
+.award-evp { background: #22d3ee14; border-color: #22d3ee52; color: #63e6f8; }
+.award.is-zero { background: #142238; border-color: #394b62; color: #9cacc0; }
+
+.podium ol {
+  grid-template-columns: 1fr 1.13fr 1fr;
+  align-items: end;
+  gap: clamp(0.75rem, 1.7vw, 1.5rem);
+}
+.podium .contender {
+  --metal: #d4e4f9;
+  --beam: #9fc6ff2b;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: "place autograph" "identity identity" "index index" "medals medals";
+  justify-items: center;
+  column-gap: 0;
+  row-gap: 1.1rem;
+  padding: 0.5rem 10% 1.65rem;
+  border-radius: 1.25rem;
+  border-color: color-mix(in srgb, var(--metal) 54%, transparent);
+  background:
+    radial-gradient(ellipse 105% 70% at 50% 0, var(--beam), transparent),
+    linear-gradient(160deg, #1d304a, #101d33 72%);
+  box-shadow: inset 0 1px 0 #ffffff10, 0 16px 35px -18px #010512a8;
+}
+.podium .contender::before {
   content: "";
   position: absolute;
   top: -1px;
-  width: 45%;
   height: 2px;
-  background: var(--medal);
-  box-shadow: 0 0 14px var(--medal);
+  left: 31%;
+  width: 38%;
+  background: var(--metal);
+  box-shadow: 0 0 14px var(--metal);
 }
-.annual-card:hover, .annual-card:focus-visible { border-color: var(--medal); }
-.annual-medal {
-  position: absolute;
-  top: 0.65rem;
-  left: 0.8rem;
-  font: 600 clamp(1.2rem, 2vw, 1.9rem)/1 var(--head);
-  color: var(--medal);
+.podium [data-rank="1"] {
+  grid-column: 2;
+  grid-row: 1;
+  --metal: #ffd287;
+  --beam: #f99e372e;
+  border-color: #eab467;
+  padding-bottom: 2rem;
+  box-shadow: 0 0 55px -20px #ffac3e45, 0 15px 30px -16px #010512bd;
 }
-.annual-card img {
-  width: min(92%, 11rem);
-  height: auto;
-  filter: drop-shadow(0 5px 7px #0509107a);
+.podium [data-rank="3"] { --metal: #ffad82; --beam: #ff702521; }
+.podium .place {
+  grid-area: place;
+  color: var(--metal);
+  font-size: clamp(3.3rem, 6vw, 5.7rem);
+  letter-spacing: -0.04em;
+  padding-right: 0.1em;
+}
+.podium [data-rank="1"] .place { font-size: clamp(4.1rem, 7.25vw, 6.8rem); }
+.autograph {
+  grid-area: autograph;
+  width: 105%;
+  height: clamp(7rem, 10.5vw, 9.5rem);
+  object-fit: contain;
+  filter: drop-shadow(0 6px 8px #09112673);
+}
+.podium [data-rank="1"] .autograph { height: clamp(8rem, 12.5vw, 11rem); }
+.podium .identity {
+  grid-area: identity;
+  grid-template-columns: auto auto;
+  justify-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  margin-top: -0.7rem;
+}
+.podium .identity strong {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  font-size: clamp(1.55rem, 2.75vw, 2.55rem);
+}
+.podium [data-rank="1"] strong { font-size: clamp(1.85rem, 3.2vw, 3rem); }
+.podium .team-mark { grid-row: 2; width: 1.85rem; height: 1.85rem; margin: 0; justify-self: end; }
+.podium .identity span { justify-self: start; font-size: 1rem; font-weight: 600; }
+.podium .index { grid-area: index; width: 100%; }
+.podium .index b { font-size: 1.35rem; }
+.podium .medals { grid-area: medals; justify-content: center; }
+
+.tier-title {
+  gap: 1rem;
+  margin: 2.25rem 0 1rem;
+  padding-left: 0.15rem;
+  letter-spacing: 0.08em;
+  font-size: 0.95rem;
+  color: #e0ecfa;
+}
+.tier-title::before {
+  content: "";
+  height: 0.85rem;
+  width: 0.25rem;
+  background: var(--orange);
+  transform: skewX(-18deg);
+  box-shadow: 0.42rem 0 #f973166e;
+}
+.tier-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #355072, #273a53); }
+.field ol {
+  gap: 0;
+  border-radius: 1rem;
+  border: 1px solid var(--line);
+  background: #101d32;
+}
+.field .contender {
+  padding-block: 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: none;
+}
+.field .contender + .contender { border-top-color: #293c55; }
+.field .identity strong { font-size: 1.075rem; }
+.field .team-mark { width: 2.25rem; height: 2.25rem; }
+.field .place { color: #acbed7; font-size: 1.45rem; }
+.field .identity span { font-size: 0.8rem; }
+.field .index b { font-size: 1rem; }
+.field .award { padding-block: 0.3rem; }
+.annual footer { margin-top: 1.6rem; font-size: 0.85rem; color: var(--muted); text-align: center; }
+@media (hover: hover) {
+  .annual .contender:hover {
+    z-index: 1;
+    border-color: var(--metal, #22d3ee99);
+    box-shadow: 0 4px 24px -7px color-mix(in srgb, var(--metal, var(--accent)) 28%, transparent);
+  }
+  .field .contender:hover { background: #152944; border-radius: 0.8rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .annual-card img { transition: transform 200ms ease; }
-  .annual-card:hover img { transform: translateY(-3px) rotate(-3deg); }
+  .awards-intro, .standings-tier { animation: awards-in 420ms ease-out backwards; }
+  .podium { animation-delay: 65ms; }
+  .finalists { animation-delay: 130ms; }
+  .field { animation-delay: 195ms; }
+  @keyframes awards-in { from { opacity: 0; transform: translateY(-9px); } }
 }
-.annual-card strong { font-size: clamp(1rem, 1.7vw, 1.55rem); line-height: 1.1; }
-.annual-card > span:last-child { color: #c4cbd7; font-size: 0.86rem; }
-
-.annual-tools, .annual-controls, .annual-switch, .annual-name, .annual-method summary, .annual-links {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .contender { transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease; }
+  .contender:hover { transform: translateY(-3px); }
 }
-.annual-tools { justify-content: space-between; flex-wrap: wrap; margin: 2rem 0 0.7rem; }
-.annual-tools h2 { font-size: 1.55rem; letter-spacing: -0.035em; }
-.annual-tools p, .annual-note {
-  color: var(--muted);
-  font-size: 0.88rem;
-  line-height: 1.55;
-  margin-top: 0.2rem;
-}
-.annual-note { margin-bottom: 1rem; }
-.annual-note a, .annual-profile a, .annual-links a { color: var(--blue); text-underline-offset: 3px; }
-.annual-switch, .annual-controls select {
-  font-size: 0.875rem;
-  font-weight: 600;
-  border-radius: 0.7rem;
-  border: 1px solid var(--line);
-  background-color: var(--paper);
-}
-.annual-switch { padding: 3px; gap: 0; }
-.annual-switch button { padding-inline: 0.9rem; min-height: 36px; border-radius: 0.5rem; color: var(--muted); }
-.annual-switch button[aria-pressed="true"] { background: #24354c; color: #fff; }
-[data-theme="dark"] .annual-switch button[aria-pressed="true"] { background: #c7daf6; color: #152139; }
-.annual-board, .annual-method {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  background: var(--paper);
-  box-shadow: var(--shadow);
-}
-.annual-grid {
-  display: grid;
-  grid-template-columns: 5% minmax(0, 1fr) 8% 14% 13% 11% 8% 8% 3%;
-  text-align: center;
-  align-items: center;
-  padding: 0.68rem 1.25rem;
-  font-variant-numeric: tabular-nums;
-}
-.annual-grid > :nth-child(2) { text-align: left; padding-left: 1rem; }
-.annual-columns { font-size: 0.82rem; font-weight: 600; color: var(--muted); background: var(--soft); }
-.annual-player { border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
-.annual-player > summary { font-size: 0.94rem; }
-.annual-player[open] > summary, .annual-player > summary:hover { background: var(--wash); }
-.annual-grid:focus-visible, .annual-method summary:focus-visible { outline-offset: -3px; }
-.annual-grid > .icon { justify-self: end; color: var(--muted); }
-.annual-player[open] summary > .icon, .annual-method[open] summary > .icon:last-child { transform: rotate(180deg); }
-.annual-rank { font: 600 1.42rem var(--head); color: var(--muted); }
-.annual-player:is([data-rank="1"], [data-rank="2"], [data-rank="3"]) .annual-rank { color: var(--metal); }
-.annual-name img { width: 2.75rem; height: 2.75rem; object-fit: contain; }
-.annual-name strong, .annual-name small { display: block; }
-.annual-name strong { font-size: 1.03rem; }
-.annual-name small { font-size: 0.79rem; color: var(--muted); margin-top: 0.1rem; }
-svg.annual-spark { width: min(85%, 7rem); margin: auto; color: var(--blue); }
-.annual-form { font: 500 1.05rem var(--mono); color: var(--blue); }
-.annual-profile {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1.35fr;
-  gap: clamp(1rem, 3vw, 2.5rem);
-  padding: 1.4rem clamp(1rem, 3vw, 2.5rem) 1.65rem;
-  font-size: 0.87rem;
-  line-height: 1.5;
-  color: var(--muted);
-}
-.annual-profile h3 { color: var(--ink); font-size: 0.925rem; margin-bottom: 0.5rem; }
-.annual-profile p { margin-bottom: 0.5rem; }
-.annual-profile .icon, .annual-links .icon { width: 0.85rem; height: 0.85rem; }
-.annual-profile dl, .annual-profile dd, .annual-profile ul { margin: 0; padding: 0; }
-.annual-profile dd:last-child { color: var(--ink); font: 500 0.87rem var(--mono); }
-.annual-profile .annual-quarters { display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: 1.5rem; }
-.annual-quarters dt { font-size: 0.8rem; margin-bottom: 0.3rem; }
-.annual-splits div {
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  gap: 0.75rem;
-  align-items: center;
-  padding-block: 0.48rem;
-  border-bottom: 1px solid var(--line);
-}
-.annual-profile li { display: flex; gap: 0.6rem; align-items: baseline; margin-top: 0.38rem; }
-.annual-profile li b { font: 500 0.77rem var(--mono); }
-.annual-profile .mvp { color: var(--metal); }
-.annual-method { margin-top: 1rem; }
-.annual-method summary { padding: 1.25rem; font-weight: 600; }
-.annual-method summary .icon:last-child { margin-left: auto; }
-.annual-method > div { padding: 0 1.25rem 1.25rem; }
-.annual-method p { max-width: 85ch; line-height: 1.65; margin-bottom: 0.8rem; color: var(--muted); }
-.annual-links { flex-wrap: wrap; gap: 1rem; }
-@media (max-width: 980px) {
-  .annual-grid { grid-template-columns: 5% minmax(0, 1fr) 10% 15% 12% 8% 8% 4%; padding-inline: 0.85rem; }
-  .annual-spark { display: none; }
-  .annual-profile { grid-template-columns: 1fr 1fr; }
-  .annual-profile section:last-child { grid-column: 1 / -1; }
-  .annual-profile ul { columns: 2; }
-  .annual-profile li { break-inside: avoid; }
+@media (max-width: 900px) {
+  .award { padding-inline: 0.6rem; gap: 0.32rem; }
+  .contender { grid-template-columns: 8% minmax(0, 1fr) 24% 27%; }
 }
 @media (max-width: 740px) {
-  .annual .annual-hero { grid-template-columns: 1fr; border-radius: 1.1rem; padding: 1.2rem; }
-  .annual .annual-hero.page-head .annual-intro h1 { font-size: 3rem; }
-  .annual-intro h1 small { display: inline-block; vertical-align: middle; margin: 0 0 0 0.7rem; }
-  .annual .annual-hero p { margin-top: 0.45rem; font-size: 0.79rem; }
-  .annual-card { padding: 1.15rem 0 0.8rem; border-radius: 0.625rem; }
-  .annual-card img { width: min(100%, 7.5rem); }
-  .annual-card span:last-child { font-size: 0.74rem; }
-  .annual-medal { left: 0.5rem; top: 0.4rem; font-size: 1rem; }
-  .annual-tools { margin-top: 1.35rem; gap: 0.8rem; }
-  .annual-controls { width: 100%; justify-content: space-between; }
-  .annual-note, .annual-tools p { font-size: 0.8rem; }
-  .annual-top5, .annual-maps { display: none; }
-  .annual-board.by-top5 :is(.annual-index-label, .annual-form) { display: none; }
-  .annual-board.by-top5 .annual-top5 { display: block; }
-  .annual-board.by-top5 summary .annual-top5 { color: var(--blue); font: 500 0.9rem var(--mono); }
-  .annual-grid { grid-template-columns: 7% minmax(0, 1fr) 23% 10% 10% 6%; padding: 0.8rem 0.6rem; }
-  .annual-grid > :nth-child(2) { padding-left: 0.45rem; }
-  .annual-name img { width: 2rem; height: 2rem; }
-  .annual-name { gap: 0.25rem; }
-  .annual-name strong, .annual-player > summary, .annual-form { font-size: 0.9rem; }
-  .annual-rank { font-size: 1.12rem; }
-  .annual-columns { font-size: 0.72rem; }
-  .annual-profile { grid-template-columns: minmax(0, 1fr); }
-  .annual-profile ul { columns: 1; }
+  body:has(.annual) #rail .nav-inner > nav { flex-wrap: wrap; }
+  .annual .awards-intro { padding: 1.7rem 0 1.2rem; }
+  .awards-label { font-size: 0.7rem; gap: 0.5rem; letter-spacing: 0.11em; }
+  #page .awards-intro h1 { font-size: clamp(1.6rem, 8vw, 3rem); }
+  #page .awards-intro p { font-size: 0.88rem; }
+  .awards-method { margin-top: 0.25rem; }
+  .awards-method summary { font-size: 0.84rem; }
+  .awards-method > div { padding: 0.85rem; }
+  #page .awards-method p { font-size: 0.84rem; }
+  .podium ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+  .podium .contender {
+    padding: 0.4rem clamp(0.65rem, 3.2vw, 1.3rem) 0.9rem;
+    row-gap: 0.8rem;
+    border-radius: 0.95rem;
+  }
+  .podium [data-rank="1"] {
+    grid-column: 1 / -1;
+    grid-template-areas: "place identity autograph" "index index index" "medals medals medals";
+    grid-template-columns: 1fr 1.65fr 1fr;
+    padding: 0.65rem 6% 1rem;
+  }
+  .podium [data-rank="1"] .identity { margin-top: 0; }
+  .podium [data-rank="1"] .autograph { height: clamp(4.5rem, 24vw, 7.5rem); width: 122%; }
+  .podium [data-rank="1"] .place { font-size: clamp(3rem, 13vw, 4.5rem); }
+  .podium [data-rank="1"] strong { font-size: clamp(1.55rem, 7vw, 2rem); }
+  .podium [data-rank="1"] .index { max-width: 24rem; }
+  .autograph { height: clamp(4rem, 19vw, 6.5rem); width: 114%; }
+  .podium .place { font-size: clamp(2.2rem, 9vw, 3.1rem); }
+  .podium .identity { gap: 0.1rem 0.3rem; margin-top: -0.35rem; }
+  .podium .identity strong { font-size: clamp(1.15rem, 5.5vw, 1.55rem); }
+  .podium .identity span { font-size: 0.8rem; }
+  .podium .team-mark { width: 1.4rem; height: 1.4rem; }
+  .index { font-size: 0.72rem; gap: 0.35rem 0.2rem; }
+  .podium .index b { font-size: 0.975rem; }
+  .medals { gap: 0.35rem; }
+  .annual .award { font-size: 0.68rem; padding: 0.34rem 0.45rem; gap: 0.26rem; }
+  .award b { font-size: 0.76rem; }
+  .tier-title { font-size: 0.83rem; margin: 1.7rem 0 0.85rem; }
+  .annual .standings-tier:not(.podium) ol {
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    background: #101d32;
+    gap: 0;
+  }
+  .standings-tier:not(.podium) .contender {
+    grid-template-columns: max(1.9rem, 8%) minmax(0, 1fr) max(7.5rem, 33%);
+    grid-template-areas: "place identity index" "place identity medals";
+    column-gap: 0.5rem;
+    row-gap: 0.42rem;
+    padding: 0.8rem 0.7rem;
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+  .standings-tier:not(.podium) .contender + .contender { border-top: 1px solid #293c55; }
+  .standings-tier:not(.podium) .place { grid-area: place; font-size: 1.35rem; }
+  .standings-tier:not(.podium) .identity { grid-area: identity; }
+  .standings-tier:not(.podium) .team-mark { width: 2.1rem; height: 2.1rem; margin-right: 0.4rem; }
+  .standings-tier:not(.podium) .identity strong { font-size: clamp(0.875rem, 3.75vw, 1.15rem); }
+  .standings-tier:not(.podium) .identity span { font-size: 0.78rem; }
+  .standings-tier:not(.podium) .index { grid-area: index; }
+  .standings-tier:not(.podium) .index b { font-size: 0.91rem; }
+  .standings-tier:not(.podium) .medals { grid-area: medals; justify-content: space-between; }
+  .standings-tier:not(.podium) .award { flex: 1; }
 }
-@media (max-width: 480px) {
-  .annual .annual-hero { padding: 0.95rem 0.7rem 0.7rem; }
-  .annual-intro { padding-left: 0.35rem; }
-  .annual-intro h1 small { display: block; margin: 0.4rem 0 0; }
-  .annual-switch button { padding-inline: 0.6rem; }
-  .annual-controls { gap: 0.4rem; }
-  .annual-controls select, .annual-switch { font-size: 0.8rem; }
-  .annual-name small { font-size: 0.69rem; }
+@media (max-width: 420px) {
+  .standings-tier:not(.podium) .identity { grid-template-columns: auto 1fr; align-items: center; gap: 0.22rem; }
+  .standings-tier:not(.podium) .identity strong { grid-row: 1; grid-column: 1 / -1; font-size: 0.94rem; }
+  .standings-tier:not(.podium) .team-mark { width: 1.25rem; height: 1.25rem; margin: 0; grid-row: 2; }
+  .standings-tier:not(.podium) .identity span { font-size: 0.74rem; }
 }
-@media (max-width: 380px) {
-  .annual-name img { display: none; }
-  .annual-controls select { padding-inline: 6px 24px; background-position: right 5px center; }
-  .annual-grid { padding-inline: 0.38rem; }
-  .annual-columns { font-size: 0.65rem; }
+@media (max-width: 360px) {
+  .podium ol { gap: 0.45rem; }
+  .podium .contender { padding-inline: 0.5rem; }
+  .annual .award { padding-inline: 0.34rem; }
+  .standings-tier:not(.podium) .contender { padding-inline: 0.45rem; column-gap: 0.35rem; grid-template-columns: 1.9rem minmax(0, 1fr) 7rem; }
+  .standings-tier:not(.podium) .identity strong { font-size: 0.87rem; }
 }

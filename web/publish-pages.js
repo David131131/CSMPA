@@ -1,6 +1,7 @@
 import { cp, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { forecast } from "./pickem/swiss.js";
+import { standings } from "./top20/standings.js";
 import { boardKey } from "./pickem/identity.js";
 
 const site = new URL(process.env.CSMPA_SITE_URL || "https://csmpa.cn/");
@@ -62,7 +63,15 @@ function rosterBoard(stage, useMatrix = false) {
   return { ...board, samples: Buffer.from(samples).toString("base64") };
 }
 
-export async function publishPages(dir) {
+export async function publishPages(dir, bundle) {
+  const images = new Map();
+  for (const file of Object.values(bundle)) {
+    if (file.type !== "asset") continue;
+    for (const path of file.originalFileNames ?? []) {
+      const match = path.match(/assets\/(singapore|top20)\/([^/]+)\.(?:png|webp)$/);
+      if (match) images.set(match[1] + "/" + match[2], file.fileName);
+    }
+  }
   const shell = await readFile(resolve(dir, "index.html"), "utf8");
   const schedule = await optionalJson(resolve("data", "upcoming.json"), { matches: [] });
   const history = await optionalJson(resolve("data", "history.json"), { matches: [] });
@@ -123,6 +132,7 @@ export async function publishPages(dir) {
       .replace("<body>", `<body data-root="${root}" data-view="${view}" data-match-id="${id}" data-board="${board}"${path ? ` data-language="${language}"` : ""} data-alternate="${alternate || "."}">`)
       .replace('<header id="rail"></header>', () => `<header id="rail">${nav}</header>`)
       .replace(/<main\b[^>]*>[\s\S]*?<\/main>/, () => `<main id="main" tabindex="-1"><div id="page">${body(root, text)}</div></main>`);
+    if (view === "top20") html = html.replace(/<noscript>.*?<\/noscript>/, "").replace('content="#101719"', 'content="#0B1426"');
     if (staticView) html = html.replace(/<script[^>]*>[\s\S]*?<\/script>/g, "").replace(/<noscript>[\s\S]*?<\/noscript>/g, "");
     const folder = resolve(dir, path);
     pending.push(mkdir(folder, { recursive: true }).then(() => writeFile(resolve(folder, "index.html"), html)));
@@ -148,8 +158,11 @@ export async function publishPages(dir) {
     const forecastDescription = translate("CSMPA’s independent CS2 forecast with player form, awards and performances against top-five teams.");
     writePage(language, "top20/", "top20", {
       title: forecastTitle, description: forecastDescription,
-      body: () => `<header class="page-head"><div><h1>${escape(forecastTitle)}</h1><p>${escape(forecastDescription)}</p></div></header>
-        <ol>${forecast20.players.slice(0, 20).map(p => `<li>${escape(p.name)} · ${escape(p.team)} · CSMPA Form Index ${p.form.toFixed(3)} · ${p.mvp.length} MVP · ${p.evp.length} EVP</li>`).join("")}</ol>`,
+      body: root => standings(forecast20, {
+        locale: language, translate, escape,
+        logo: id => images.has("singapore/" + id) && root + images.get("singapore/" + id),
+        signature: name => images.has("top20/" + name) && root + images.get("top20/" + name),
+      }),
     });
     for (const [target, input] of [["pickem/", playoffs], ["pickem/playoffs/", playoffs], ...[...stages].map(([key, data]) => [`pickem/${key}/`, data])]) {
       writePage(language, target, "pickem", {
