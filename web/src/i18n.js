@@ -25,6 +25,7 @@ export function t(message, values = {}) {
 }
 
 export function viewLink(view, values = {}) {
+  if (view === "top20" && !import.meta.env.DEV) return localizedPage("top20/");
   const params = new URLSearchParams();
   if (view !== "upcoming") params.set("view", view);
   for (const [key, value] of Object.entries(values)) params.set(key, value);

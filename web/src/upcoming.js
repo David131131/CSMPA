@@ -93,6 +93,7 @@ function eventBanner({ event, representative, label, sample }, todayMatches, mat
         ${event === winterEvent ? `<a href="${winterEvent.url}">${t("Event overview")} · HLTV ${icon("right")}</a>` :
           `<a href="#schedule">${icon("calendar")} ${t(todayMatches.length ? "View today’s matches" : "View match schedule")}</a>`}
         ${!sample && Number.isInteger(event.id) ? `<a href="${e(localizedPage(`events/${event.id}/`))}">${t("Event overview")} ${icon("right")}</a>` : ""}
+        ${event === winterEvent ? `<a href="${viewLink("top20")}">${t("2026 Top 20 predictions")} ${icon("right")}</a>` : ""}
       </div>
     </div>
     ${singapore ? `<img class="event-banner-emblem" src="${emblem}" alt="" width="100" height="100">` : ""}

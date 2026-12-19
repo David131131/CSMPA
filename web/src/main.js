@@ -14,6 +14,7 @@ document.querySelector(".skip").textContent = t("Skip to content");
 
 const pages = [
   ["upcoming", t("Schedule")],
+  ["top20", "Top 20"],
   ["pickem", t("Major recap")],
   ["record", t("Track record")],
   ["teams", t("Team rankings")],
@@ -90,6 +91,7 @@ async function render() {
   try {
     let mock = false;
     if (key === "upcoming") mock = await upcoming(root);
+    else if (key === "top20") (await import("./top20.js")).render(root);
     else if (key === "match") mock = await (await import("./match-detail.js")).matchDetail(root, params.get("id") ?? document.body.dataset.matchId);
     else if (key === "player") await (await import("./player-detail.js")).playerDetail(root, params.get("id"), params.get("match"));
     else if (key === "pickem") {

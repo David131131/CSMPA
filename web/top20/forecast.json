@@ -1,0 +1,1240 @@
+{
+  "year": 2026,
+  "through": "2026-12-13",
+  "maps": 1848,
+  "candidates": 162,
+  "awardEvents": 24,
+  "previous": {
+    "2025": {
+      "hit20": 19,
+      "hit10": 9,
+      "exact": 10,
+      "distance": 38
+    },
+    "2024": {
+      "hit20": 19,
+      "hit10": 9,
+      "exact": 2,
+      "distance": 40
+    }
+  },
+  "tuned": {
+    "2025": {
+      "hit20": 20,
+      "hit10": 10,
+      "exact": 8,
+      "distance": 26
+    },
+    "2024": {
+      "hit20": 19,
+      "hit10": 9,
+      "exact": 4,
+      "distance": 36
+    }
+  },
+  "players": [
+    {
+      "id": 11893,
+      "name": "ZywOo",
+      "team": "Vitality",
+      "teamId": 9565,
+      "maps": 184,
+      "form": 1.421,
+      "quarters": [
+        1.495,
+        1.429,
+        1.421,
+        1.35
+      ],
+      "splits": [
+        {
+          "form": 1.311,
+          "maps": 57
+        },
+        {
+          "form": 1.371,
+          "maps": 109
+        },
+        {
+          "form": 1.372,
+          "maps": 68
+        },
+        {
+          "form": 1.475,
+          "maps": 26
+        }
+      ],
+      "ranks": [
+        1,
+        1
+      ],
+      "mvp": [
+        8240,
+        8047,
+        8242,
+        8250,
+        8057,
+        8244
+      ],
+      "evp": [
+        8248,
+        8243,
+        8301,
+        8261,
+        8249,
+        8050,
+        8302
+      ]
+    },
+    {
+      "id": 21167,
+      "name": "donk",
+      "team": "Spirit",
+      "teamId": 7020,
+      "maps": 170,
+      "form": 1.402,
+      "quarters": [
+        1.428,
+        1.492,
+        1.45,
+        1.281
+      ],
+      "splits": [
+        {
+          "form": 1.327,
+          "maps": 60
+        },
+        {
+          "form": 1.335,
+          "maps": 90
+        },
+        {
+          "form": 1.28,
+          "maps": 60
+        },
+        {
+          "form": 1.337,
+          "maps": 29
+        }
+      ],
+      "ranks": [
+        2,
+        2
+      ],
+      "mvp": [
+        8049,
+        8261,
+        8249
+      ],
+      "evp": [
+        8240,
+        8248,
+        8242,
+        8301,
+        8244,
+        8251,
+        8302
+      ]
+    },
+    {
+      "id": 19230,
+      "name": "m0NESY",
+      "team": "Falcons",
+      "teamId": 11283,
+      "maps": 175,
+      "form": 1.326,
+      "quarters": [
+        1.267,
+        1.345,
+        1.487,
+        1.294
+      ],
+      "splits": [
+        {
+          "form": 1.279,
+          "maps": 48
+        },
+        {
+          "form": 1.288,
+          "maps": 88
+        },
+        {
+          "form": 1.212,
+          "maps": 53
+        },
+        {
+          "form": 1.351,
+          "maps": 30
+        }
+      ],
+      "ranks": [
+        3,
+        3
+      ],
+      "mvp": [
+        8301
+      ],
+      "evp": [
+        8047,
+        8242,
+        8049,
+        8263,
+        8261,
+        8249,
+        8244,
+        8251
+      ]
+    },
+    {
+      "id": 15631,
+      "name": "KSCERATO",
+      "team": "FURIA",
+      "teamId": 8297,
+      "maps": 225,
+      "form": 1.251,
+      "quarters": [
+        1.217,
+        1.21,
+        1.274,
+        1.28
+      ],
+      "splits": [
+        {
+          "form": 1.178,
+          "maps": 54
+        },
+        {
+          "form": 1.229,
+          "maps": 119
+        },
+        {
+          "form": 1.231,
+          "maps": 74
+        },
+        {
+          "form": 1.281,
+          "maps": 31
+        }
+      ],
+      "ranks": [
+        5,
+        4
+      ],
+      "mvp": [
+        8932,
+        8251
+      ],
+      "evp": [
+        8240,
+        8242,
+        8261,
+        8057,
+        8302
+      ]
+    },
+    {
+      "id": 24144,
+      "name": "molodoy",
+      "team": "FURIA",
+      "teamId": 8297,
+      "maps": 225,
+      "form": 1.221,
+      "quarters": [
+        1.19,
+        1.232,
+        1.182,
+        1.257
+      ],
+      "splits": [
+        {
+          "form": 1.086,
+          "maps": 54
+        },
+        {
+          "form": 1.172,
+          "maps": 119
+        },
+        {
+          "form": 1.147,
+          "maps": 74
+        },
+        {
+          "form": 1.381,
+          "maps": 31
+        }
+      ],
+      "ranks": [
+        4,
+        5
+      ],
+      "mvp": [
+        8302
+      ],
+      "evp": [
+        8240,
+        8049,
+        8301,
+        8261,
+        8050,
+        8251
+      ]
+    },
+    {
+      "id": 11816,
+      "name": "ropz",
+      "team": "Vitality",
+      "teamId": 9565,
+      "maps": 184,
+      "form": 1.19,
+      "quarters": [
+        1.198,
+        1.182,
+        1.112,
+        1.249
+      ],
+      "splits": [
+        {
+          "form": 1.218,
+          "maps": 57
+        },
+        {
+          "form": 1.194,
+          "maps": 109
+        },
+        {
+          "form": 1.217,
+          "maps": 68
+        },
+        {
+          "form": 1.199,
+          "maps": 26
+        }
+      ],
+      "ranks": [
+        6,
+        6
+      ],
+      "mvp": [
+        8248
+      ],
+      "evp": [
+        8047,
+        8242,
+        8250,
+        8057,
+        8244,
+        8251
+      ]
+    },
+    {
+      "id": 16920,
+      "name": "sh1ro",
+      "team": "Spirit",
+      "teamId": 7020,
+      "maps": 170,
+      "form": 1.172,
+      "quarters": [
+        1.232,
+        1.219,
+        1.2,
+        1.086
+      ],
+      "splits": [
+        {
+          "form": 1.185,
+          "maps": 60
+        },
+        {
+          "form": 1.187,
+          "maps": 90
+        },
+        {
+          "form": 1.148,
+          "maps": 60
+        },
+        {
+          "form": 1.182,
+          "maps": 29
+        }
+      ],
+      "ranks": [
+        7,
+        7
+      ],
+      "mvp": [],
+      "evp": [
+        8240,
+        8049,
+        8301,
+        8261,
+        8249
+      ]
+    },
+    {
+      "id": 16693,
+      "name": "flameZ",
+      "team": "Vitality",
+      "teamId": 9565,
+      "maps": 184,
+      "form": 1.209,
+      "quarters": [
+        1.346,
+        1.158,
+        1.124,
+        1.207
+      ],
+      "splits": [
+        {
+          "form": 1.189,
+          "maps": 57
+        },
+        {
+          "form": 1.182,
+          "maps": 109
+        },
+        {
+          "form": 1.221,
+          "maps": 68
+        },
+        {
+          "form": 1.139,
+          "maps": 26
+        }
+      ],
+      "ranks": [
+        8,
+        8
+      ],
+      "mvp": [],
+      "evp": [
+        8240,
+        8047,
+        8248,
+        8250,
+        8244
+      ]
+    },
+    {
+      "id": 20127,
+      "name": "w0nderful",
+      "team": "Natus Vincere",
+      "teamId": 4608,
+      "maps": 188,
+      "form": 1.21,
+      "quarters": [
+        1.075,
+        1.265,
+        1.162,
+        1.27
+      ],
+      "splits": [
+        {
+          "form": 1.113,
+          "maps": 62
+        },
+        {
+          "form": 1.169,
+          "maps": 117
+        },
+        {
+          "form": 1.257,
+          "maps": 49
+        },
+        {
+          "form": 1.165,
+          "maps": 33
+        }
+      ],
+      "ranks": [
+        9,
+        9
+      ],
+      "mvp": [
+        8243
+      ],
+      "evp": [
+        8413,
+        8250,
+        8245,
+        8302
+      ]
+    },
+    {
+      "id": 19045,
+      "name": "latto",
+      "team": "Legacy",
+      "teamId": 12468,
+      "maps": 146,
+      "form": 1.216,
+      "quarters": [
+        1.071,
+        1.252,
+        1.244,
+        1.164
+      ],
+      "splits": [
+        {
+          "form": 1.183,
+          "maps": 34
+        },
+        {
+          "form": 1.227,
+          "maps": 65
+        },
+        {
+          "form": 1.37,
+          "maps": 25
+        },
+        {
+          "form": 1.141,
+          "maps": 21
+        }
+      ],
+      "ranks": [
+        12,
+        10
+      ],
+      "mvp": [
+        8263,
+        8266
+      ],
+      "evp": [
+        8243,
+        8261
+      ]
+    },
+    {
+      "id": 24177,
+      "name": "kyousuke",
+      "team": "Falcons",
+      "teamId": 11283,
+      "maps": 165,
+      "form": 1.186,
+      "quarters": [
+        1.238,
+        1.197,
+        1.206,
+        1.131
+      ],
+      "splits": [
+        {
+          "form": 1.158,
+          "maps": 45
+        },
+        {
+          "form": 1.17,
+          "maps": 85
+        },
+        {
+          "form": 1.178,
+          "maps": 47
+        },
+        {
+          "form": 1.175,
+          "maps": 30
+        }
+      ],
+      "ranks": [
+        11,
+        11
+      ],
+      "mvp": [],
+      "evp": [
+        8049,
+        8263,
+        8301
+      ]
+    },
+    {
+      "id": 18221,
+      "name": "Spinx",
+      "team": "MOUZ",
+      "teamId": 4494,
+      "maps": 200,
+      "form": 1.157,
+      "quarters": [
+        1.143,
+        1.061,
+        1.173,
+        1.229
+      ],
+      "splits": [
+        {
+          "form": 1.074,
+          "maps": 64
+        },
+        {
+          "form": 1.123,
+          "maps": 107
+        },
+        {
+          "form": 1.124,
+          "maps": 60
+        },
+        {
+          "form": 1.159,
+          "maps": 25
+        }
+      ],
+      "ranks": [
+        10,
+        12
+      ],
+      "mvp": [
+        8247
+      ],
+      "evp": [
+        8240,
+        8249,
+        8244,
+        8245
+      ]
+    },
+    {
+      "id": 22673,
+      "name": "makazze",
+      "team": "Natus Vincere",
+      "teamId": 4608,
+      "maps": 188,
+      "form": 1.162,
+      "quarters": [
+        1.209,
+        1.159,
+        1.109,
+        1.147
+      ],
+      "splits": [
+        {
+          "form": 1.053,
+          "maps": 62
+        },
+        {
+          "form": 1.14,
+          "maps": 117
+        },
+        {
+          "form": 1.145,
+          "maps": 49
+        },
+        {
+          "form": 1.112,
+          "maps": 33
+        }
+      ],
+      "ranks": [
+        14,
+        15
+      ],
+      "mvp": [
+        8413
+      ],
+      "evp": [
+        8248,
+        8250,
+        8302
+      ]
+    },
+    {
+      "id": 20447,
+      "name": "HeavyGod",
+      "team": "G2",
+      "teamId": 5995,
+      "maps": 170,
+      "form": 1.198,
+      "quarters": [
+        1.241,
+        1.229,
+        1.177,
+        1.163
+      ],
+      "splits": [
+        {
+          "form": 1.136,
+          "maps": 47
+        },
+        {
+          "form": 1.145,
+          "maps": 82
+        },
+        {
+          "form": 1.114,
+          "maps": 30
+        },
+        {
+          "form": 1.294,
+          "maps": 33
+        }
+      ],
+      "ranks": [
+        13,
+        14
+      ],
+      "mvp": [],
+      "evp": [
+        8301,
+        8266,
+        8302
+      ]
+    },
+    {
+      "id": 3741,
+      "name": "NiKo",
+      "team": "Falcons",
+      "teamId": 11283,
+      "maps": 175,
+      "form": 1.162,
+      "quarters": [
+        1.174,
+        1.204,
+        1.128,
+        1.114
+      ],
+      "splits": [
+        {
+          "form": 1.075,
+          "maps": 48
+        },
+        {
+          "form": 1.123,
+          "maps": 88
+        },
+        {
+          "form": 1.126,
+          "maps": 53
+        },
+        {
+          "form": 1.2,
+          "maps": 30
+        }
+      ],
+      "ranks": [
+        16,
+        13
+      ],
+      "mvp": [
+        8246
+      ],
+      "evp": [
+        8047,
+        8301
+      ]
+    },
+    {
+      "id": 18987,
+      "name": "b1t",
+      "team": "Natus Vincere",
+      "teamId": 4608,
+      "maps": 188,
+      "form": 1.197,
+      "quarters": [
+        1.181,
+        1.216,
+        1.069,
+        1.224
+      ],
+      "splits": [
+        {
+          "form": 1.118,
+          "maps": 62
+        },
+        {
+          "form": 1.178,
+          "maps": 117
+        },
+        {
+          "form": 1.179,
+          "maps": 49
+        },
+        {
+          "form": 1.213,
+          "maps": 33
+        }
+      ],
+      "ranks": [
+        15,
+        16
+      ],
+      "mvp": [],
+      "evp": [
+        8243,
+        8245,
+        8302
+      ]
+    },
+    {
+      "id": 21243,
+      "name": "Wicadia",
+      "team": "Aurora",
+      "teamId": 11861,
+      "maps": 166,
+      "form": 1.151,
+      "quarters": [
+        1.11,
+        1.247,
+        1.112,
+        1.149
+      ],
+      "splits": [
+        {
+          "form": 1.121,
+          "maps": 53
+        },
+        {
+          "form": 1.068,
+          "maps": 83
+        },
+        {
+          "form": 1.135,
+          "maps": 37
+        },
+        {
+          "form": 1.267,
+          "maps": 25
+        }
+      ],
+      "ranks": [
+        17,
+        17
+      ],
+      "mvp": [],
+      "evp": [
+        8413,
+        8248,
+        8301,
+        8244
+      ]
+    },
+    {
+      "id": 20312,
+      "name": "xertioN",
+      "team": "MOUZ",
+      "teamId": 4494,
+      "maps": 200,
+      "form": 1.167,
+      "quarters": [
+        1.095,
+        1.293,
+        1.139,
+        1.13
+      ],
+      "splits": [
+        {
+          "form": 1.053,
+          "maps": 64
+        },
+        {
+          "form": 1.117,
+          "maps": 107
+        },
+        {
+          "form": 1.093,
+          "maps": 60
+        },
+        {
+          "form": 1.103,
+          "maps": 25
+        }
+      ],
+      "ranks": [
+        18,
+        18
+      ],
+      "mvp": [
+        8245
+      ],
+      "evp": [
+        8047,
+        8049,
+        8263
+      ]
+    },
+    {
+      "id": 19187,
+      "name": "xfl0ud",
+      "team": "FUT",
+      "teamId": 13286,
+      "maps": 79,
+      "form": 1.119,
+      "quarters": [
+        1.136,
+        0.965,
+        1.152,
+        1.159
+      ],
+      "splits": [
+        {
+          "form": 1.203,
+          "maps": 35
+        },
+        {
+          "form": 1.196,
+          "maps": 43
+        },
+        {
+          "form": 1.132,
+          "maps": 13
+        },
+        {
+          "form": 1.286,
+          "maps": 9
+        }
+      ],
+      "ranks": [
+        19,
+        19
+      ],
+      "mvp": [],
+      "evp": [
+        8261,
+        8302
+      ]
+    },
+    {
+      "id": 19808,
+      "name": "tN1R",
+      "team": "Spirit",
+      "teamId": 7020,
+      "maps": 170,
+      "form": 1.096,
+      "quarters": [
+        1.045,
+        1.159,
+        1.093,
+        1.066
+      ],
+      "splits": [
+        {
+          "form": 1.084,
+          "maps": 60
+        },
+        {
+          "form": 1.086,
+          "maps": 90
+        },
+        {
+          "form": 1.112,
+          "maps": 60
+        },
+        {
+          "form": 1.067,
+          "maps": 29
+        }
+      ],
+      "ranks": [
+        20,
+        20
+      ],
+      "mvp": [],
+      "evp": [
+        8242,
+        8049,
+        8249
+      ]
+    },
+    {
+      "id": 13915,
+      "name": "YEKINDAR",
+      "team": "FURIA",
+      "teamId": 8297,
+      "maps": 225,
+      "form": 1.13,
+      "quarters": [
+        1.099,
+        1.164,
+        1.103,
+        1.144
+      ],
+      "splits": [
+        {
+          "form": 0.981,
+          "maps": 54
+        },
+        {
+          "form": 1.056,
+          "maps": 119
+        },
+        {
+          "form": 1.119,
+          "maps": 74
+        },
+        {
+          "form": 1.108,
+          "maps": 31
+        }
+      ],
+      "ranks": [
+        22,
+        21
+      ],
+      "mvp": [
+        8050
+      ],
+      "evp": [
+        8301
+      ]
+    },
+    {
+      "id": 22279,
+      "name": "PR",
+      "team": "MOUZ",
+      "teamId": 4494,
+      "maps": 150,
+      "form": 1.102,
+      "quarters": [
+        0.789,
+        1.13,
+        1.024,
+        1.149
+      ],
+      "splits": [
+        {
+          "form": 1.1,
+          "maps": 60
+        },
+        {
+          "form": 1.132,
+          "maps": 77
+        },
+        {
+          "form": 1.093,
+          "maps": 50
+        },
+        {
+          "form": 1.029,
+          "maps": 14
+        }
+      ],
+      "ranks": [
+        21,
+        22
+      ],
+      "mvp": [],
+      "evp": [
+        8050,
+        8245
+      ]
+    },
+    {
+      "id": 20584,
+      "name": "dem0n",
+      "team": "FUT",
+      "teamId": 13286,
+      "maps": 129,
+      "form": 1.167,
+      "quarters": [
+        1.045,
+        1.17,
+        1.246,
+        1.229
+      ],
+      "splits": [
+        {
+          "form": 1.124,
+          "maps": 46
+        },
+        {
+          "form": 1.107,
+          "maps": 70
+        },
+        {
+          "form": 1.141,
+          "maps": 27
+        },
+        {
+          "form": 1.109,
+          "maps": 23
+        }
+      ],
+      "ranks": [
+        24,
+        23
+      ],
+      "mvp": [],
+      "evp": [
+        8048,
+        8261
+      ]
+    },
+    {
+      "id": 21667,
+      "name": "Magnojez",
+      "team": "BETBOOM",
+      "teamId": 12394,
+      "maps": 117,
+      "form": 1.202,
+      "quarters": [
+        null,
+        1.234,
+        1.28,
+        1.161
+      ],
+      "splits": [
+        {
+          "form": 1.142,
+          "maps": 38
+        },
+        {
+          "form": 1.128,
+          "maps": 63
+        },
+        {
+          "form": 1.106,
+          "maps": 24
+        },
+        {
+          "form": 1.137,
+          "maps": 24
+        }
+      ],
+      "ranks": [
+        23,
+        24
+      ],
+      "mvp": [],
+      "evp": [
+        8914,
+        8932
+      ]
+    },
+    {
+      "id": 18072,
+      "name": "torzsi",
+      "team": "MOUZ",
+      "teamId": 4494,
+      "maps": 200,
+      "form": 1.098,
+      "quarters": [
+        1.097,
+        1.076,
+        1.135,
+        1.09
+      ],
+      "splits": [
+        {
+          "form": 1.018,
+          "maps": 64
+        },
+        {
+          "form": 1.062,
+          "maps": 107
+        },
+        {
+          "form": 1.033,
+          "maps": 60
+        },
+        {
+          "form": 0.995,
+          "maps": 25
+        }
+      ],
+      "ranks": [
+        25,
+        26
+      ],
+      "mvp": [],
+      "evp": [
+        8047,
+        8247,
+        8245
+      ]
+    }
+  ],
+  "events": {
+    "8240": {
+      "name": "IEM Kraków 2026",
+      "url": "https://www.hltv.org/events/8240/iem-krakw-2026"
+    },
+    "8047": {
+      "name": "PGL Cluj-Napoca 2026",
+      "url": "https://www.hltv.org/events/8047/pgl-cluj-napoca-2026"
+    },
+    "8248": {
+      "name": "BLAST Open Rotterdam 2026",
+      "url": "https://www.hltv.org/events/8248/blast-open-rotterdam-2026"
+    },
+    "8242": {
+      "name": "IEM Rio 2026",
+      "url": "https://www.hltv.org/events/8242/iem-rio-2026"
+    },
+    "8250": {
+      "name": "BLAST Rivals 2026 Season 1",
+      "url": "https://www.hltv.org/events/8250/blast-rivals-2026-season-1"
+    },
+    "8243": {
+      "name": "IEM Atlanta 2026",
+      "url": "https://www.hltv.org/events/8243/iem-atlanta-2026"
+    },
+    "8301": {
+      "name": "IEM Cologne Major 2026",
+      "url": "https://www.hltv.org/events/8301/iem-cologne-major-2026"
+    },
+    "8261": {
+      "name": "Esports World Cup 2026",
+      "url": "https://www.hltv.org/events/8261/esports-world-cup-2026"
+    },
+    "8249": {
+      "name": "BLAST Open Porto 2026",
+      "url": "https://www.hltv.org/events/8249/blast-open-porto-2026"
+    },
+    "8057": {
+      "name": "StarLadder StarSeries Fall 2026",
+      "url": "https://www.hltv.org/events/8057/starladder-starseries-fall-2026"
+    },
+    "8244": {
+      "name": "ESL Pro League Season 24",
+      "url": "https://www.hltv.org/events/8244/esl-pro-league-season-24"
+    },
+    "8050": {
+      "name": "PGL Masters Bucharest 2026",
+      "url": "https://www.hltv.org/events/8050/pgl-masters-bucharest-2026"
+    },
+    "8302": {
+      "name": "PGL Major Singapore 2026",
+      "url": "https://www.hltv.org/events/8302/pgl-major-singapore-2026"
+    },
+    "8049": {
+      "name": "PGL Astana 2026",
+      "url": "https://www.hltv.org/events/8049/pgl-astana-2026"
+    },
+    "8251": {
+      "name": "BLAST Rivals 2026 Season 2",
+      "url": "https://www.hltv.org/events/8251/blast-rivals-2026-season-2"
+    },
+    "8263": {
+      "name": "CS Asia Championships 2026",
+      "url": "https://www.hltv.org/events/8263/cs-asia-championships-2026"
+    },
+    "8932": {
+      "name": "Thunderpick World Championship 2026",
+      "url": "https://www.hltv.org/events/8932/thunderpick-world-championship-2026"
+    },
+    "8413": {
+      "name": "ESL Pro League Season 23 Finals",
+      "url": "https://www.hltv.org/events/8413/esl-pro-league-season-23-finals"
+    },
+    "8245": {
+      "name": "IEM Beijing 2026",
+      "url": "https://www.hltv.org/events/8245/iem-beijing-2026"
+    },
+    "8266": {
+      "name": "FISSURE Playground 3",
+      "url": "https://www.hltv.org/events/8266/fissure-playground-3"
+    },
+    "8247": {
+      "name": "BLAST Bounty 2026 Season 2 Finals",
+      "url": "https://www.hltv.org/events/8247/blast-bounty-2026-season-2-finals"
+    },
+    "8246": {
+      "name": "BLAST Bounty 2026 Season 1 Finals",
+      "url": "https://www.hltv.org/events/8246/blast-bounty-2026-season-1-finals"
+    },
+    "8048": {
+      "name": "PGL Bucharest 2026",
+      "url": "https://www.hltv.org/events/8048/pgl-bucharest-2026"
+    },
+    "8914": {
+      "name": "XSE Pro League Guangzhou 2026",
+      "url": "https://www.hltv.org/events/8914/xse-pro-league-guangzhou-2026"
+    }
+  }
+}
