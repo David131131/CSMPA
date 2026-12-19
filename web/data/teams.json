@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T14:16:07Z",
+ "generated_at": "2026-12-19T17:16:13Z",
  "teams": [
   {
    "id": 8297,
@@ -892,8 +892,8 @@
    "name": "Vitality",
    "elo": 1760,
    "hltv_rank": 4,
-   "maps_played_90d": 55,
-   "map_winrate_90d": 0.636,
+   "maps_played_90d": 51,
+   "map_winrate_90d": 0.627,
    "elo_history": [
     {
      "date": "2023-10-16",
@@ -6584,8 +6584,8 @@
    "name": "Aurora",
    "elo": 1615,
    "hltv_rank": 6,
-   "maps_played_90d": 63,
-   "map_winrate_90d": 0.508,
+   "maps_played_90d": 59,
+   "map_winrate_90d": 0.525,
    "elo_history": [
     {
      "date": "2024-05-15",
