@@ -2,6 +2,7 @@
 import argparse
 import json
 import sqlite3
+from dataclasses import dataclass
 from itertools import product
 from pathlib import Path
 
@@ -19,11 +20,27 @@ LISTS = {
     2025: ("ZywOo donk ropz m0NESY sh1ro molodoy flameZ frozen KSCERATO Spinx "
            "Twistzz mezii Senzu XANTARES YEKINDAR xertioN torzsi NiKo iM b1t").split(),
 }
-BASE = ["overall", "top10", "playoff", "major", "floor", "mvp", "evp", "exposure", "deep"]
-PREVIOUS = ((), False, 1, 4)
-SELECTED = (("top5",), False, 0.08, 4)
+BASE = ["overall", "top10", "playoff", "major", "floor", "mvp", "evp", "exposure", "deep", "top5"]
+
+
+@dataclass(frozen=True)
+class Model:
+    map_level: int
+    award_level: int
+    outside: float
+    penalty: int
+    mvp: float
+    evp: float
+    extra: tuple = ()
+
+
+# Level zero reproduces the preceding forecast, including unweighted playoff depth.
+PREVIOUS = Model(0, 0, 0.08, 4, 1, 1)
+SELECTED = Model(3, 1, 0.25, 16, 1.5, 1.1)
+LEVELS = (1, 2, 3)
+BONUSES = ((1, 1), (1.1, 1.1), (1.25, 1.25), (1.25, 1.1), (1.5, 1.1))
 SQL = """
-SELECT ts, event_id, events.name AS event, top10_teams, match_id, mapstats_id,
+SELECT ts, event_id, events.name AS event, is_s_tier, top10_teams, match_id, mapstats_id,
        player_id, nick, team_id, teams.name AS team, rating, swing,
        team1_rounds + team2_rounds AS rounds, format_note,
        CASE WHEN team_id = team1_id THEN team2_hltv_rank
@@ -43,23 +60,34 @@ def read_maps(db):
         raise ValueError("Expected one observation per player and played map, with rounds")
     dates = pd.to_datetime(d.ts, unit="s", utc=True)
     d["year"], d["quarter"] = dates.dt.year, dates.dt.quarter
-    early = d.event.str.contains("Stage [12]|Opening Stage", case=False)
-    d["major"] = d.event.str.contains("Major") & ~early
+    major = d.event.str.contains(r"\bMajor\b", case=False)
+    d["early"] = major & d.event.str.contains(r"Stage [12]\b|Opening Stage", case=False)
+    d["major"] = major & ~d.early
     # Exclude group bracket matches and the third-place match.
     stage = d.format_note.fillna("").str.split("*", n=1, regex=False).str[1].fillna("").str.strip()
     stage = stage.str.replace("^Stage 2 ", "", regex=True).str.lower()
     d["late"] = stage.str.startswith(("semi-final", "grand final"))
     d["playoff"] = d.late | stage.str.startswith(("quarter-final", "round of 12"))
-    d["weight"] = np.select(
-        [early, d.major, d.event.str.contains("Katowice|Cologne|Kraków"),
-         d.top10_teams >= 9, d.top10_teams < 4],
-        [0.35, 2, 1.65, 1.3, 0.65], default=1.0)
-    d["mass"] = d.weight * d.rounds
     for key, award in AWARDS.items():
         names = [award["mvp"], *award["evp"]]
         if len(names) != len(set(names)) or set(names) - set(d.loc[d.event_id == key, "nick"]):
             raise ValueError(f"Check recipients at event {key}")
     return d
+
+
+def event_weights(d, level):
+    """Increase the spread one step at a time. Only the first matching tier applies."""
+    if level not in (0, *LEVELS):
+        raise ValueError(f"Unknown event weight level {level}")
+    field = np.select([d.top10_teams >= 9, d.top10_teams < 4], [1.3, 0.65], default=1.0)
+    iem = d.event.str.startswith("IEM ") & (d.is_s_tier == 1)
+    smaller = (d.is_s_tier == 0) | (d.top10_teams < 6)
+    return np.select(
+        [d.early, d.major, d.event.str.contains("Katowice|Cologne|Kraków"), iem, smaller],
+        [0.35, 2 + 0.4 * level, 1.65 + 0.275 * level,
+         field * (1 + 0.125 * level), field - 0.15 * level],
+        default=field,
+    )
 
 
 def trophies(g):
@@ -88,7 +116,7 @@ def features(g):
         floor=np.average(g.rating >= 1, weights=g.weight),
         mvp=sum(row.weight for row, kind in medals if kind == "mvp"),
         evp=sum(row.weight for row, kind in medals if kind == "evp"),
-        exposure=np.log1p(g.weight.sum()), deep=np.sqrt(g.playoff.sum()),
+        exposure=np.log1p(g.weight.sum()), deep=np.sqrt(g.depth.sum()),
     )
 
 
@@ -106,37 +134,53 @@ def candidates(d):
     return rows
 
 
-def matrix(frame, extra, saturate):
-    x = frame[BASE + list(extra)].copy()
-    if saturate:
-        x[["mvp", "evp"]] = np.log1p(x[["mvp", "evp"]])
+def profile(d, level):
+    weight = event_weights(d, level)
+    return candidates(d.assign(weight=weight, mass=weight * d.rounds,
+                               depth=d.playoff * (weight if level else 1)))
+
+
+def combine(profiles, model):
+    # Map and trophy weights can have different spreads. Align by year and nickname.
+    maps, awards = profiles[model.map_level], profiles[model.award_level]
+    if maps is awards:
+        return maps
+    return {year: frame.assign(mvp=awards[year].mvp, evp=awards[year].evp)
+            for year, frame in maps.items()}
+
+
+def matrix(frame, extra):
+    x = frame[BASE + list(extra)]
     return ((x - x.mean()) / x.std()).to_numpy()
 
 
-def predict(frames, years, target, params=SELECTED):
-    extra, saturate, outside, penalty = params
+def predict(frames, years, target, model):
     pairs, importance = [], []
     for year in years:
         frame = frames[year]
-        x = matrix(frame, extra, saturate)
+        x = matrix(frame, model.extra)
         index = {n: i for i, n in enumerate(LISTS[year])}
         r = np.array([index.get(n, 20) for n in frame.index])
         # All unlisted players tie below #20. Never compare two unlisted players.
         i, j = np.where(r[:, None] < r[None, :])
         pairs.append(x[i] - x[j])
-        importance.append(np.where(r[j] == 20, outside, 1.0))
+        importance.append(np.where(r[j] == 20, model.outside, 1.0))
     a, weights = np.vstack(pairs), np.concatenate(importance)
 
     def loss(b):
         margin = a @ b
-        value = weights @ np.logaddexp(0, -margin) + penalty / 2 * (b @ b)
-        grad = -a.T @ (weights * expit(-margin)) + penalty * b
+        value = weights @ np.logaddexp(0, -margin) + model.penalty / 2 * (b @ b)
+        grad = -a.T @ (weights * expit(-margin)) + model.penalty * b
         return value, grad
 
     result = minimize(loss, np.ones(a.shape[1]), jac=True, bounds=[(0, None)] * a.shape[1])
     if not result.success:
         raise RuntimeError(result.message)
-    scores = matrix(frames[target], extra, saturate) @ result.x
+    # A uniform bonus on raw counts would cancel out during standardization.
+    coefficients = result.x.copy()
+    coefficients[BASE.index("mvp")] *= model.mvp
+    coefficients[BASE.index("evp")] *= model.evp
+    scores = matrix(frames[target], model.extra) @ coefficients
     return frames[target].index[np.argsort(-scores, kind="stable")].tolist()
 
 
@@ -151,27 +195,51 @@ def metrics(truth, prediction):
     )
 
 
-def check(frames, params):
+def check(frames, model):
     # Both lists influenced tuning. The reverse direction is a robustness check only.
-    return {y: metrics(LISTS[y], predict(frames, [train], y, params))
+    return {y: metrics(LISTS[y], predict(frames, [train], y, model))
             for train, y in [(2024, 2025), (2025, 2024)]}
 
 
-def tune(frames):
-    options = product([(), ("impact",), ("peak",), ("top5",), ("impact", "peak")],
-                      [False, True], [1, 0.25, 0.08], [1, 4, 16])
-    results = [(sum(m["distance"] for m in check(frames, p).values()), p) for p in options]
-    print("Lowest combined rank distance", sorted(results)[:4])
+def objective(results):
+    # First count exact slots, then protect the weaker season, then roster overlap.
+    exact = [m["exact"] for m in results.values()]
+    return (sum(exact), min(exact), sum(m["hit20"] for m in results.values()),
+            sum(m["hit10"] for m in results.values()))
+
+
+def tune(profiles):
+    options = product(LEVELS, LEVELS, [0.08, 0.25, 1], [1, 4, 16], BONUSES,
+                      [(), ("peak",), ("impact",)])
+    results = []
+    for maps, awards, outside, penalty, bonuses, extra in options:
+        model = Model(maps, awards, outside, penalty, *bonuses, extra)
+        scores = check(combine(profiles, model), model)
+        results.append((objective(scores), model))
+    best, winner = max(results, key=lambda result: result[0])
+    print(f"Best of {len(results)} by exact slots, weaker year, Top 20 and Top 10: {best}", winner)
+    return winner
 
 
 def form(g):
     return round(float(np.average(g.rating, weights=g.rounds)), 3) if len(g) else None
 
 
-def export(d, frames):
+def export(d, run_tuning=False):
+    history = d[d.year.isin(LISTS)]
+    selected_levels = {SELECTED.map_level, SELECTED.award_level}
+    profiles = {level: profile(history, level) for level in (LEVELS if run_tuning else selected_levels)}
+    if run_tuning and tune(profiles) != SELECTED:
+        raise ValueError("The best historical configuration changed. Review before exporting.")
+    previous = check(profile(history, 0), PREVIOUS)
+    frames = combine(profiles, SELECTED)
+    tuned = check(frames, SELECTED)
+
     season = d[d.year == 2026]
-    ranking = predict(frames, [2024, 2025], 2026)
-    variants = [predict(frames, [year], 2026) for year in LISTS]
+    current = {level: profile(season, level) for level in selected_levels}
+    frames = {**frames, **combine(current, SELECTED)}
+    ranking = predict(frames, list(LISTS), 2026, SELECTED)
+    variants = [predict(frames, [year], 2026, SELECTED) for year in LISTS]
     players, events = [], {}
     for name in ranking[:25]:
         g = season[season.nick == name]
@@ -193,7 +261,7 @@ def export(d, frames):
         year=2026, through=pd.to_datetime(season.ts.max(), unit="s", utc=True).date().isoformat(),
         maps=season.mapstats_id.nunique(), candidates=len(ranking),
         awardEvents=len(set(season.event_id) & AWARDS.keys()),
-        previous=check(frames, PREVIOUS), tuned=check(frames, SELECTED),
+        previous=previous, tuned=tuned,
         players=players, events=events,
     )
 
@@ -205,9 +273,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     with sqlite3.connect(args.database.resolve().as_uri() + "?mode=ro", uri=True) as db:
         data = read_maps(db)
-    frames = candidates(data)
-    if args.tune:
-        tune(frames)
-    snapshot = export(data, frames)
+    snapshot = export(data, args.tune)
     (HERE / "forecast.json").write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n")
     print(snapshot["previous"], snapshot["tuned"])

@@ -41,12 +41,18 @@ export function standings(forecast, { locale, translate, escape, logo, signature
     </section>`;
   }
 
-  // Show a concrete example only while the snapshot supports the comparison.
-  const [a, b] = players.slice(6, 8);
+  // Keep the comparison grounded in this forecast even when two players change places.
   const majors = p => p.evp.filter(id => /\bMajor\b/i.test(forecast.events[id]?.name)).length;
-  const example = a.form < b.form && a.evp.length === b.evp.length && majors(a) === 1 && !majors(b)
-    ? t("Both {a} and {b} earned {count} EVPs. One of {a}’s came at a Major. The model accounts for event strength as well as award counts.",
-        { a: a.name, b: b.name, count: a.evp.length }) : "";
+  let example = "";
+  for (const [i, a] of players.entries()) {
+    if (a.mvp.length || majors(a) !== 1) continue;
+    const b = players.slice(i + 1).find(p =>
+      p.form > a.form && !p.mvp.length && p.evp.length === a.evp.length && !majors(p));
+    if (!b) continue;
+    example = t("For example, {a} and {b} each earned {count} EVPs. Only {a} earned one at a Major.",
+      { a: a.name, b: b.name, count: a.evp.length });
+    break;
+  }
 
   return `<article class="annual">
     <header class="page-head awards-intro">
@@ -57,6 +63,7 @@ export function standings(forecast, { locale, translate, escape, logo, signature
         <summary><span aria-hidden="true">i</span> ${t("How the ranking works")}</summary>
         <div>
           <p>${t("CSMPA Form Index averages HLTV map scores by rounds played. The bars run from the lowest to the highest index in this Top 20. Our model also weighs consistency and playoff performance, so a higher index can rank lower.")}</p>
+          <p>${t("Badges show award counts. The model gives more weight to performances and awards at IEM events, especially Cologne, Katowice and Kraków. Major main events carry the most weight.")}</p>
           ${example ? `<p>${example}</p>` : ""}
         </div>
       </details>
